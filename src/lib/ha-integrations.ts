@@ -181,8 +181,16 @@ function buildIntegrationBlock(
     });
   }
 
+  // Integrations listed in navigation.ts keep that order; ones only found on
+  // GitHub follow, by kind and then most recently updated.
   return entries
     .toSorted((left, right) => {
+      const staticDiff = left.staticIndex - right.staticIndex;
+
+      if (staticDiff !== 0) {
+        return staticDiff;
+      }
+
       const weightDiff =
         getIntegrationSortWeight(left.item) -
         getIntegrationSortWeight(right.item);
@@ -191,16 +199,7 @@ function buildIntegrationBlock(
         return weightDiff;
       }
 
-      const dateDiff = compareLastUpdated(
-        left.lastUpdatedAt,
-        right.lastUpdatedAt,
-      );
-
-      if (dateDiff !== 0) {
-        return dateDiff;
-      }
-
-      return left.staticIndex - right.staticIndex;
+      return compareLastUpdated(left.lastUpdatedAt, right.lastUpdatedAt);
     })
     .map((entry) => entry.item);
 }
