@@ -1,4 +1,9 @@
-export const CUSTOM_INTEGRATION_PREFIX = "homeassistant-integration-";
+// ha-integration- is the current scheme, matching ha-card- and ha-dashboard-;
+// homeassistant-integration- is kept for older repositories.
+const CUSTOM_INTEGRATION_PREFIXES = [
+  "ha-integration-",
+  "homeassistant-integration-",
+] as const;
 
 export const CORE_INTEGRATION_DEFAULT_TAGS = [
   "Contribution",
@@ -9,8 +14,18 @@ export const CUSTOM_INTEGRATION_DEFAULT_TAGS = [
   "Home Assistant Integration",
 ] as const;
 
+function getCustomIntegrationPrefix(repoName: string): string | undefined {
+  return CUSTOM_INTEGRATION_PREFIXES.find((prefix) =>
+    repoName.startsWith(prefix),
+  );
+}
+
 export function isCustomIntegrationRepo(repoName: string): boolean {
-  return repoName.startsWith(CUSTOM_INTEGRATION_PREFIX);
+  return getCustomIntegrationPrefix(repoName) !== undefined;
+}
+
+export function stripCustomIntegrationPrefix(repoName: string): string {
+  return repoName.slice(getCustomIntegrationPrefix(repoName)?.length ?? 0);
 }
 
 export function getCoreDomainFromHref(href: string): string | null {
@@ -38,8 +53,7 @@ export function getCustomIntegrationRepoFromHref(href: string): string | null {
 }
 
 export function titleFromCustomIntegrationRepo(repoName: string): string {
-  return repoName
-    .slice(CUSTOM_INTEGRATION_PREFIX.length)
+  return stripCustomIntegrationPrefix(repoName)
     .split("-")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");

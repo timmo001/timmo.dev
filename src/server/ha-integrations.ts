@@ -3,8 +3,8 @@ import { Octokit } from "octokit";
 import { getEnv } from "~/env";
 import { addCacheExpiry, isCacheValid } from "~/lib/dates";
 import {
-  CUSTOM_INTEGRATION_PREFIX,
   isCustomIntegrationRepo,
+  stripCustomIntegrationPrefix,
 } from "~/lib/ha-integration-kinds";
 import { STATS_CACHE_TTL_MS } from "~/lib/stats-cache";
 import {
@@ -186,7 +186,7 @@ function mapCustomIntegrationRepo(
   return {
     key: repo.name,
     source: "custom",
-    title: repo.name.slice(CUSTOM_INTEGRATION_PREFIX.length),
+    title: stripCustomIntegrationPrefix(repo.name),
     description: repo.description,
     href: repo.url,
     isArchived: repo.isArchived,
