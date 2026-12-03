@@ -23,11 +23,11 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "14.4.9",
-    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/cloudflare": "14.4.10",
+    "@astrojs/sitemap": "3.7.7",
     "@timmo001/groundwork-tokens": "0.53.0",
     "@timmo001/groundwork-ui": "0.53.0",
-    "astro": "7.4.13",
+    "astro": "7.4.14",
     "date-fns": "4.4.0",
     "fuse.js": "7.5.0",
     "octokit": "5.0.5",
