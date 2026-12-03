@@ -356,6 +356,14 @@ export const projects: Array<NavItem> = [
       "A tile on your dashboard that opens a panel with more cards inside. Useful for hiding controls or extra detail behind a single tap.",
   },
   {
+    title: "Camera Views",
+    tags: ["HACS", "Home Assistant Card", "Cameras"],
+    stack: ["TypeScript", "Lit"],
+    href: "https://github.com/timmo001/ha-card-camera-views",
+    description:
+      "A camera card with more than one view, such as a wide and a telephoto lens, swapped from a corner preview. Pan, tilt and zoom for Reolink, ONVIF, Amcrest and Foscam cameras, or your own actions.",
+  },
+  {
     title: "Anchor",
     tags: ["HACS", "Home Assistant Card", "Navigation"],
     stack: ["TypeScript", "Lit"],
