@@ -31,7 +31,9 @@ const notFound = () =>
   });
 
 export const GET: APIRoute = async ({ params }) => {
-  const { entity } = params;
+  // The mocked backend signs the path without a `?token=`, so the size the
+  // frontend asks for follows the entity as `&width=…&height=…`
+  const entity = params.entity?.split("&", 1)[0];
 
   if (!entity || !CAMERA_ENTITY_ID.test(entity)) {
     return notFound();
