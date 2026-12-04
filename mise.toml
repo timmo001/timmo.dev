@@ -8,7 +8,7 @@ pkl = "0.33.1"
 "npm:markdownlint-cli2" = "0.24.2"
 "pipx:yamllint" = "1.38.0"
 actionlint = "1.7.12"
-shellcheck = "0.11.0"
+shellcheck = "0.12.0"
 uv = "0.13.12"
 
 [tasks.install]
