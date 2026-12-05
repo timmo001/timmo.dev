@@ -182,6 +182,13 @@ export const projects: Array<NavItem> = [
       "Greeting cards that open as paper. Make one in the web app or with the cardstock CLI: the words, a design, an effect, and pictures, video and music from their web addresses. The whole card is sealed into its link, so the server stores nothing and never sees one. Opening it shows an envelope that opens into a 3D paper card. The app at cards.timmo.dev installs on a phone or computer, and a still, MP4 or GIF can be saved to send in a chat.",
   },
   {
+    title: "Particles",
+    stack: ["TypeScript", "Three.js"],
+    href: "https://github.com/timmo001/particles",
+    description:
+      "Particle effects for three.js, moved on the GPU: snow, confetti, leaves, fireworks and more. Shared by Cardstock and Overlay Effects. Published as @timmo001/particles.",
+  },
+  {
     title: "Home Assistant Apps",
     tags: ["Home Assistant"],
     stack: ["YAML"],
@@ -461,6 +468,14 @@ export const contributions: Array<NavItem> = [
     href: "https://github.com/timmo001/ha-integration-opencode",
     description:
       "Lets OpenCode agents answer Home Assistant Assist, from the chat or a voice satellite. Each OpenCode server is one entry, and each agent on it is its own conversation agent, with its own model and instructions. It pairs with the OpenCode app or a server you run, streams the answer, and can use Home Assistant's tools on the entities exposed to Assist. Automations can hand it AI tasks. Install from the Marketplace.",
+  },
+  {
+    title: "Overlay Effects",
+    tags: ["Home Assistant Integration"],
+    stack: ["TypeScript", "Python", "Lit", "Three.js", "Home Assistant"],
+    href: "https://github.com/timmo001/ha-overlay-effects",
+    description:
+      "Draws snow, leaves, confetti, fireworks and more over every Home Assistant page. Turn it on and pick the effect, amount and size from the integration, and choose the pages and conditions it stays off for. Clicks pass through, it stops while the tab is hidden, and it stays off when the browser asks for reduced motion. Install from the Marketplace.",
   },
   {
     title: "Honeywell Lyric",
