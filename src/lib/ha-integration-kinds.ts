@@ -5,6 +5,11 @@ const CUSTOM_INTEGRATION_PREFIXES = [
   "homeassistant-integration-",
 ] as const;
 
+// Custom integrations whose repository names do not use the prefix above.
+const CUSTOM_INTEGRATION_REPOS = new Map<string, string>([
+  ["ha-overlay-effects", "Overlay Effects"],
+]);
+
 export const CORE_INTEGRATION_DEFAULT_TAGS = [
   "Contribution",
   "Home Assistant Integration",
@@ -21,7 +26,10 @@ function getCustomIntegrationPrefix(repoName: string): string | undefined {
 }
 
 export function isCustomIntegrationRepo(repoName: string): boolean {
-  return getCustomIntegrationPrefix(repoName) !== undefined;
+  return (
+    getCustomIntegrationPrefix(repoName) !== undefined ||
+    CUSTOM_INTEGRATION_REPOS.has(repoName)
+  );
 }
 
 export function stripCustomIntegrationPrefix(repoName: string): string {
@@ -53,6 +61,12 @@ export function getCustomIntegrationRepoFromHref(href: string): string | null {
 }
 
 export function titleFromCustomIntegrationRepo(repoName: string): string {
+  const titled = CUSTOM_INTEGRATION_REPOS.get(repoName);
+
+  if (titled !== undefined) {
+    return titled;
+  }
+
   return stripCustomIntegrationPrefix(repoName)
     .split("-")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
