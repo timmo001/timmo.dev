@@ -192,11 +192,11 @@ importers:
         specifier: 3.7.7
         version: 3.7.7
       '@timmo001/groundwork-tokens':
-        specifier: 0.56.0
-        version: 0.56.0(redis@6.4.0)
+        specifier: 0.57.0
+        version: 0.57.0(redis@6.4.0)
       '@timmo001/groundwork-ui':
-        specifier: 0.56.0
-        version: 0.56.0(supports-color@10.2.2)
+        specifier: 0.57.0
+        version: 0.57.0(supports-color@10.2.2)
       astro:
         specifier: 7.4.14
         version: 7.4.14(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.1)
@@ -845,6 +845,13 @@ packages:
     engines: {node: '>=22.19.0'}
     peerDependencies:
       effect: ^4.2.0
+      redis: '>=5.1.0 <7.0.0'
+
+  '@effect/platform-node@4.2.1':
+    resolution: {integrity: sha512-CnhbuIoM8oxEzgsRznv7cCyaQtN8XBMoDuUtd7z/V759GlJOBZccu6L84Su5LQb+i1ywoZQ+K2laF8ZX9v7rHQ==}
+    engines: {node: '>=22.19.0'}
+    peerDependencies:
+      effect: ^4.2.1
       redis: '>=5.1.0 <7.0.0'
 
   '@effect/sql-d1@4.2.0':
@@ -1990,15 +1997,15 @@ packages:
     resolution: {integrity: sha512-zQvlxSNi2qGM3L4jh85Z6hqMfdIR5qOfD9KHOU32nuKFJGN0RlJ7UvV1lsPb1fPVhpFYI0VP3jJGxLdLDpTKjQ==}
     engines: {node: '>=20'}
 
-  '@tanstack/virtual-core@3.19.16':
-    resolution: {integrity: sha512-bdHBFIYGLvR/yb7slnoR+PdbgxBnLG2emsjxpOrXBbY9scz6hNyCYJqA2oXEF/xOYcy8iyxO413qMgBbwkBjmQ==}
+  '@tanstack/virtual-core@3.19.17':
+    resolution: {integrity: sha512-oPqgWxdEaEVPdksi76yQ0IuLWA/mPv/ThES3pbTVicrnHOhDAYJMWOrigfPwgTZO0LrebMM/TEW8/VqZWpNCrw==}
 
-  '@timmo001/groundwork-tokens@0.56.0':
-    resolution: {integrity: sha512-xRWtQjbI0DzfulzSIZ0vpt+U6sdSVOE2Us6EtyoRW41D79nSVUYkc5b1h35XSDnKjrN4WTl23fCYNmnF6kKMng==}
+  '@timmo001/groundwork-tokens@0.57.0':
+    resolution: {integrity: sha512-tvm5p1olTdc6yWtGjH9ugMNd2mTdweqM5EpsYBGa4BBEkS956yv+5BhkTvWykfPf9Wo6WMoGGj5DBc7mcR2E8g==}
     hasBin: true
 
-  '@timmo001/groundwork-ui@0.56.0':
-    resolution: {integrity: sha512-taPOrvuGLoMtTz0wbr/+EFZClLKYLj7KqSdiFlLCQcZDV/TZiMO8HJ/yAQ5zu774m0197o8MT//q2RFv1dS+3g==}
+  '@timmo001/groundwork-ui@0.57.0':
+    resolution: {integrity: sha512-lJ+1ikOKYmsqx9H/CxR8y+eoMOja7vWC+Ef6igZxR1o/I0ixiCjd9T+/Le/62QyEJZfQIlsErh834HChvxC/LQ==}
 
   '@timmo001/oxlint-rules@0.7.1':
     resolution: {integrity: sha512-d4ZmZ03tWs4l0AKhrDWOaKayLC56HH0EtmhFb2GGMD1kOxN7Nkzo3p1wSNJFpJ06O9rj8TF7VJThYdpmTprxLg==}
@@ -2391,9 +2398,6 @@ packages:
   dunder-proto@1.0.1:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
     engines: {node: '>= 0.4'}
-
-  effect@4.2.0:
-    resolution: {integrity: sha512-F5lnrhVrAME4UWzeguo4Wi7PEKzWB9hLWa23FU1ZN5j3mY0EgJkLw0Oi+7Xu06IS+ek6Lyhop1lT3mN0+f6yvQ==}
 
   effect@4.2.1:
     resolution: {integrity: sha512-8iAVVp7ERkoZ/UnvdLryTMv84qJZTdcBHDJgKuPWsfZNrIvcE+otuWtFeEXvobvCmJqoJ++V18Va7ZjNbF2+xw==}
@@ -4168,15 +4172,6 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@effect/platform-node-shared@4.2.0(effect@4.2.0)':
-    dependencies:
-      '@types/ws': 8.18.2
-      effect: 4.2.0
-      ws: 8.23.1
-    transitivePeerDependencies:
-      - bufferutil
-      - utf-8-validate
-
   '@effect/platform-node-shared@4.2.0(effect@4.2.1)':
     dependencies:
       '@types/ws': 8.18.2
@@ -4195,19 +4190,19 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0)':
+  '@effect/platform-node@4.2.0(effect@4.2.1)(redis@6.4.0)':
     dependencies:
-      '@effect/platform-node-shared': 4.2.0(effect@4.2.0)
-      effect: 4.2.0
+      '@effect/platform-node-shared': 4.2.0(effect@4.2.1)
+      effect: 4.2.1
       redis: 6.4.0
       undici: 8.14.0
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@effect/platform-node@4.2.0(effect@4.2.1)(redis@6.4.0)':
+  '@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0)':
     dependencies:
-      '@effect/platform-node-shared': 4.2.0(effect@4.2.1)
+      '@effect/platform-node-shared': 4.2.1(effect@4.2.1)
       effect: 4.2.1
       redis: 6.4.0
       undici: 8.14.0
@@ -5030,20 +5025,20 @@ snapshots:
     dependencies:
       '@tanstack/store': 0.11.3
 
-  '@tanstack/virtual-core@3.19.16': {}
+  '@tanstack/virtual-core@3.19.17': {}
 
-  '@timmo001/groundwork-tokens@0.56.0(redis@6.4.0)':
+  '@timmo001/groundwork-tokens@0.57.0(redis@6.4.0)':
     dependencies:
-      '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.4.0)
+      '@effect/platform-node': 4.2.1(effect@4.2.1)(redis@6.4.0)
       '@types/culori': 4.0.1
       culori: 4.0.2
-      effect: 4.2.0
+      effect: 4.2.1
     transitivePeerDependencies:
       - bufferutil
       - redis
       - utf-8-validate
 
-  '@timmo001/groundwork-ui@0.56.0(supports-color@10.2.2)':
+  '@timmo001/groundwork-ui@0.57.0(supports-color@10.2.2)':
     dependencies:
       '@codemirror/lang-json': 6.0.2
       '@codemirror/language': 6.13.1
@@ -5052,7 +5047,7 @@ snapshots:
       '@codemirror/view': 6.44.2
       '@lezer/highlight': 1.2.5
       '@tanstack/table-core': 9.3.1
-      '@tanstack/virtual-core': 3.19.16
+      '@tanstack/virtual-core': 3.19.17
       micromark: 4.0.3(supports-color@10.2.2)
       micromark-extension-gfm: 3.0.0
       uqr: 0.1.3
@@ -5507,8 +5502,6 @@ snapshots:
       call-bind-apply-helpers: 1.0.2
       es-errors: 1.3.0
       gopd: 1.2.0
-
-  effect@4.2.0: {}
 
   effect@4.2.1: {}
 
