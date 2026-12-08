@@ -104,12 +104,11 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Float App",
-    tags: ["CLI", "Omarchy", "Hyprland"],
-    stack: ["TypeScript", "Effect", "Astro", "Starlight"],
-    href: "https://float-app.timmo.dev",
-    githubHref: "https://github.com/timmo001/float-app",
+    tags: ["Archive", "CLI", "Omarchy", "Hyprland"],
+    stack: ["TypeScript", "Effect"],
+    href: "https://github.com/timmo001/float-app",
     description:
-      "Persistently float selected Hyprland windows. Pick a window, write exact class rules into a generated include, and keep stowed configs and Omarchy's shared floating rules intact.",
+      "Persistently float selected Hyprland windows. Pick a window, write exact class rules into a generated include, and keep stowed configs and Omarchy's shared floating rules intact. Archived and no longer maintained.",
   },
   {
     title: "Chromium Relaunch As App",
