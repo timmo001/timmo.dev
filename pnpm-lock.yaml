@@ -192,11 +192,11 @@ importers:
         specifier: 3.7.7
         version: 3.7.7
       '@timmo001/groundwork-tokens':
-        specifier: 0.63.1
-        version: 0.63.1(redis@6.4.0)
+        specifier: 0.64.0
+        version: 0.64.0(redis@6.4.0)
       '@timmo001/groundwork-ui':
-        specifier: 0.63.1
-        version: 0.63.1(supports-color@10.2.2)
+        specifier: 0.64.0
+        version: 0.64.0(supports-color@10.2.2)
       astro:
         specifier: 7.4.14
         version: 7.4.14(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.1)
@@ -2100,12 +2100,12 @@ packages:
   '@tanstack/virtual-core@3.19.17':
     resolution: {integrity: sha512-oPqgWxdEaEVPdksi76yQ0IuLWA/mPv/ThES3pbTVicrnHOhDAYJMWOrigfPwgTZO0LrebMM/TEW8/VqZWpNCrw==}
 
-  '@timmo001/groundwork-tokens@0.63.1':
-    resolution: {integrity: sha512-W/QS4QLP/jkwwCeL3XJ9gcnc8kkhUpaMum+KSN0tXxDZfz2fpybM5BjHXjYuZF/YbPbWe2GMtHvEF1y3fvAnMg==}
+  '@timmo001/groundwork-tokens@0.64.0':
+    resolution: {integrity: sha512-8DZCOqz575fYRJRxBluQwp5wptI2wXn/dGRiz+vriGViH+9Q85twyG+M0vNmDrJPySdcvonGbEFuGsjcQ5I/tw==}
     hasBin: true
 
-  '@timmo001/groundwork-ui@0.63.1':
-    resolution: {integrity: sha512-IzdY+MzEewh5Jp3htThPXxduXDSvHp8ILSn7oR0/0etmXCOGQg0XFJbg8iYCIUcKlUWXZQZcTGcDeboJvy1CtQ==}
+  '@timmo001/groundwork-ui@0.64.0':
+    resolution: {integrity: sha512-UfX//W21+jI5+U2RXbgLxl55rJPYRWBEKlGGUacyn8rDqqnyZNFni8NpfmXCfhjYfoJvhYwEfgHqrnJATfuTrw==}
 
   '@timmo001/oxlint-rules@0.7.1':
     resolution: {integrity: sha512-d4ZmZ03tWs4l0AKhrDWOaKayLC56HH0EtmhFb2GGMD1kOxN7Nkzo3p1wSNJFpJ06O9rj8TF7VJThYdpmTprxLg==}
@@ -5157,7 +5157,7 @@ snapshots:
 
   '@tanstack/virtual-core@3.19.17': {}
 
-  '@timmo001/groundwork-tokens@0.63.1(redis@6.4.0)':
+  '@timmo001/groundwork-tokens@0.64.0(redis@6.4.0)':
     dependencies:
       '@effect/platform-node': 4.2.1(effect@4.2.1)(redis@6.4.0)
       '@types/culori': 4.0.1
@@ -5168,7 +5168,7 @@ snapshots:
       - redis
       - utf-8-validate
 
-  '@timmo001/groundwork-ui@0.63.1(supports-color@10.2.2)':
+  '@timmo001/groundwork-ui@0.64.0(supports-color@10.2.2)':
     dependencies:
       '@codemirror/lang-json': 6.0.2
       '@codemirror/language': 6.13.1
