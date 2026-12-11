@@ -221,12 +221,12 @@ export const projects: Array<NavItem> = [
       "GitHub Actions workflows shared between my projects, including linting, testing, CodeQL, container and language builds, Home Assistant card validation, Dependabot and Renovate automerge, release drafting, and more. Open for reuse and contribution.",
   },
   {
-    title: "Arch Repo",
+    title: "Packages",
     tags: ["Arch", "CI/CD", "GitHub Actions"],
     stack: ["Shell", "JSON", "YAML", "Cloudflare"],
-    href: "https://github.com/timmo001/arch-repo",
+    href: "https://github.com/timmo001/packages",
     description:
-      "Public Arch Linux binary packages for my projects, served from packages.timmo.dev. Add the signed [timmo] repo in pacman; GitHub Actions publishes stable and -git packages to Cloudflare R2, with AUR remaining a source-build fallback.",
+      "Public Linux packages for my projects, served from packages.timmo.dev: a signed [timmo] pacman repo, plus signed APT and RPM repos for Debian, Ubuntu and Fedora. GitHub Actions publishes them to Cloudflare R2, with AUR remaining a source-build fallback.",
   },
   {
     title: "Oxlint Rules",
