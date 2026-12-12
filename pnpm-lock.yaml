@@ -192,11 +192,11 @@ importers:
         specifier: 3.7.7
         version: 3.7.7
       '@timmo001/groundwork-tokens':
-        specifier: 0.64.0
-        version: 0.64.0(redis@6.4.0)
+        specifier: 0.65.0
+        version: 0.65.0(redis@6.4.0)
       '@timmo001/groundwork-ui':
-        specifier: 0.64.0
-        version: 0.64.0(supports-color@10.2.2)
+        specifier: 0.65.0
+        version: 0.65.0(supports-color@10.2.2)
       astro:
         specifier: 7.5.0
         version: 7.5.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.1)
@@ -851,8 +851,8 @@ packages:
   '@codemirror/streamparser@6.0.0':
     resolution: {integrity: sha512-JTFPF6xrfjt0mnfGPgzcLiMwYmvIyNaoizp8BYzv8FE8KrT6GBGDZ190rtt+O7Wke3gG/MFHyiY9YGNeimof4w==}
 
-  '@codemirror/view@6.44.2':
-    resolution: {integrity: sha512-7yxTh7+iCbxIV9QCJAVlkYjWV/TCHD0zmLIaIR3NOb47YpCWwVUuFUnHwkRC3z+8cXNgeJzrCy4QtlR3fVt5kg==}
+  '@codemirror/view@6.44.3':
+    resolution: {integrity: sha512-mPhbIjcKO7ZM87ewSWnpQzatJgteDP9MQ8SFUtn0rluXiCPPot18Cu1PNlcrg+Ckt0+1uO2L0/2HqTC0eboi+g==}
 
   '@cspotcode/source-map-support@0.8.1':
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
@@ -2068,15 +2068,20 @@ packages:
     resolution: {integrity: sha512-zQvlxSNi2qGM3L4jh85Z6hqMfdIR5qOfD9KHOU32nuKFJGN0RlJ7UvV1lsPb1fPVhpFYI0VP3jJGxLdLDpTKjQ==}
     engines: {node: '>=20'}
 
-  '@tanstack/virtual-core@3.19.17':
-    resolution: {integrity: sha512-oPqgWxdEaEVPdksi76yQ0IuLWA/mPv/ThES3pbTVicrnHOhDAYJMWOrigfPwgTZO0LrebMM/TEW8/VqZWpNCrw==}
+  '@tanstack/virtual-core@3.20.0':
+    resolution: {integrity: sha512-rCoZM0eKlBOwhpZu9Ai/RRyGV4E8z4IrPRYB4wikodOAm70Ty322FEILocX/ZFC8x4AwUBbD7nC4DSDO0gZ93A==}
 
-  '@timmo001/groundwork-tokens@0.64.0':
-    resolution: {integrity: sha512-8DZCOqz575fYRJRxBluQwp5wptI2wXn/dGRiz+vriGViH+9Q85twyG+M0vNmDrJPySdcvonGbEFuGsjcQ5I/tw==}
+  '@timmo001/groundwork-tokens@0.65.0':
+    resolution: {integrity: sha512-aEU5Hege3qaPUpC2Ubyd7nbX0a4y4StQqUNkQBSk0pC5MjA713aFjQNiUfS7FhIYQiiMcKdGdHPOwVsEqpezQQ==}
     hasBin: true
 
-  '@timmo001/groundwork-ui@0.64.0':
-    resolution: {integrity: sha512-UfX//W21+jI5+U2RXbgLxl55rJPYRWBEKlGGUacyn8rDqqnyZNFni8NpfmXCfhjYfoJvhYwEfgHqrnJATfuTrw==}
+  '@timmo001/groundwork-ui@0.65.0':
+    resolution: {integrity: sha512-ILU60t0W8wVdQD33jbn6D4x7QQn884w9SO9oLsiYOSIO20lipePLIy7RMsxgnxRobyQDVkSaR9Sb4e08uv8kAw==}
+    peerDependencies:
+      mermaid: ^12.4.1
+    peerDependenciesMeta:
+      mermaid:
+        optional: true
 
   '@timmo001/oxlint-rules@0.7.1':
     resolution: {integrity: sha512-d4ZmZ03tWs4l0AKhrDWOaKayLC56HH0EtmhFb2GGMD1kOxN7Nkzo3p1wSNJFpJ06O9rj8TF7VJThYdpmTprxLg==}
@@ -4211,7 +4216,7 @@ snapshots:
     dependencies:
       '@codemirror/state': 6.7.6
       '@codemirror/streamparser': 6.0.0
-      '@codemirror/view': 6.44.2
+      '@codemirror/view': 6.44.3
       '@lezer/common': 1.5.7
       '@lezer/highlight': 1.2.5
       '@lezer/lr': 1.4.13
@@ -4220,7 +4225,7 @@ snapshots:
   '@codemirror/search@6.7.3':
     dependencies:
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.2
+      '@codemirror/view': 6.44.3
       crelt: 1.0.7
 
   '@codemirror/state@6.7.6':
@@ -4229,7 +4234,7 @@ snapshots:
 
   '@codemirror/streamparser@6.0.0': {}
 
-  '@codemirror/view@6.44.2':
+  '@codemirror/view@6.44.3':
     dependencies:
       '@codemirror/state': 6.7.6
       crelt: 1.0.7
@@ -5147,9 +5152,9 @@ snapshots:
     dependencies:
       '@tanstack/store': 0.11.3
 
-  '@tanstack/virtual-core@3.19.17': {}
+  '@tanstack/virtual-core@3.20.0': {}
 
-  '@timmo001/groundwork-tokens@0.64.0(redis@6.4.0)':
+  '@timmo001/groundwork-tokens@0.65.0(redis@6.4.0)':
     dependencies:
       '@effect/platform-node': 4.2.1(effect@4.2.1)(redis@6.4.0)
       '@types/culori': 4.0.1
@@ -5160,16 +5165,16 @@ snapshots:
       - redis
       - utf-8-validate
 
-  '@timmo001/groundwork-ui@0.64.0(supports-color@10.2.2)':
+  '@timmo001/groundwork-ui@0.65.0(supports-color@10.2.2)':
     dependencies:
       '@codemirror/lang-json': 6.0.2
       '@codemirror/language': 6.13.1
       '@codemirror/search': 6.7.3
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.2
+      '@codemirror/view': 6.44.3
       '@lezer/highlight': 1.2.5
       '@tanstack/table-core': 9.3.1
-      '@tanstack/virtual-core': 3.19.17
+      '@tanstack/virtual-core': 3.20.0
       micromark: 4.0.3(supports-color@10.2.2)
       micromark-extension-gfm: 3.0.0
       uqr: 0.1.3
