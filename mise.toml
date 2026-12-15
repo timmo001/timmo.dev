@@ -7,7 +7,7 @@ hk = "2.16.0"
 pkl = "0.33.1"
 "npm:markdownlint-cli2" = "0.24.2"
 "pipx:yamllint" = "1.38.0"
-actionlint = "1.7.12"
+jactionlint = "2.7.2"
 shellcheck = "0.12.0"
 uv = "0.13.15"
 
