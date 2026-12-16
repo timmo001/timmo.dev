@@ -192,11 +192,11 @@ importers:
         specifier: 3.7.8
         version: 3.7.8
       '@timmo001/groundwork-tokens':
-        specifier: 0.76.0
-        version: 0.76.0(redis@6.4.0)
+        specifier: 0.77.0
+        version: 0.77.0(redis@6.4.0)
       '@timmo001/groundwork-ui':
-        specifier: 0.76.0
-        version: 0.76.0(@codemirror/language@6.13.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.3)(@lezer/highlight@1.2.5)(supports-color@10.2.2)
+        specifier: 0.77.0
+        version: 0.77.0(@codemirror/language@6.13.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.3)(@lezer/highlight@1.2.5)(supports-color@10.2.2)
       astro:
         specifier: 7.5.1
         version: 7.5.1(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
@@ -2152,12 +2152,12 @@ packages:
   '@tanstack/virtual-core@3.21.0':
     resolution: {integrity: sha512-O0MrvjOIoDo3tyRhYiMlIb0h1eOlHvpf6olbS61ZsXUOJXNrujJ+1/1psQa53nDPubfohlpvZ3disn4KyR7Wjg==}
 
-  '@timmo001/groundwork-tokens@0.76.0':
-    resolution: {integrity: sha512-Q7uBmLCeQ8WbZXB4YKA/EGgB9vY76VM2627Z5PJw+xxyi48fS5Iw8U9VYZOmzNFYXF8db5XG7kFyh4fGD8DdBw==}
+  '@timmo001/groundwork-tokens@0.77.0':
+    resolution: {integrity: sha512-B+vP+NlyQNF8J1NiNXnpxXOls4bBxZ7scNcs+T96XYJBMXnzPTNhpCAtLxZQVnmzWQGuiup8qxkaKZ6ZuEAZtw==}
     hasBin: true
 
-  '@timmo001/groundwork-ui@0.76.0':
-    resolution: {integrity: sha512-hhPmbebHW7PMqt25WkCmn6OnGJlEGtcStJmhsX94nl7sB6pOqS24In61FOrEg2s2sdm80x0wXMCwF/+Cd4sF3w==}
+  '@timmo001/groundwork-ui@0.77.0':
+    resolution: {integrity: sha512-0wOl9lV6rSysQYFIZjLpoAYmujjxOzHjnv88iNYjPG5sCS8MMrZvTUdFAnq4IWvDanbeXxNZJOG7sTd3fo92Jg==}
     peerDependencies:
       '@codemirror/language': ^6.13.1
       '@codemirror/state': ^6.7.6
@@ -5296,7 +5296,7 @@ snapshots:
 
   '@tanstack/virtual-core@3.21.0': {}
 
-  '@timmo001/groundwork-tokens@0.76.0(redis@6.4.0)':
+  '@timmo001/groundwork-tokens@0.77.0(redis@6.4.0)':
     dependencies:
       '@effect/platform-node': 4.2.1(effect@4.2.1)(redis@6.4.0)
       '@types/culori': 4.0.1
@@ -5307,7 +5307,7 @@ snapshots:
       - redis
       - utf-8-validate
 
-  '@timmo001/groundwork-ui@0.76.0(@codemirror/language@6.13.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.3)(@lezer/highlight@1.2.5)(supports-color@10.2.2)':
+  '@timmo001/groundwork-ui@0.77.0(@codemirror/language@6.13.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.3)(@lezer/highlight@1.2.5)(supports-color@10.2.2)':
     dependencies:
       '@codemirror/lang-json': 6.0.2
       '@codemirror/language': 6.13.1
