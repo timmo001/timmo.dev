@@ -46,7 +46,7 @@
     "effect": "4.2.1",
     "fontkit": "3.1.1",
     "oxlint": "1.96.0",
-    "oxlint-tsgolint": "7.0.2009",
+    "oxlint-tsgolint": "7.1.2000",
     "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",
     "subset-font": "2.10.0",
