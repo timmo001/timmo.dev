@@ -281,12 +281,11 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Weather",
-    tags: ["Forecast", "PWA", "Geolocation"],
+    tags: ["Archive", "Forecast", "PWA", "Geolocation"],
     stack: ["TypeScript", "Next.js", "React", "Tailwind"],
-    href: "https://weather.timmo.dev",
-    githubHref: "https://github.com/timmo001/weather.timmo.dev",
+    href: "https://github.com/timmo001/weather.timmo.dev",
     description:
-      "A progressive web app for current conditions and forecasts powered by Tomorrow.io. Set your location via coordinates or browser geolocation, browse hourly and daily outlooks across five days, and switch between dark and light themes.",
+      "A progressive web app for current conditions and forecasts powered by Tomorrow.io. Set your location via coordinates or browser geolocation, browse hourly and daily outlooks across five days, and switch between dark and light themes. Archived and no longer maintained.",
   },
   {
     title: "Pouch",

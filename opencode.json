@@ -29,10 +29,6 @@
       "repository": "timmo001/workflows",
       "description": "Shared GitHub Actions workflows: linting, testing, CodeQL, container and language builds, Home Assistant card validation, Dependabot and Renovate automerge, and release drafting."
     },
-    "weather": {
-      "repository": "timmo001/weather.timmo.dev",
-      "description": "Progressive web app for current conditions and a five-day forecast powered by Tomorrow.io, with coordinate or geolocation location and dark/light themes."
-    },
     "home-assistant-tui": {
       "repository": "timmo001/home-assistant-tui",
       "description": "Terminal UI for Home Assistant built with OpenTUI and Effect. Browse entities by domain and area, fuzzy search, and view favourites from your Home Assistant frontend config."
