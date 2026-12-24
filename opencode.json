@@ -29,10 +29,6 @@
       "repository": "timmo001/workflows",
       "description": "Shared GitHub Actions workflows: linting, testing, CodeQL, container and language builds, Home Assistant card validation, Dependabot and Renovate automerge, and release drafting."
     },
-    "home-assistant-tui": {
-      "repository": "timmo001/home-assistant-tui",
-      "description": "Terminal UI for Home Assistant built with OpenTUI and Effect. Browse entities by domain and area, fuzzy search, and view favourites from your Home Assistant frontend config."
-    },
     "ha-dashboard-maintenance": {
       "repository": "timmo001/ha-dashboard-maintenance",
       "description": "Home Assistant dashboard (HACS) for low batteries, repairs, updates, offline devices, and stale sensors, with room-by-room views and a summary tile."

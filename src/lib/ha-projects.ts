@@ -5,7 +5,6 @@ import {
   getRepoNameFromHref,
   HA_PROJECT_DEFAULT_TAGS,
   HA_PROJECT_KIND_ORDER,
-  isHaSubsectionNavItem,
   titleFromHaRepoName,
   type HaProjectKind,
 } from "~/lib/ha-project-kinds";
@@ -16,10 +15,6 @@ const DEFAULT_HA_STACK = ["TypeScript", "Lit"] as const;
 
 function isHaProjectNavItem(item: NavItem): boolean {
   return getRepoNameFromHref(item.href) !== null;
-}
-
-function isHaSubsectionItem(item: NavItem): boolean {
-  return isHaSubsectionNavItem(item.href);
 }
 
 function mergeHaProject(
@@ -160,19 +155,14 @@ export async function mergeProjectsWithHaGitHub(
   haGitHubSynced: boolean;
 }> {
   const haStatic = staticProjects.filter(isHaProjectNavItem);
-
-  const haExtras = staticProjects.filter(
-    (item) => isHaSubsectionItem(item) && !isHaProjectNavItem(item),
-  );
-
-  const projects = staticProjects.filter((item) => !isHaSubsectionItem(item));
+  const projects = staticProjects.filter((item) => !isHaProjectNavItem(item));
 
   const githubProjects = await fetchHaProjectsFromGitHub();
   const haBlock = buildHaProjectBlock(haStatic, githubProjects ?? []);
 
   return {
     projects,
-    haProjects: [...haExtras, ...haBlock],
+    haProjects: haBlock,
     haGitHubSynced: githubProjects !== null,
   };
 }

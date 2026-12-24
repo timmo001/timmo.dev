@@ -313,14 +313,6 @@ export const projects: Array<NavItem> = [
       "Run commands on your machine via MQTT and Home Assistant. Trigger shell commands remotely from automations or other integrations.",
   },
   {
-    title: "Home Assistant TUI",
-    tags: ["TUI", "CLI", "Home Assistant"],
-    stack: ["TypeScript", "Effect", "OpenTUI"],
-    href: "https://github.com/timmo001/home-assistant-tui",
-    description:
-      "A terminal UI for Home Assistant built with OpenTUI and Effect. Browse entities by domain and area, search with fuzzy matching, and view favorites from your Home Assistant frontend config.",
-  },
-  {
     title: "Dashboard Collections",
     tags: ["HACS", "Home Assistant Dashboard"],
     stack: ["TypeScript", "Lit"],
