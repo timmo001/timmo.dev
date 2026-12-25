@@ -1,4 +1,4 @@
-import { GwInput, GwSelect } from "@timmo001/groundwork-ui";
+import { GwExpansion, GwInput, GwSelect } from "@timmo001/groundwork-ui";
 import Fuse from "fuse.js";
 
 import { queryElement, queryElements } from "~/scripts/dom";
@@ -282,6 +282,11 @@ export function initProjectFilter(): void {
 
   const emptyState = queryElement(document, "[data-filter-empty]", HTMLElement);
 
+  const panel = queryElement(document, "[data-filter-panel]", GwExpansion);
+
+  // Whether the visitor had the panel open before a search or filter took over
+  let openBeforeFilter: boolean | undefined;
+
   const entries: Array<FilterEntry> = cards.map((element) => ({
     element,
     title: element.dataset.title ?? "",
@@ -371,6 +376,32 @@ export function initProjectFilter(): void {
 
     if (emptyState) {
       emptyState.hidden = !(hasActiveFilter && visibleCount === 0);
+    }
+
+    if (panel) {
+      applyPanel(panel, hasActiveFilter);
+    }
+  }
+
+  // Shows the panel only when something in it matches, open while filtering
+  function applyPanel(expansion: GwExpansion, filtering: boolean): void {
+    const matches = queryElements(
+      expansion,
+      "[data-work-item]",
+      HTMLElement,
+    ).some((card) => card.style.display !== "none");
+
+    setVisible(expansion, matches);
+
+    if (filtering) {
+      openBeforeFilter ??= expansion.open;
+
+      if (matches) {
+        expansion.open = true;
+      }
+    } else if (openBeforeFilter !== undefined) {
+      expansion.open = openBeforeFilter;
+      openBeforeFilter = undefined;
     }
   }
 

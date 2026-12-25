@@ -25,12 +25,6 @@ function isArchivedItem(item: NavItem): boolean {
   return item.tags?.includes("Archive") ?? false;
 }
 
-function sortArchivedLast(items: Array<NavItem>): Array<NavItem> {
-  return items.toSorted(
-    (left, right) => Number(isArchivedItem(left)) - Number(isArchivedItem(right)),
-  );
-}
-
 function hasHacsTag(item: NavItem): boolean {
   return item.tags?.includes("HACS") ?? false;
 }
@@ -66,34 +60,46 @@ const staticIntegrations = contributions.filter(
   (item) => !isHomeAssistantOrgContribution(item),
 );
 
-const { integrations: rawIntegrationItems, integrationsSynced } =
+const { integrations: integrationCards, integrationsSynced } =
   await mergeIntegrationsWithGitHub(staticIntegrations);
 
-const integrationItems = sortArchivedLast(rawIntegrationItems);
+const leadingHaCards = dedupeByHref([
+  ...haOrgContributions,
+  ...haProjects.filter((item) => !hasHacsTag(item)),
+]);
 
-const leadingHaItems = sortArchivedLast(
-  dedupeByHref([
-    ...haOrgContributions,
-    ...haProjects.filter((item) => !hasHacsTag(item)),
-  ]),
-);
-
-const hacsItems = sortArchivedLast(dedupeByHref(haProjects.filter(hasHacsTag)));
+const hacsCards = dedupeByHref(haProjects.filter(hasHacsTag));
 
 const homeAssistantHrefs = new Set(
-  [...leadingHaItems, ...hacsItems, ...integrationItems].map(
+  [...leadingHaCards, ...hacsCards, ...integrationCards].map(
     (item) => item.href,
   ),
 );
 
 const contributionHrefs = new Set(contributions.map((item) => item.href));
 
-const activeProjects = sortArchivedLast(
-  projects.filter(
-    (item) =>
-      !homeAssistantHrefs.has(item.href) && !contributionHrefs.has(item.href),
-  ),
+const projectCards = projects.filter(
+  (item) =>
+    !homeAssistantHrefs.has(item.href) && !contributionHrefs.has(item.href),
 );
+
+// Archived items are listed only in their own panel, at the end of the page
+const archivedItems = [
+  ...projectCards,
+  ...leadingHaCards,
+  ...hacsCards,
+  ...integrationCards,
+].filter(isArchivedItem);
+
+const isCurrentItem = (item: NavItem) => !isArchivedItem(item);
+
+const activeProjects = projectCards.filter(isCurrentItem);
+
+const leadingHaItems = leadingHaCards.filter(isCurrentItem);
+
+const hacsItems = hacsCards.filter(isCurrentItem);
+
+const integrationItems = integrationCards.filter(isCurrentItem);
 
 const hasHomeAssistantSection =
   leadingHaItems.length > 0 ||
@@ -105,6 +111,7 @@ const filterableItems = [
   ...leadingHaItems,
   ...hacsItems,
   ...integrationItems,
+  ...archivedItems,
 ];
 
 const filterTags = sortTags([
@@ -329,6 +336,25 @@ Astro.response.headers.set(
                 ) : null
               }
             </div>
+          ) : null
+        }
+
+        {
+          archivedItems.length > 0 ? (
+            <gw-expansion
+              class="archived-panel"
+              heading="Archived"
+              data-filter-panel
+            >
+              <gw-grid
+                gap="l"
+                max="4"
+                class="stagger-grid project-grid"
+                data-filter-group="archived"
+              >
+                {archivedItems.map((item) => <WorkItem {...item} />)}
+              </gw-grid>
+            </gw-expansion>
           ) : null
         }
 
