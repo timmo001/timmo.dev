@@ -8,6 +8,9 @@ export type NavItem = {
   tags?: Array<string>;
   stack?: Array<string>;
   demo?: HaProjectDemo;
+  // A demo on the app's own docs site: its tile frames the embed as a preview
+  // and links to the page
+  appDemo?: { embedUrl: string; pageUrl: string };
 };
 
 export const projects: Array<NavItem> = [
@@ -160,6 +163,10 @@ export const projects: Array<NavItem> = [
     githubHref: "https://github.com/timmo001/triage",
     description:
       "Capture crashes and errors from your machines, decide which are worth fixing, and suggest fixes. Reads the systemd journal on each machine, redacts and groups crashes, failed units, and out-of-memory kills into issues on one server, with optional local or hosted decision and language models. Includes a web UI and Effect client libraries.",
+    appDemo: {
+      embedUrl: "https://triage.timmo.dev/embeds/demo/",
+      pageUrl: "https://triage.timmo.dev/demo",
+    },
   },
   {
     title: "Kestrel",
@@ -178,6 +185,10 @@ export const projects: Array<NavItem> = [
     githubHref: "https://github.com/timmo001/cardstock",
     description:
       "Greeting cards that open as paper. Make one in the web app or with the cardstock CLI: the words, a design, an effect, and pictures, video and music from their web addresses. The whole card is sealed into its link, so the server stores nothing and never sees one. Opening it shows an envelope that opens into a 3D paper card. The app at cards.timmo.dev installs on a phone or computer, and a still, MP4 or GIF can be saved to send in a chat.",
+    appDemo: {
+      embedUrl: "https://cardstock.timmo.dev/embeds/demo/",
+      pageUrl: "https://cardstock.timmo.dev/demo",
+    },
   },
   {
     title: "Particles",
@@ -210,6 +221,10 @@ export const projects: Array<NavItem> = [
     githubHref: "https://github.com/timmo001/system-bridge",
     description:
       "A bridge for your systems: a cross-platform app for Linux and Windows that exposes system information and control via an API and WebSocket server. Integrates with Home Assistant for monitoring desktops and sending commands.",
+    appDemo: {
+      embedUrl: "https://system-bridge.timmo.dev/embeds/demo/",
+      pageUrl: "https://system-bridge.timmo.dev/demo",
+    },
   },
   {
     title: "GitHub Workflows",
