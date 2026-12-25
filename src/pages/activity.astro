@@ -55,7 +55,7 @@ const isOwnRepository = (item: CurrentActivityItem) =>
   item.nameWithOwner.toLowerCase().startsWith(`${username.toLowerCase()}/`);
 
 function toDisplayItems(items: Array<CurrentActivityItem>) {
-  const displayItems = items.map((item) => {
+  return items.map((item) => {
     const knownItem = catalogue.get(item.url);
 
     return {
@@ -71,11 +71,6 @@ function toDisplayItems(items: Array<CurrentActivityItem>) {
         "Recent public work on GitHub.",
     };
   });
-
-  // Catalogued repos lead so the cards with tags and stack come first.
-  const known = displayItems.filter(({ knownItem }) => knownItem).slice(0, 6);
-
-  return [...known, ...displayItems.filter((item) => !known.includes(item))];
 }
 
 const INITIAL_ITEMS = 6;
@@ -114,7 +109,7 @@ const totals = activity
 
 <Layout
   title="Current activity | Aidan Timson (Timmo)"
-  description="Repositories Aidan Timson is contributing to and working on. The latest public commit, pull request, or review from the last 60 days comes first."
+  description="Repositories Aidan Timson is contributing to and working on, ordered by public commits, pull requests, and reviews in the last 60 days."
 >
   <SubpageHeader title="Current activity" />
   <div class="page-body">
@@ -188,8 +183,8 @@ const totals = activity
           ))}
 
           <p class="reveal intro muted">
-            Within each group, the latest commit, pull request, or review comes
-            first, then the amount of activity in this window. Activity from{" "}
+            Within each group, the most commits, pull requests, and reviews in
+            this window come first. Activity from{" "}
             {formatDate(activity.from)} to {formatDate(activity.to)}. Results
             are updated hourly and were last fetched{" "}
             {formatTimestamp(activity.fetchedAt)}.

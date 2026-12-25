@@ -67,15 +67,9 @@ function isOwnRepository(nameWithOwner: string, username: string): boolean {
 export async function getSplitActivity(
   username: string,
 ): Promise<SplitActivity> {
-  const activity = await getCurrentActivity(username);
+  const { items } = await getCurrentActivity(username);
 
-  const byScore = activity.items.toSorted(
-    (left, right) =>
-      right.score - left.score ||
-      right.latestActivityAt.getTime() - left.latestActivityAt.getTime(),
-  );
-
-  const toItem = (item: (typeof byScore)[number]): ActivityCardItem => ({
+  const toItem = (item: (typeof items)[number]): ActivityCardItem => ({
     nameWithOwner: item.nameWithOwner,
     description: item.description,
     commits: item.commits,
@@ -84,10 +78,10 @@ export async function getSplitActivity(
   });
 
   return {
-    own: byScore
+    own: items
       .filter((item) => isOwnRepository(item.nameWithOwner, username))
       .map(toItem),
-    upstream: byScore
+    upstream: items
       .filter((item) => !isOwnRepository(item.nameWithOwner, username))
       .map(toItem),
   };

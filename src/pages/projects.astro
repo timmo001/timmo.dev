@@ -11,15 +11,37 @@ import Layout from "~/layouts/Layout.astro";
 import { contributions, projects as staticProjects, type NavItem } from "~/data/navigation";
 import { sortStack } from "~/data/stack-sort";
 import { sortTags } from "~/data/tag-sort";
+import { getEnv } from "~/env";
+import { orderByActivity } from "~/lib/activity-order";
 import { mergeIntegrationsWithGitHub } from "~/lib/ha-integrations";
 import { mergeProjectsWithHaGitHub } from "~/lib/ha-projects";
 import {
   PROJECTS_CACHE_TTL_SECONDS,
   PROJECTS_STALE_SECONDS,
 } from "~/lib/stats-cache";
+import { getCurrentActivity } from "~/server/github";
 
-const { projects, haProjects, haGitHubSynced } =
-  await mergeProjectsWithHaGitHub(staticProjects);
+async function loadActivity() {
+  try {
+    return await getCurrentActivity(getEnv().GITHUB_USERNAME);
+  } catch (error) {
+    console.warn("GitHub activity unavailable; ordering by name.", error);
+
+    return undefined;
+  }
+}
+
+const [{ projects, haProjects, haGitHubSynced }, activity] = await Promise.all([
+  mergeProjectsWithHaGitHub(staticProjects),
+  loadActivity(),
+]);
+
+const orderItems = (items: Array<NavItem>) =>
+  orderByActivity(
+    items,
+    (item) => activity?.scores.get(item.githubHref ?? item.href) ?? 0,
+    (item) => item.title,
+  );
 
 function isArchivedItem(item: NavItem): boolean {
   return item.tags?.includes("Archive") ?? false;
@@ -84,20 +106,22 @@ const projectCards = projects.filter(
 );
 
 // Archived items are listed only in their own panel, at the end of the page
-const archivedItems = [
-  ...projectCards,
-  ...leadingHaCards,
-  ...hacsCards,
-  ...integrationCards,
-].filter(isArchivedItem);
+const archivedItems = orderItems(
+  [
+    ...projectCards,
+    ...leadingHaCards,
+    ...hacsCards,
+    ...integrationCards,
+  ].filter(isArchivedItem),
+);
 
 const isCurrentItem = (item: NavItem) => !isArchivedItem(item);
 
-const activeProjects = projectCards.filter(isCurrentItem);
+const activeProjects = orderItems(projectCards.filter(isCurrentItem));
 
-const leadingHaItems = leadingHaCards.filter(isCurrentItem);
+const leadingHaItems = orderItems(leadingHaCards.filter(isCurrentItem));
 
-const hacsItems = hacsCards.filter(isCurrentItem);
+const hacsItems = orderItems(hacsCards.filter(isCurrentItem));
 
 const integrationItems = integrationCards.filter(isCurrentItem);
 
@@ -127,7 +151,7 @@ const filterStack = sortStack([
 // Don't cache the static fallback, so the next request retries GitHub.
 Astro.response.headers.set(
   "Cache-Control",
-  haGitHubSynced && integrationsSynced
+  haGitHubSynced && integrationsSynced && activity
     ? `public, s-maxage=${PROJECTS_CACHE_TTL_SECONDS}, stale-while-revalidate=${PROJECTS_STALE_SECONDS}`
     : "no-store",
 );

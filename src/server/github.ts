@@ -1,3 +1,4 @@
+import { orderByActivity } from "~/lib/activity-order";
 import { addCacheExpiry, isCacheValid } from "~/lib/dates";
 import { getEnv } from "~/env";
 import { STATS_CACHE_TTL_MS } from "~/lib/stats-cache";
@@ -68,11 +69,13 @@ export type CurrentActivityItem = {
   pullRequests: number;
   reviews: number;
   score: number;
-  latestActivityAt: Date;
 };
 
 export type CurrentActivity = {
   items: Array<CurrentActivityItem>;
+  // Commits, pull requests and reviews by repository URL, for every public
+  // repository, including the archived ones and this site that `items` skips
+  scores: Map<string, number>;
   from: Date;
   to: Date;
   fetchedAt: Date;
@@ -89,7 +92,7 @@ type RepositoryContribution = {
   };
   contributions: {
     totalCount: number;
-    nodes: Array<{ occurredAt: string; commitCount?: number }>;
+    nodes?: Array<{ commitCount: number }>;
   };
 };
 
@@ -148,7 +151,6 @@ export async function getCurrentActivity(
         contributions(first: 100, orderBy: { field: OCCURRED_AT, direction: DESC }) {
           totalCount
           nodes {
-            occurredAt
             commitCount
           }
         }
@@ -162,11 +164,8 @@ export async function getCurrentActivity(
           isPrivate
           visibility
         }
-        contributions(first: 1, orderBy: { direction: DESC }) {
+        contributions(first: 1) {
           totalCount
-          nodes {
-            occurredAt
-          }
         }
       }
       pullRequestReviewContributionsByRepository(maxRepositories: 100) {
@@ -178,11 +177,8 @@ export async function getCurrentActivity(
           isPrivate
           visibility
         }
-        contributions(first: 1, orderBy: { direction: DESC }) {
+        contributions(first: 1) {
           totalCount
-          nodes {
-            occurredAt
-          }
         }
       }
     }
@@ -208,6 +204,7 @@ export async function getCurrentActivity(
   }
 
   const repositories = new Map<string, CurrentActivityItem>();
+  const scores = new Map<string, number>();
 
   const addContributions = (
     contributions: Array<RepositoryContribution>,
@@ -215,18 +212,29 @@ export async function getCurrentActivity(
   ) => {
     for (const contribution of contributions) {
       if (
-        contribution.repository.isArchived ||
         contribution.repository.isPrivate ||
-        contribution.repository.visibility !== "PUBLIC" ||
+        contribution.repository.visibility !== "PUBLIC"
+      ) {
+        continue;
+      }
+
+      const count =
+        contribution.contributions.nodes?.reduce(
+          (total, node) => total + node.commitCount,
+          0,
+        ) ?? contribution.contributions.totalCount;
+
+      const score = (scores.get(contribution.repository.url) ?? 0) + count;
+
+      scores.set(contribution.repository.url, score);
+
+      if (
+        contribution.repository.isArchived ||
         contribution.repository.nameWithOwner.toLowerCase() ===
           `${user}/timmo.dev`.toLowerCase()
       ) {
         continue;
       }
-
-      const latestActivityAt = new Date(
-        contribution.contributions.nodes[0]?.occurredAt ?? from,
-      );
 
       const item = repositories.get(contribution.repository.url) ?? {
         nameWithOwner: contribution.repository.nameWithOwner,
@@ -236,23 +244,10 @@ export async function getCurrentActivity(
         pullRequests: 0,
         reviews: 0,
         score: 0,
-        latestActivityAt,
       };
 
-      const count =
-        kind === "commits"
-          ? contribution.contributions.nodes.reduce(
-              (total, node) => total + (node.commitCount ?? 0),
-              0,
-            )
-          : contribution.contributions.totalCount;
-
       item[kind] += count;
-      item.score += count;
-
-      if (latestActivityAt > item.latestActivityAt) {
-        item.latestActivityAt = latestActivityAt;
-      }
+      item.score = score;
 
       repositories.set(contribution.repository.url, item);
     }
@@ -272,12 +267,12 @@ export async function getCurrentActivity(
   const fetchedAt = new Date();
 
   const value = {
-    items: [...repositories.values()].toSorted(
-      (left, right) =>
-        right.latestActivityAt.getTime() - left.latestActivityAt.getTime() ||
-        right.score - left.score ||
-        (left.nameWithOwner < right.nameWithOwner ? -1 : 1),
+    items: orderByActivity(
+      [...repositories.values()],
+      (item) => item.score,
+      (item) => item.nameWithOwner,
     ),
+    scores,
     from,
     to,
     fetchedAt,
