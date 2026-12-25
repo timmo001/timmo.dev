@@ -1,0 +1,28 @@
+---
+type Props = {
+  embedUrl: string;
+};
+
+const { embedUrl } = Astro.props;
+
+// The site is dark only, and the demos ignore theme messages from other origins
+const src = new URL(embedUrl);
+
+src.searchParams.set("gw-mode", "dark");
+---
+
+<iframe
+  class="app-card-demo"
+  data-demo-src={src.href}
+  title="App demo preview"
+  tabindex="-1"
+  scrolling="no"
+></iframe>
+
+<script>
+  import { initLazyDemos } from "~/scripts/lazy-demos";
+
+  initLazyDemos();
+
+  document.addEventListener("astro:page-load", initLazyDemos);
+</script>

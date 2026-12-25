@@ -97,8 +97,7 @@ export const projects: Array<NavItem> = [
     title: "Go Automate",
     tags: ["Archive", "CLI", "Home Assistant", "Automation", "WebSocket"],
     stack: ["Go", "Astro", "Starlight"],
-    href: "https://go-automate.timmo.dev",
-    githubHref: "https://github.com/timmo001/go-automate",
+    href: "https://github.com/timmo001/go-automate",
     description:
       "A utility to run common tasks: keyboard shortcuts and patched apps on Linux to trigger Home Assistant automations. A local Unix socket bridge multiplexes one Home Assistant WebSocket connection for entity watches and status-bar scripts, shipped as a systemd user service with Arch packaging. Archived and no longer maintained. Replaced by Home Assistant Bridge.",
   },
@@ -197,11 +196,11 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Music Assistant TUI",
-    tags: ["TUI", "CLI", "WebSocket"],
+    tags: ["Archive", "TUI", "CLI", "WebSocket"],
     stack: ["TypeScript", "Effect", "OpenTUI"],
     href: "https://github.com/timmo001/music-assistant-tui",
     description:
-      "A terminal client for Music Assistant built with OpenTUI and Effect. Browse players and queues over the WebSocket API, with synchronized local playback, album art in the terminal, and Arch packages for stable and git releases.",
+      "A terminal client for Music Assistant built with OpenTUI and Effect. Browse players and queues over the WebSocket API, with synchronized local playback, album art in the terminal, and Arch packages for stable and git releases. Archived and no longer maintained.",
   },
   {
     title: "System Bridge",
@@ -291,8 +290,7 @@ export const projects: Array<NavItem> = [
     title: "Pouch",
     tags: ["Archive", "Lists", "Notes"],
     stack: ["TypeScript", "Next.js", "React", "Convex", "Tailwind"],
-    href: "https://pouch.timmo.dev",
-    githubHref: "https://github.com/timmo001/pouch",
+    href: "https://github.com/timmo001/pouch",
     description:
       "Store your favorite things: a web app for organizing lists and notepads into groups with drag-and-drop reordering and real-time sync across devices. Built with Next.js, Convex, and Clerk authentication.",
   },

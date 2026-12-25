@@ -110,9 +110,9 @@ const toScriptJson = (value: HaDemoConfig) =>
 )}
 
 <script>
-  import { initLazyHaDemos } from "~/scripts/lazy-ha-demos";
+  import { initLazyDemos } from "~/scripts/lazy-demos";
 
-  initLazyHaDemos();
+  initLazyDemos();
 
-  document.addEventListener("astro:page-load", initLazyHaDemos);
+  document.addEventListener("astro:page-load", initLazyDemos);
 </script>

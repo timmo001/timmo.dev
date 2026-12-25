@@ -1,12 +1,14 @@
 /**
- * Loads Home Assistant's embed and each card's script for lazy card demos
- * (`HaCardDemo` with `lazy`) only when the demo nears the viewport, so a page
- * with several demos doesn't fetch and render them all up front.
+ * Loads lazy card demos only when they near the viewport, so a page with
+ * several demos doesn't fetch and render them all up front: Home Assistant's
+ * embed and each card's script (`HaCardDemo` with `lazy`), and each app demo's
+ * frame (`AppCardDemo`).
  */
 
 import { queryElements } from "~/scripts/dom";
 
-const LAZY_DEMO_SELECTOR = "ha-embed-provider[data-embed-src]";
+const LAZY_DEMO_SELECTOR =
+  "ha-embed-provider[data-embed-src], iframe[data-demo-src]";
 
 // Start loading a little before the demo scrolls into view.
 const ROOT_MARGIN = "400px 0px";
@@ -45,14 +47,26 @@ async function loadDemo(provider: HTMLElement): Promise<void> {
   }
 }
 
+// The address is dropped once used, so a later init doesn't reload the frame.
+function loadFrame(frame: HTMLIFrameElement): void {
+  const { demoSrc } = frame.dataset;
+
+  if (!demoSrc) {
+    return;
+  }
+
+  delete frame.dataset.demoSrc;
+  frame.src = demoSrc;
+}
+
 let observer: IntersectionObserver | undefined;
 
-export function initLazyHaDemos(): void {
+export function initLazyDemos(): void {
   observer?.disconnect();
 
-  const providers = queryElements(document, LAZY_DEMO_SELECTOR, HTMLElement);
+  const demos = queryElements(document, LAZY_DEMO_SELECTOR, HTMLElement);
 
-  if (providers.length === 0) {
+  if (demos.length === 0) {
     return;
   }
 
@@ -64,13 +78,18 @@ export function initLazyHaDemos(): void {
         }
 
         current.unobserve(entry.target);
-        void loadDemo(entry.target);
+
+        if (entry.target instanceof HTMLIFrameElement) {
+          loadFrame(entry.target);
+        } else {
+          void loadDemo(entry.target);
+        }
       }
     },
     { rootMargin: ROOT_MARGIN },
   );
 
-  for (const provider of providers) {
-    observer.observe(provider);
+  for (const demo of demos) {
+    observer.observe(demo);
   }
 }

@@ -395,9 +395,9 @@ h4 {
   border-block-start: var(--gw-border-width) solid var(--gw-color-border-quiet);
 }
 
-/* A live Home Assistant card demo above a project card's stack, under a rule
-   like the stack's: a preview of fixed height that fades out, and opens the
-   full demo when clicked. Pinned to the foot with the stack, so the stacks in
+/* A live demo above a project card's stack, under a rule like the stack's: a
+   preview of fixed height that fades out, and opens the full demo when
+   clicked. Pinned to the foot with the stack, so the stacks in
    a row line up whether a card has a demo or not. */
 .card-demo {
   display: flex;
@@ -437,7 +437,7 @@ h4 {
   outline-offset: 2px;
 }
 
-/* The cards are only a preview here; the link takes every click */
+/* The demo is only a preview here; the link takes every click */
 .card-demo-preview > gw-stack {
   height: 100%;
   pointer-events: none;
@@ -458,6 +458,18 @@ h4 {
 
 .ha-card-demo.zoomed ha-embed-dashboard {
   height: calc(12rem / 0.4);
+}
+
+/* An app's demo frame, zoomed out to match. Scaled, so the framed page only
+   gets a wider viewport: `zoom` would change its pixel ratio too. */
+.app-card-demo {
+  flex: none;
+  align-self: flex-start;
+  width: calc(100% / 0.4);
+  height: calc(12rem / 0.4);
+  border: 0;
+  transform: scale(0.4);
+  transform-origin: top left;
 }
 
 /* Cards one under another, at a dashboard column's width. Not a grid: each

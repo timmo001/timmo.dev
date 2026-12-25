@@ -1,4 +1,5 @@
 ---
+import AppCardDemo from "~/components/AppCardDemo.astro";
 import HaCardDemo from "~/components/HaCardDemo.astro";
 import TagChip from "~/components/TagChip.astro";
 import { type NavItem } from "~/data/navigation";
@@ -7,7 +8,14 @@ import { sortTags } from "~/data/tag-sort";
 
 type Props = NavItem;
 
-const { title, href, description, tags, stack, demo } = Astro.props;
+const { title, href, description, tags, stack, demo, appDemo } = Astro.props;
+
+const demoHref = demo?.pagePath ?? appDemo?.pageUrl;
+
+// An app's demo is on its docs site, so it opens like the title link does
+const demoLinkAttrs = demo
+  ? {}
+  : { target: "_blank", rel: "noopener noreferrer" };
 
 const sortedTags = tags ? sortTags(tags) : undefined;
 
@@ -43,18 +51,23 @@ const stackAttr = (stack ?? []).map((item) => item.toLowerCase()).join("|");
     </gw-row>
   )}
   <p class="card-text">{description}</p>
-  {demo && (
+  {demoHref && (
     <div class="card-demo">
       <a
         class="card-demo-preview"
-        href={demo.pagePath}
+        href={demoHref}
+        {...demoLinkAttrs}
         aria-label={`Open the ${title} demo`}
       >
         <gw-stack justify="center" inert>
-          <HaCardDemo demo={demo} lazy />
+          {demo ? (
+            <HaCardDemo demo={demo} lazy />
+          ) : (
+            appDemo && <AppCardDemo embedUrl={appDemo.embedUrl} />
+          )}
         </gw-stack>
       </a>
-      <a class="text-link" href={demo.pagePath}>
+      <a class="text-link" href={demoHref} {...demoLinkAttrs}>
         Open demo
       </a>
     </div>
