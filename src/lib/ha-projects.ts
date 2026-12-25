@@ -4,7 +4,6 @@ import {
   getHaProjectKind,
   getRepoNameFromHref,
   HA_PROJECT_DEFAULT_TAGS,
-  HA_PROJECT_KIND_ORDER,
   titleFromHaRepoName,
   type HaProjectKind,
 } from "~/lib/ha-project-kinds";
@@ -43,37 +42,17 @@ function mergeHaProject(
   };
 }
 
-function compareLastUpdated(
-  left: string | null | undefined,
-  right: string | null | undefined,
-): number {
-  const leftTime = left ? Date.parse(left) : 0;
-  const rightTime = right ? Date.parse(right) : 0;
-
-  return rightTime - leftTime;
-}
-
-type HaProjectEntry = {
-  repoName: string;
-  kind: HaProjectKind;
-  item: NavItem;
-  lastUpdatedAt: string | null;
-  staticIndex: number;
-};
-
 function buildHaProjectBlock(
   haStatic: Array<NavItem>,
   githubProjects: Array<GitHubHaProject>,
 ): Array<NavItem> {
   const staticByRepo = new Map<string, NavItem>();
-  const staticIndexByRepo = new Map<string, number>();
 
-  for (const [index, item] of haStatic.entries()) {
+  for (const item of haStatic) {
     const repoName = getRepoNameFromHref(item.href);
 
     if (repoName) {
       staticByRepo.set(repoName, item);
-      staticIndexByRepo.set(repoName, index);
     }
   }
 
@@ -83,7 +62,7 @@ function buildHaProjectBlock(
 
   const repoNames = new Set([...staticByRepo.keys(), ...githubByRepo.keys()]);
 
-  const entries: Array<HaProjectEntry> = [];
+  const items: Array<NavItem> = [];
 
   for (const repoName of repoNames) {
     const kind = getHaProjectKind(repoName);
@@ -98,41 +77,12 @@ function buildHaProjectBlock(
       continue;
     }
 
-    entries.push({
-      repoName,
-      kind,
-      item: mergeHaProject(
-        repoName,
-        kind,
-        staticByRepo.get(repoName),
-        githubItem,
-      ),
-      lastUpdatedAt: githubItem?.lastUpdatedAt ?? null,
-      staticIndex: staticIndexByRepo.get(repoName) ?? Number.MAX_SAFE_INTEGER,
-    });
+    items.push(
+      mergeHaProject(repoName, kind, staticByRepo.get(repoName), githubItem),
+    );
   }
 
-  return entries
-    .toSorted((left, right) => {
-      const kindDiff =
-        HA_PROJECT_KIND_ORDER[left.kind] - HA_PROJECT_KIND_ORDER[right.kind];
-
-      if (kindDiff !== 0) {
-        return kindDiff;
-      }
-
-      const dateDiff = compareLastUpdated(
-        left.lastUpdatedAt,
-        right.lastUpdatedAt,
-      );
-
-      if (dateDiff !== 0) {
-        return dateDiff;
-      }
-
-      return left.staticIndex - right.staticIndex;
-    })
-    .map((entry) => entry.item);
+  return items;
 }
 
 export async function getHaProjectDemos(): Promise<

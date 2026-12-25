@@ -36,13 +36,6 @@ const HA_PROJECTS_QUERY = `query ($login: String!) {
         description
         url
         isArchived
-        pushedAt
-        releases(first: 1, orderBy: { field: CREATED_AT, direction: DESC }) {
-          nodes {
-            tagName
-            publishedAt
-          }
-        }
         latestRelease {
           tagName
           releaseAssets(first: 100) {
@@ -53,46 +46,10 @@ const HA_PROJECTS_QUERY = `query ($login: String!) {
             }
           }
         }
-        tagRefs: refs(refPrefix: "refs/tags/", first: 1, orderBy: { field: TAG_COMMIT_DATE, direction: DESC }) {
-          nodes {
-            name
-            target {
-              ... on Commit {
-                committedDate
-              }
-              ... on Tag {
-                target {
-                  ... on Commit {
-                    committedDate
-                  }
-                }
-              }
-            }
-          }
-        }
       }
     }
   }
 }`;
-
-function getLastUpdatedAt(repo: HaProjectRepo): string | null {
-  const releaseDate = repo.releases.nodes[0]?.publishedAt;
-
-  if (releaseDate) {
-    return releaseDate;
-  }
-
-  const tagTarget = repo.tagRefs.nodes[0]?.target;
-
-  const tagDate =
-    tagTarget?.committedDate ?? tagTarget?.target?.committedDate ?? null;
-
-  if (tagDate) {
-    return tagDate;
-  }
-
-  return repo.pushedAt ?? null;
-}
 
 // Commit.file errors when the file is missing, while Repository.object
 // returns null, so the demo files are read in a second query by tag.
@@ -260,7 +217,6 @@ function mapRepoToHaProject(
     description: repo.description,
     url: repo.url,
     isArchived: repo.isArchived,
-    lastUpdatedAt: getLastUpdatedAt(repo),
     demo: getDemo(repo, releaseDemoText, local),
   };
 }

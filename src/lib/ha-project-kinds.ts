@@ -6,12 +6,6 @@ const KIND_PREFIX: Record<HaProjectKind, string> = {
   cardFeature: "ha-card-feature-",
 };
 
-export const HA_PROJECT_KIND_ORDER: Record<HaProjectKind, number> = {
-  dashboard: 0,
-  card: 1,
-  cardFeature: 2,
-};
-
 export const HA_PROJECT_DEFAULT_TAGS: Record<HaProjectKind, Array<string>> = {
   dashboard: ["HACS", "Home Assistant Dashboard"],
   card: ["HACS", "Home Assistant Card"],

@@ -5,7 +5,6 @@ export type GitHubHaProject = {
   description: string | null;
   url: string;
   isArchived: boolean;
-  lastUpdatedAt: string | null;
   demo: HaProjectDemo | null;
 };
 
@@ -17,13 +16,6 @@ export type HaProjectsQueryResult = {
         description: string | null;
         url: string;
         isArchived: boolean;
-        pushedAt: string;
-        releases: {
-          nodes: Array<{
-            tagName: string;
-            publishedAt: string | null;
-          }>;
-        };
         latestRelease: {
           tagName: string;
           releaseAssets: {
@@ -34,17 +26,6 @@ export type HaProjectsQueryResult = {
             }>;
           };
         } | null;
-        tagRefs: {
-          nodes: Array<{
-            name: string;
-            target: {
-              committedDate?: string;
-              target?: {
-                committedDate?: string;
-              };
-            };
-          }>;
-        };
       }>;
     };
   };
