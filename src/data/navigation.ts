@@ -41,11 +41,11 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Herdr Mascot",
-    tags: ["Plugins", "Herdr"],
+    tags: ["Archive", "Plugins", "Herdr"],
     stack: ["TypeScript", "Effect"],
     href: "https://github.com/timmo001/herdr-mascot",
     description:
-      "Herdr plugin that draws an animated mascot on the active pane. Cat, dog, and robot packs in pixel and illustrated styles hop when you switch panes, with configurable size, position, opacity, and per-directory pack selection.",
+      "Herdr plugin that draws an animated mascot on the active pane. Cat, dog, and robot packs in pixel and illustrated styles hop when you switch panes, with configurable size, position, opacity, and per-directory pack selection. Archived and no longer maintained.",
   },
   {
     title: "Effect GH",
