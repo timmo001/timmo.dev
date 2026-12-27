@@ -192,8 +192,8 @@ importers:
         specifier: 3.7.8
         version: 3.7.8
       '@timmo001/groundwork-tokens':
-        specifier: 0.85.0
-        version: 0.85.0(redis@6.4.0)
+        specifier: 0.114.0
+        version: 0.114.0(@effect/platform-node@4.2.1(effect@4.2.2)(redis@6.4.0))(effect@4.2.2)
       '@timmo001/groundwork-ui':
         specifier: 0.85.0
         version: 0.85.0(@codemirror/language@6.13.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.3)(@lezer/highlight@1.2.5)(supports-color@10.2.2)
@@ -2090,9 +2090,12 @@ packages:
   '@tanstack/virtual-core@3.22.1':
     resolution: {integrity: sha512-2J0eSn/KcSCY9uhKQ9FjCKX3itD2U3rHDbI1cJt6c+0VmQI8Al1urfRsUsRlSS7KuFB4iKNdxg870nazEGUW8A==}
 
-  '@timmo001/groundwork-tokens@0.85.0':
-    resolution: {integrity: sha512-HoxSvv5Tcyyc10EULgfZiclWvwmn3me+Sf6xmKRv9hPC4EWgmM0Bfsaj37QzzoR+YGGi1PsGSS+XHoj8X9adEw==}
+  '@timmo001/groundwork-tokens@0.114.0':
+    resolution: {integrity: sha512-ohpHAPZpvo6UtXglP+NyyfynsXugkO84HOzFe6nW1ofTnIUcm2kIx1/P2v2++8LaAjpjWnjilCqbn+jsUgd8zw==}
     hasBin: true
+    peerDependencies:
+      '@effect/platform-node': ^4.2.1
+      effect: ^4.2.1
 
   '@timmo001/groundwork-ui@0.85.0':
     resolution: {integrity: sha512-p8dkANRN/7P0vG8lxFQukeWXGxIB+zBW+454E0znpc2UR1Z5scQi7QeRbF+76yfo4lmC5VIhDNYaszv/B8Or1A==}
@@ -2500,9 +2503,6 @@ packages:
   dunder-proto@1.0.1:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
     engines: {node: '>= 0.4'}
-
-  effect@4.2.1:
-    resolution: {integrity: sha512-8iAVVp7ERkoZ/UnvdLryTMv84qJZTdcBHDJgKuPWsfZNrIvcE+otuWtFeEXvobvCmJqoJ++V18Va7ZjNbF2+xw==}
 
   effect@4.2.2:
     resolution: {integrity: sha512-iYBilUlMJY+NaRfUTB9XmljxG4Dm/q7NDTo6CP5qocYvB91+3XzcFtJnVxKHqU09HZ509TxPtQegXad6Uqnrpg==}
@@ -4363,15 +4363,6 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@effect/platform-node-shared@4.2.1(effect@4.2.1)':
-    dependencies:
-      '@types/ws': 8.18.2
-      effect: 4.2.1
-      ws: 8.23.2
-    transitivePeerDependencies:
-      - bufferutil
-      - utf-8-validate
-
   '@effect/platform-node-shared@4.2.1(effect@4.2.2)':
     dependencies:
       '@types/ws': 8.18.2
@@ -4386,16 +4377,6 @@ snapshots:
       '@types/ws': 8.18.2
       effect: 4.2.2
       ws: 8.23.2
-    transitivePeerDependencies:
-      - bufferutil
-      - utf-8-validate
-
-  '@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0)':
-    dependencies:
-      '@effect/platform-node-shared': 4.2.1(effect@4.2.1)
-      effect: 4.2.1
-      redis: 6.4.0
-      undici: 8.14.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -5250,16 +5231,12 @@ snapshots:
 
   '@tanstack/virtual-core@3.22.1': {}
 
-  '@timmo001/groundwork-tokens@0.85.0(redis@6.4.0)':
+  '@timmo001/groundwork-tokens@0.114.0(@effect/platform-node@4.2.1(effect@4.2.2)(redis@6.4.0))(effect@4.2.2)':
     dependencies:
-      '@effect/platform-node': 4.2.1(effect@4.2.1)(redis@6.4.0)
+      '@effect/platform-node': 4.2.1(effect@4.2.2)(redis@6.4.0)
       '@types/culori': 4.0.1
       culori: 4.0.2
-      effect: 4.2.1
-    transitivePeerDependencies:
-      - bufferutil
-      - redis
-      - utf-8-validate
+      effect: 4.2.2
 
   '@timmo001/groundwork-ui@0.85.0(@codemirror/language@6.13.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.3)(@lezer/highlight@1.2.5)(supports-color@10.2.2)':
     dependencies:
@@ -5730,8 +5707,6 @@ snapshots:
       call-bind-apply-helpers: 1.0.2
       es-errors: 1.3.0
       gopd: 1.2.0
-
-  effect@4.2.1: {}
 
   effect@4.2.2: {}
 
