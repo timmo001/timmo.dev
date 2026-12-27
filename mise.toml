@@ -3,7 +3,7 @@ node = "26.15.1"
 aube = "v2.13.0"
 bun = "1.5.0"
 # The hk pre-push hook and the linters it runs, matching timmo001/workflows.
-hk = "2.17.0"
+hk = "2.19.0"
 pkl = "0.33.2"
 "npm:markdownlint-cli2" = "0.25.0"
 "pipx:yamllint" = "1.38.0"
