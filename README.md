@@ -17,7 +17,7 @@ aube install
 aube run dev
 ```
 
-Node and aube are pinned in `mise.toml`. aube installs from `pnpm-lock.yaml`, which stays the lockfile so Renovate keeps updating it. Run the local and CI checks in parallel with:
+Node and aube are pinned in `mise.toml`. aube installs from `pnpm-lock.yaml`, which stays the lockfile so Upkeep keeps updating it. Run the local and CI checks in parallel with:
 
 ```sh
 mise run check ::: build

@@ -2,9 +2,9 @@
 
 ## Project Shape
 
-- Single-package Astro 7 site using [aube](https://aube.sh) as the package manager; `pnpm-lock.yaml` is the lockfile and aube reads and writes it in place, so Renovate keeps updating it as a pnpm lockfile.
+- Single-package Astro 7 site using [aube](https://aube.sh) as the package manager; `pnpm-lock.yaml` is the lockfile and aube reads and writes it in place, so Upkeep keeps updating it as a pnpm lockfile.
 - Requires Node `>=22.12.0` from `package.json#engines`.
-- `mise.toml` pins Node, aube and Bun for local checks, CI and deploys. `package.json#packageManager` still pins pnpm so Renovate updates `pnpm-lock.yaml` with a matching pnpm; aube accepts a pnpm pin without complaint.
+- `mise.toml` pins Node, aube and Bun for local checks, CI and deploys. `package.json#packageManager` still pins pnpm so Upkeep updates `pnpm-lock.yaml` with a matching pnpm; aube accepts a pnpm pin without complaint.
 - `pnpm-workspace.yaml` holds the build approvals (`allowBuilds`) and release-age setting; aube reads it as its workspace config.
 - Astro pages live in `src/pages`; shared layout is `src/layouts/Layout.astro`. The UI is built from [Groundwork](https://groundwork.timmo.dev)'s `gw-` web components (`@timmo001/groundwork-ui`) and `--gw-*` tokens (`@timmo001/groundwork-tokens`); site-only styles, the font face and motion live in `src/styles/site.css`.
 - Use the `~/*` import alias for `src/*`; it is configured in both `tsconfig.json` and `astro.config.mjs`.
