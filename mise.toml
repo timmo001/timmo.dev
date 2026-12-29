@@ -1,6 +1,6 @@
 [tools]
 node = "26.15.1"
-aube = "v2.13.0"
+aube = "v2.14.0"
 bun = "1.5.0"
 # The hk pre-push hook and the linters it runs, matching timmo001/workflows.
 hk = "2.19.0"
