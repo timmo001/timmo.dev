@@ -98,7 +98,7 @@ const tagStyles = new Map(
     "GitHub Actions": {
       backgroundColor: "#24292f",
     },
-    HACS: {
+    Marketplace: {
       backgroundColor: "#6d28d9",
     },
     Herdr: {

@@ -3,7 +3,7 @@ const DEFAULT_TAG_WEIGHT = 100;
 const tagWeights = new Map(
   Object.entries({
     Archive: -1,
-    HACS: 0,
+    Marketplace: 0,
     Contribution: 1,
     "Home Assistant Integration": 2,
     "Home Assistant Card": 3,

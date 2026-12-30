@@ -7,9 +7,9 @@ const KIND_PREFIX: Record<HaProjectKind, string> = {
 };
 
 export const HA_PROJECT_DEFAULT_TAGS: Record<HaProjectKind, Array<string>> = {
-  dashboard: ["HACS", "Home Assistant Dashboard"],
-  card: ["HACS", "Home Assistant Card"],
-  cardFeature: ["HACS", "Home Assistant Card Feature"],
+  dashboard: ["Marketplace", "Home Assistant Dashboard"],
+  card: ["Marketplace", "Home Assistant Card"],
+  cardFeature: ["Marketplace", "Home Assistant Card Feature"],
 };
 
 export function getHaProjectKind(repoName: string): HaProjectKind | null {

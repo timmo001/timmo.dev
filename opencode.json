@@ -31,31 +31,31 @@
     },
     "ha-dashboard-maintenance": {
       "repository": "timmo001/ha-dashboard-maintenance",
-      "description": "Home Assistant dashboard (HACS) for low batteries, repairs, updates, offline devices, and stale sensors, with room-by-room views and a summary tile."
+      "description": "Home Assistant dashboard (Marketplace) for low batteries, repairs, updates, offline devices, and stale sensors, with room-by-room views and a summary tile."
     },
     "ha-card-calendar-agenda": {
       "repository": "timmo001/ha-card-calendar-agenda",
-      "description": "Home Assistant card (HACS) showing upcoming calendar events in a list, with multi-calendar selection, look-ahead window, and optional duplicate collapsing."
+      "description": "Home Assistant card (Marketplace) showing upcoming calendar events in a list, with multi-calendar selection, look-ahead window, and optional duplicate collapsing."
     },
     "ha-card-energy-breakdown": {
       "repository": "timmo001/ha-card-energy-breakdown",
-      "description": "Home Assistant card (HACS) showing current power usage broken down by room and device, from a whole-home view down to individual entities."
+      "description": "Home Assistant card (Marketplace) showing current power usage broken down by room and device, from a whole-home view down to individual entities."
     },
     "ha-card-tile-popup": {
       "repository": "timmo001/ha-card-tile-popup",
-      "description": "Home Assistant card (HACS): a dashboard tile that opens a panel with more cards inside, for hiding controls or detail behind a single tap."
+      "description": "Home Assistant card (Marketplace): a dashboard tile that opens a panel with more cards inside, for hiding controls or detail behind a single tap."
     },
     "ha-card-anchor": {
       "repository": "timmo001/ha-card-anchor",
-      "description": "Home Assistant card (HACS) that links to a specific place on a long dashboard, opening a URL with an anchor to jump to a section."
+      "description": "Home Assistant card (Marketplace) that links to a specific place on a long dashboard, opening a URL with an anchor to jump to a section."
     },
     "ha-card-feature-weather-forecast": {
       "repository": "timmo001/ha-card-feature-weather-forecast",
-      "description": "Home Assistant tile card feature (HACS) adding a forecast strip to weather entities, with configurable period count and temperature rounding."
+      "description": "Home Assistant tile card feature (Marketplace) adding a forecast strip to weather entities, with configurable period count and temperature rounding."
     },
     "ha-card-feature-state": {
       "repository": "timmo001/ha-card-feature-state",
-      "description": "Home Assistant tile card feature (HACS) showing an entity's state, attributes, or extra detail like area name, with adjustable text size."
+      "description": "Home Assistant tile card feature (Marketplace) showing an entity's state, attributes, or extra detail like area name, with adjustable text size."
     },
     "home-assistant-frontend": {
       "repository": "home-assistant/frontend",

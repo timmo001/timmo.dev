@@ -327,7 +327,7 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Dashboard Collections",
-    tags: ["HACS", "Home Assistant Dashboard"],
+    tags: ["Marketplace", "Home Assistant Dashboard"],
     stack: ["TypeScript", "Lit"],
     href: "https://github.com/timmo001/ha-dashboard-collections",
     description:
@@ -335,7 +335,7 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Dashboard Maintenance",
-    tags: ["HACS", "Home Assistant Dashboard", "Monitoring"],
+    tags: ["Marketplace", "Home Assistant Dashboard", "Monitoring"],
     stack: ["TypeScript", "Lit"],
     href: "https://github.com/timmo001/ha-dashboard-maintenance",
     description:
@@ -343,7 +343,7 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Calendar Agenda",
-    tags: ["HACS", "Home Assistant Card", "Calendar"],
+    tags: ["Marketplace", "Home Assistant Card", "Calendar"],
     stack: ["TypeScript", "Lit"],
     href: "https://github.com/timmo001/ha-card-calendar-agenda",
     description:
@@ -351,7 +351,7 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Energy Breakdown",
-    tags: ["HACS", "Home Assistant Card", "Energy", "Monitoring"],
+    tags: ["Marketplace", "Home Assistant Card", "Energy", "Monitoring"],
     stack: ["TypeScript", "Lit"],
     href: "https://github.com/timmo001/ha-card-energy-breakdown",
     description:
@@ -359,7 +359,7 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Tile Popup",
-    tags: ["HACS", "Home Assistant Card", "Navigation"],
+    tags: ["Marketplace", "Home Assistant Card", "Navigation"],
     stack: ["TypeScript", "Lit"],
     href: "https://github.com/timmo001/ha-card-tile-popup",
     description:
@@ -367,7 +367,7 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Camera Views",
-    tags: ["HACS", "Home Assistant Card", "Cameras"],
+    tags: ["Marketplace", "Home Assistant Card", "Cameras"],
     stack: ["TypeScript", "Lit"],
     href: "https://github.com/timmo001/ha-card-camera-views",
     description:
@@ -375,7 +375,7 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Anchor",
-    tags: ["HACS", "Home Assistant Card", "Navigation"],
+    tags: ["Marketplace", "Home Assistant Card", "Navigation"],
     stack: ["TypeScript", "Lit"],
     href: "https://github.com/timmo001/ha-card-anchor",
     description:
@@ -383,7 +383,7 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Weather Forecast",
-    tags: ["HACS", "Home Assistant Card Feature", "Forecast"],
+    tags: ["Marketplace", "Home Assistant Card Feature", "Forecast"],
     stack: ["TypeScript", "Lit"],
     href: "https://github.com/timmo001/ha-card-feature-weather-forecast",
     description:
@@ -391,7 +391,7 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "State",
-    tags: ["HACS", "Home Assistant Card Feature", "Monitoring"],
+    tags: ["Marketplace", "Home Assistant Card Feature", "Monitoring"],
     stack: ["TypeScript", "Lit"],
     href: "https://github.com/timmo001/ha-card-feature-state",
     description:
@@ -490,7 +490,7 @@ export const contributions: Array<NavItem> = [
   },
   {
     title: "GoXLR Utility",
-    tags: ["Archive", "Home Assistant Integration", "HACS"],
+    tags: ["Archive", "Home Assistant Integration", "Marketplace"],
     stack: ["Python", "Home Assistant"],
     href: "https://github.com/timmo001/homeassistant-integration-goxlr-utility",
     description:

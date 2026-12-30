@@ -33,7 +33,7 @@ function getIntegrationSortWeight(item: NavItem): number {
     return 0;
   }
 
-  if (tags.includes("HACS")) {
+  if (tags.includes("Marketplace")) {
     return 1;
   }
 

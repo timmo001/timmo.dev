@@ -47,8 +47,8 @@ function isArchivedItem(item: NavItem): boolean {
   return item.tags?.includes("Archive") ?? false;
 }
 
-function hasHacsTag(item: NavItem): boolean {
-  return item.tags?.includes("HACS") ?? false;
+function hasMarketplaceTag(item: NavItem): boolean {
+  return item.tags?.includes("Marketplace") ?? false;
 }
 
 function dedupeByHref(items: Array<NavItem>): Array<NavItem> {
@@ -87,13 +87,13 @@ const { integrations: integrationCards, integrationsSynced } =
 
 const leadingHaCards = dedupeByHref([
   ...haOrgContributions,
-  ...haProjects.filter((item) => !hasHacsTag(item)),
+  ...haProjects.filter((item) => !hasMarketplaceTag(item)),
 ]);
 
-const hacsCards = dedupeByHref(haProjects.filter(hasHacsTag));
+const marketplaceCards = dedupeByHref(haProjects.filter(hasMarketplaceTag));
 
 const homeAssistantHrefs = new Set(
-  [...leadingHaCards, ...hacsCards, ...integrationCards].map(
+  [...leadingHaCards, ...marketplaceCards, ...integrationCards].map(
     (item) => item.href,
   ),
 );
@@ -110,7 +110,7 @@ const archivedItems = orderItems(
   [
     ...projectCards,
     ...leadingHaCards,
-    ...hacsCards,
+    ...marketplaceCards,
     ...integrationCards,
   ].filter(isArchivedItem),
 );
@@ -121,19 +121,19 @@ const activeProjects = orderItems(projectCards.filter(isCurrentItem));
 
 const leadingHaItems = orderItems(leadingHaCards.filter(isCurrentItem));
 
-const hacsItems = orderItems(hacsCards.filter(isCurrentItem));
+const marketplaceItems = orderItems(marketplaceCards.filter(isCurrentItem));
 
 const integrationItems = integrationCards.filter(isCurrentItem);
 
 const hasHomeAssistantSection =
   leadingHaItems.length > 0 ||
-  hacsItems.length > 0 ||
+  marketplaceItems.length > 0 ||
   integrationItems.length > 0;
 
 const filterableItems = [
   ...activeProjects,
   ...leadingHaItems,
-  ...hacsItems,
+  ...marketplaceItems,
   ...integrationItems,
   ...archivedItems,
 ];
@@ -278,8 +278,8 @@ Astro.response.headers.set(
               }
 
               {
-                hacsItems.length > 0 ? (
-                  <div class="project-group" data-filter-group="ha-hacs">
+                marketplaceItems.length > 0 ? (
+                  <div class="project-group" data-filter-group="ha-marketplace">
                     <h5
                       id="community-dashboards-and-cards"
                       class="reveal subsubsection-heading"
@@ -314,7 +314,7 @@ Astro.response.headers.set(
                       </span>
                     </h5>
                     <gw-grid gap="l" max="4" class="stagger-grid project-grid">
-                      {hacsItems.map((item) => <WorkItem {...item} />)}
+                      {marketplaceItems.map((item) => <WorkItem {...item} />)}
                     </gw-grid>
                   </div>
                 ) : null
