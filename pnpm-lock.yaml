@@ -197,8 +197,8 @@ importers:
         specifier: 3.7.8
         version: 3.7.8
       '@timmo001/groundwork-tokens':
-        specifier: 0.115.0
-        version: 0.115.0(@effect/platform-node@4.2.2(effect@4.2.3)(redis@6.4.0))(effect@4.2.3)
+        specifier: 0.116.0
+        version: 0.116.0(@effect/platform-node@4.2.2(effect@4.2.3)(redis@6.4.0))(effect@4.2.3)
       '@timmo001/groundwork-ui':
         specifier: 0.115.0
         version: 0.115.0(@codemirror/language@6.13.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.5)(@lezer/highlight@1.2.5)(supports-color@10.2.2)
@@ -2163,8 +2163,8 @@ packages:
   '@tanstack/virtual-core@3.22.2':
     resolution: {integrity: sha512-z/4l0ofpCPSTQPOlKp7BEzCr0ojvKwjJ1RYadtgILUqhTM15hsRPJ5nCKCWRiphZzqT9tBJjBD+Ol81FgK+PCg==}
 
-  '@timmo001/groundwork-tokens@0.115.0':
-    resolution: {integrity: sha512-WRuCjtKbvT3t9A59/NXPZcLamm09l27kejtbA3UUrhGI3aijBfJBqCYODx54tnRws16looHg0Z9qDYMtMfoIEg==}
+  '@timmo001/groundwork-tokens@0.116.0':
+    resolution: {integrity: sha512-Sen8XlVDpaL2T6nPdW+yIrYGMUwoYuDAkHdoKrbBWp9NDDOH4pin6ldE2Nq6R8z4HOnwLNDEEa0XufBvwdCRWg==}
     hasBin: true
     peerDependencies:
       '@effect/platform-node': ^4.2.1
@@ -5185,7 +5185,7 @@ snapshots:
 
   '@tanstack/virtual-core@3.22.2': {}
 
-  '@timmo001/groundwork-tokens@0.115.0(@effect/platform-node@4.2.2(effect@4.2.3)(redis@6.4.0))(effect@4.2.3)':
+  '@timmo001/groundwork-tokens@0.116.0(@effect/platform-node@4.2.2(effect@4.2.3)(redis@6.4.0))(effect@4.2.3)':
     dependencies:
       '@effect/platform-node': 4.2.2(effect@4.2.3)(redis@6.4.0)
       '@types/culori': 4.0.1
