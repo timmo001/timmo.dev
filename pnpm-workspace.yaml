@@ -15,7 +15,12 @@ savePrefix: ""
 # whose css-what and domutils have security alerts. css-select 7 is the first to
 # take the fixed majors of both. Remove these once Astro's svgo allows
 # css-select 7, css-what 8.1.0 and domutils 4.1.0 or newer.
+#
+# miniflare 5.20261217.1 and @cloudflare/vite-plugin 2.2.3, which wrangler and
+# @astrojs/cloudflare bring in, pin ws to exactly 8.23.1, which has security
+# alerts. Remove the ws override once both ask for ws 8.23.4 or newer.
 overrides:
   css-select: ^7.0.0
   css-what: ^8.1.0
   domutils: ^4.1.0
+  ws: ^8.23.4
