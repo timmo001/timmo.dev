@@ -37,7 +37,14 @@ export function loadClip(video: HTMLVideoElement) {
 function update(video: HTMLVideoElement) {
   const held = [...holds.values()].some((except) => !except?.contains(video));
 
-  if (paused || held || document.hidden || !onScreen.has(video)) {
+  // A clip that doesn't loop stays on its last picture once it ends
+  if (
+    paused ||
+    held ||
+    video.ended ||
+    document.hidden ||
+    !onScreen.has(video)
+  ) {
     video.pause();
 
     return;

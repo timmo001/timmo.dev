@@ -11,10 +11,19 @@ type Props = {
   label?: string;
   // For the clip at the top of a page
   eager?: boolean;
+  // Off where something follows the clip's end, as in a tour
+  loop?: boolean;
   class?: string;
 };
 
-const { clip, label, eager = false, class: className } = Astro.props;
+const {
+  clip,
+  label,
+  eager = false,
+  loop = true,
+  class: className,
+} = Astro.props;
+
 const tall = clip?.tall;
 
 const name =
@@ -57,7 +66,7 @@ const name =
       data-tall-src={tall?.src}
       crossorigin={clip.captions ? "anonymous" : undefined}
       muted
-      loop
+      loop={loop}
       playsinline
       preload="none"
       disableRemotePlayback
