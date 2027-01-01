@@ -10,10 +10,7 @@ export type ProjectDetails = {
 
 const LICENCE = { term: "Licence", text: "Apache 2.0" };
 
-// By project id
-type DetailsByProject = Record<string, ProjectDetails>;
-
-export const projectDetails: DetailsByProject = {
+const byProject = {
   "system-bridge": {
     made: "Its data is made up.",
     runsOn: [
@@ -109,8 +106,12 @@ export const projectDetails: DetailsByProject = {
         text: "The CLI prints JSON for bars.",
         link: { label: "Bar JSON", href: "https://ha-bridge.timmo.dev/using/bar-json" },
       },
-      { term: "Code", text: "Effect libraries on npm and JSR." },
       LICENCE,
     ],
   },
-};
+} satisfies Record<string, ProjectDetails>;
+
+// By project id
+export const projectDetails = new Map<string, ProjectDetails>(
+  Object.entries(byProject),
+);

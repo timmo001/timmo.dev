@@ -25,7 +25,7 @@ if (!project) {
 
 Astro.response.headers.set("Cache-Control", list.cacheControl);
 
-const details = projectDetails[project.id];
+const details = projectDetails.get(project.id);
 const next = nextProject(list, project.id);
 const nextLoop = next?.media?.loop;
 const further = project.media?.clips?.slice(1) ?? [];
