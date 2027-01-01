@@ -25,6 +25,10 @@
 - Run lint, typecheck and format check in parallel: `mise run check`.
 - Pre-push hooks: `hk.pkl` runs the shared Markdown, YAML, Actions and shell lints plus Oxlint on the files a push changes. Run them by hand with `hk check --all`; `hk install --global --mise` once per machine installs the hook.
 - Run lint, typecheck, format check and the build in parallel, as CI does: `mise run check ::: build`.
+- Tests (the merged project list and the ready check): `aube run test`.
+- `aube run check:live` fails, naming each, while a featured project has no real clip, any media isn't on `https://files.timmo.dev/public/demos/`, or a "beta" label's release is out. It isn't part of CI.
+- `aube run stand-ins <folder>` fills the gitignored `public/preview-media/` with temporary clips and music, and `aube run make-reel` then cuts the reel (`src/data/reel.json`) from the featured loops. Run `make-reel` again after changing what's featured or one of their loops.
+- `aube run preview:local` serves the built site on `127.0.0.1:4390` only and fails if that's taken; `PREVIEW_HOST` names one more host it answers to.
 
 ## Background Dev Servers
 
@@ -48,7 +52,10 @@
 
 ## Data Flow
 
-- Project and contribution cards start from `src/data/navigation.ts`.
+- Project and contribution cards start from `src/data/navigation.ts`. `show`, `group`, `line` and `logo` there decide what the home page does with each, and `homeOrder` orders its large cards and logo strip.
+- `getProjectList` (`src/server/project-list.ts`) is the one list for the home page, Projects and project pages: `navigation.ts` merged with what GitHub finds by `buildProjectList` (`src/lib/project-list.ts`). With `timeoutMs` it renders the committed list rather than wait for GitHub, and its `cacheControl` is then short. Releases and last changes are fetched only for featured and strip repositories, as one query for those is much quicker than listing all.
+- Clips and music are listed in `src/data/demos.json` (types in `src/lib/demos.ts`), with `standIn: true` until the real one is approved. `src/components/media/` has `Clip`, `PauseClips` and `MusicButton`; their behaviour is in `src/scripts/media/`. Nothing fetches a sound file before a press, and with less motion no clip moves until asked.
+- `/logos/<id>` serves a listed project's logo from its own repository, cached for a day.
 - `src/pages/projects.astro` is server-rendered (`prerender = false`) and augments Home Assistant projects and integrations from GitHub when `GITHUB_TOKEN` is available, then falls back to static data when sync fails. It and the demo pages are cached at the edge and in the sync's module cache for `PROJECTS_CACHE_TTL_*` (10 minutes) in `src/lib/stats-cache.ts`, so new releases show up soon, and the edge serves a stale page for up to `PROJECTS_STALE_SECONDS` (a day) while it refreshes in the background, so visitors rarely wait on the sync; it sends `no-store` when it falls back so the next request retries GitHub.
 - `orderByActivity` (`src/lib/activity-order.ts`) is the one order for `/projects`, `/activity` and the README activity cards: my public commits, pull requests and reviews per repository in the last 60 days, from `getCurrentActivity`, then name. Without GitHub, `/projects` goes by name alone. The order in `navigation.ts` only matters for Home Assistant integrations, as Core ones have no repository of their own to score.
 - `src/pages/projects.astro` lists items tagged `Archive` only in the closed "Archived" panel at its end; `src/scripts/project-filter.ts` opens it while a search or filter matches something in it.

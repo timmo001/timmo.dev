@@ -23,15 +23,14 @@ export default defineConfig({
     process.env.ALCHEMY_ASTRO_BUILD === "1"
       ? undefined
       : cloudflare({ imageService: "compile" }),
+  // A preview may answer to one more host name, given in PREVIEW_HOST
+  server: {
+    allowedHosts: process.env.PREVIEW_HOST ? [process.env.PREVIEW_HOST] : [],
+  },
   session: {
     driver: sessionDrivers.lruCache({ max: 100 }),
   },
   vite: {
-    // A preview may answer to one more host name, given in PREVIEW_HOST
-    preview: {
-      allowedHosts: process.env.PREVIEW_HOST ? [process.env.PREVIEW_HOST] : [],
-      strictPort: true,
-    },
     resolve: {
       alias: {
         "~": path.resolve(__dirname, "./src"),
