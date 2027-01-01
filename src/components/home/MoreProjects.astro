@@ -1,0 +1,139 @@
+---
+import Clip from "~/components/media/Clip.astro";
+import { orderByActivity } from "~/lib/activity-order";
+import { type ProjectEntry } from "~/lib/project-list";
+
+type Props = { projects: Array<ProjectEntry> };
+
+const { projects } = Astro.props;
+
+const titles = {
+  agents: "Agents and automation",
+  desktop: "Desktop and Omarchy",
+  home: "Home Assistant",
+  libs: "Libraries and building blocks",
+} as const;
+
+// What the page lists before anyone searches. The rest is found by search.
+const isListed = (entry: ProjectEntry) =>
+  entry.show === "listed" && entry.section !== "contributions";
+
+const address = (entry: ProjectEntry) =>
+  entry.show === "featured"
+    ? `#card-${entry.id}`
+    : entry.section === "main"
+      ? "#contributions"
+      : entry.href;
+
+const ordered = orderByActivity(
+  projects,
+  (entry) => entry.score,
+  (entry) => entry.title,
+);
+
+const groups = Object.entries(titles)
+  .map(([group, title]) => ({
+    title,
+    entries: ordered.filter(
+      (entry) => entry.group === group && !entry.archived,
+    ),
+  }))
+  .filter((group) => group.entries.length > 0);
+
+const archived = ordered.filter((entry) => entry.archived);
+
+// Rows with a clip of their own can show it here; featured ones have cards
+const previews = ordered.filter(
+  (entry) => entry.media?.loop && entry.show !== "featured",
+);
+const previewed = new Set(previews.map((entry) => entry.id));
+const first = groups
+  .flatMap((group) => group.entries)
+  .find((entry) => isListed(entry) && previewed.has(entry.id));
+
+const sections = [
+  ...groups,
+  { title: "Archived", entries: archived, closed: true },
+];
+---
+
+<section class="home-section home-more" aria-labelledby="h-more">
+  <h2 id="h-more">More projects</h2>
+  <div class="home-find">
+    <gw-input
+      type="search"
+      label="Search all projects"
+      placeholder="Search all projects"
+      autocomplete="off"
+      size="large"></gw-input>
+    <output aria-live="polite"></output>
+  </div>
+  <div class="home-index">
+    <div>
+      {sections.map((section) => {
+        const rows = (
+          <ul>
+            {section.entries.map((entry) => (
+              <li
+                class:list={["home-row", { on: entry === first }]}
+                data-id={entry.id}
+                data-find={`${entry.title} ${entry.line} ${entry.id}`.toLowerCase()}
+                data-listed={isListed(entry) ? "" : undefined}
+                hidden={!isListed(entry)}
+              >
+                <a href={address(entry)}>
+                  <b>{entry.title}</b>
+                  <span>
+                    {entry.line}
+                    {entry.show === "featured" && <em> Featured above ↑</em>}
+                  </span>
+                </a>
+                {previewed.has(entry.id) && (
+                  <gw-button
+                    data-preview
+                    variant="neutral"
+                    appearance="outlined"
+                    toggle
+                    pressed={entry === first}
+                    label={`Preview ${entry.title}`}
+                  >
+                    Preview
+                  </gw-button>
+                )}
+              </li>
+            ))}
+          </ul>
+        );
+        const empty = !section.entries.some(isListed);
+
+        return "closed" in section ? (
+          <div class="home-group" data-group data-archived hidden={empty}>
+            <gw-expansion heading={section.title}>{rows}</gw-expansion>
+          </div>
+        ) : (
+          <div class="home-group" data-group hidden={empty}>
+            <h3>{section.title}</h3>
+            {rows}
+          </div>
+        );
+      })}
+    </div>
+    <aside class="home-pane" aria-label="Preview">
+      {previews.map((entry) => (
+        <div class="home-preview" data-for={entry.id} hidden={entry !== first}>
+          <h4>{entry.title}</h4>
+          <p>
+            In use · <a href={entry.href}>open<span class="home-sr"> {entry.title}</span></a>
+          </p>
+          <div class="home-preview-screen">
+            <Clip clip={entry.media?.loop} />
+          </div>
+        </div>
+      ))}
+    </aside>
+  </div>
+</section>
+
+<script>
+  import "~/scripts/home/projects";
+</script>

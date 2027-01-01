@@ -1,0 +1,105 @@
+---
+import { type ProjectEntry, type Release } from "~/lib/project-list";
+
+type Props = {
+  projects: Array<ProjectEntry>;
+  haRelease?: Release;
+};
+
+const { projects, haRelease } = Astro.props;
+
+const date = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Europe/London",
+});
+
+function fact(entry: ProjectEntry) {
+  if (entry.haDomain) {
+    return haRelease
+      ? `Ships in Home Assistant. Newest release ${haRelease.version}, ${date.format(new Date(haRelease.publishedAt))}`
+      : "Ships in Home Assistant.";
+  }
+
+  if (entry.release) {
+    return `Newest release ${entry.release.version}, ${date.format(new Date(entry.release.publishedAt))}`;
+  }
+
+  return entry.updatedAt
+    ? `No releases. Last change ${date.format(new Date(entry.updatedAt))}`
+    : undefined;
+}
+
+const own = projects.filter((entry) => !entry.haDomain);
+const integrations = projects.filter((entry) => entry.haDomain);
+const fetched =
+  haRelease || projects.some((entry) => entry.release || entry.updatedAt);
+---
+
+{/* Groundwork's popover opens on a press only and is a sheet on a phone; a
+    hover card from Groundwork would replace these */}
+<section class="home-section home-strip" aria-labelledby="h-strip">
+  <h2 id="h-strip">Also by me</h2>
+  {[own, integrations].map((group) => (
+    <Fragment>
+      {group === integrations && (
+        <Fragment>
+          <h3 id="h-integrations">
+            Home Assistant integrations I wrote or maintain
+          </h3>
+          <p class="home-note">
+            I wrote these integrations and look after them; GitHub I share with
+            @ludeeus. I'm not connected to Honeywell, OVO, Microsoft or GitHub.
+            The icons are the ones Home Assistant shows.
+          </p>
+        </Fragment>
+      )}
+      <ul
+        class="home-logos"
+        aria-labelledby={group === integrations ? "h-integrations" : "h-strip"}
+      >
+        {group.map((entry) => (
+          <li>
+            <button
+              type="button"
+              aria-expanded="false"
+              aria-controls={`pop-${entry.id}`}
+            >
+              <img
+                src={entry.logo}
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>{entry.stripName ?? entry.title}</span>
+            </button>
+            <div class="home-pop" id={`pop-${entry.id}`} hidden>
+              <div>
+                <b>{entry.stripName ?? entry.title}</b>
+                <p>{entry.line}</p>
+                {fact(entry) && <p class="home-fact">{fact(entry)}</p>}
+                <gw-button variant="neutral" appearance="filled">
+                  <a href={entry.href}>
+                    Open<span class="home-sr"> {entry.stripName ?? entry.title}</span>
+                  </a>
+                </gw-button>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Fragment>
+  ))}
+  {fetched && (
+    <p class="home-fetched">
+      Release details from GitHub, fetched {date.format(new Date())}.
+    </p>
+  )}
+</section>
+
+<script>
+  import "~/scripts/home/strip";
+</script>

@@ -1,0 +1,80 @@
+---
+import Clip from "~/components/media/Clip.astro";
+import reel from "~/data/reel.json";
+import { hasMusic } from "~/lib/demos";
+import { type ProjectList } from "~/lib/project-list";
+import wordmark from "./wordmark.webp";
+
+type Props = { list: ProjectList };
+
+const { list } = Astro.props;
+
+const stops = list.tour.length;
+const featured = list.featured.length;
+const withMusic = list.tour.filter((entry) => hasMusic(entry.id)).length;
+
+const counted =
+  stops === featured
+    ? `All ${featured} featured, one at a time.`
+    : `${stops} of the ${featured} featured, one at a time.`;
+const music = withMusic
+  ? ` ${withMusic} ${withMusic === 1 ? "has" : "have"} music.`
+  : "";
+---
+
+<header class="home-hero">
+  <div class="home-intro">
+    <img
+      class="home-mark"
+      src={wordmark.src}
+      width={wordmark.width}
+      height={wordmark.height}
+      alt="Timmo, in neon lettering"
+      fetchpriority="high"
+    />
+    <h1>Aidan Timson</h1>
+    <p class="home-who">Timmo / @timmo001</p>
+    <p class="home-job">Software Developer</p>
+    {stops > 0 && (
+      <div class="home-take">
+        <gw-button
+          class="neon"
+          data-take-tour
+          variant="brand"
+          size="l"
+          icon="M8 5v14l11-7z"
+        >
+          Take the tour
+        </gw-button>
+        <p>{counted}{music}</p>
+      </div>
+    )}
+  </div>
+  <div class="home-stage">
+    <div class="home-reel" data-reel>
+      <Clip clip={reel} label="Short cuts of the projects in use" eager />
+    </div>
+    {/* Groundwork has no chapter bar for a silent clip; one would replace this */}
+    <div
+      class="home-cuts"
+      role="group"
+      aria-label="Jump within the reel"
+      style={{ "--cuts": reel.chapters.length }}
+    >
+      {reel.chapters.map((chapter, index) => (
+        <button
+          type="button"
+          data-at={chapter.at}
+          data-to={reel.chapters[index + 1]?.at ?? reel.duration}
+          aria-label={`Show ${chapter.title} in the reel`}
+        >
+          {chapter.title}
+        </button>
+      ))}
+    </div>
+  </div>
+</header>
+
+<script>
+  import "~/scripts/home/reel";
+</script>

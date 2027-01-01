@@ -1,0 +1,99 @@
+---
+import Clip from "~/components/media/Clip.astro";
+import { type ProjectEntry } from "~/lib/project-list";
+
+type Props = { projects: Array<ProjectEntry> };
+
+const { projects } = Astro.props;
+
+const stops = projects.map((entry) => {
+  const loop = entry.media?.loop;
+  const tall = loop?.tall ?? loop;
+
+  return {
+    ...entry,
+    loop,
+    ratio: loop ? loop.width / loop.height : 16 / 9,
+    tallRatio: tall ? tall.width / tall.height : 16 / 9,
+    address:
+      entry.section === "main" ? "#contributions" : (entry.page ?? entry.href),
+  };
+});
+---
+
+{/* Groundwork has no full-window viewer that steps between clips; one would
+    replace this dialog */}
+<dialog class="home-tour" aria-labelledby="tour-name">
+  <header>
+    <div>
+      <p class="home-tour-count"></p>
+      <h2 id="tour-name"></h2>
+      <p class="home-tour-line" aria-live="polite"></p>
+    </div>
+    <gw-button variant="neutral" appearance="filled">
+      <a class="home-tour-open" href="#contributions">
+        Open<span class="home-sr"></span>
+      </a>
+    </gw-button>
+  </header>
+  <div class="home-tour-view">
+    <div class="home-tour-track">
+      {stops.map((stop) => (
+        <div
+          class="home-tour-slide"
+          data-id={stop.id}
+          data-title={stop.title}
+          data-line={stop.badge ? `${stop.badge}. ${stop.line}` : stop.line}
+          data-href={stop.address}
+          style={{ "--ratio": stop.ratio, "--tall-ratio": stop.tallRatio }}
+          inert
+        >
+          <Clip clip={stop.loop} loop={false} />
+        </div>
+      ))}
+    </div>
+  </div>
+  <footer>
+    <progress max="1" value="0" aria-label="This clip" />
+    <div class="home-tour-controls">
+      <gw-button
+        data-tour="previous"
+        variant="neutral"
+        appearance="filled"
+        icon="M6 6h2v12H6zm3.5 6 8.500 6V6z"
+      >
+        Previous
+      </gw-button>
+      <gw-button class="neon" data-tour="play" variant="brand" icon="M8 5v14l11-7z">
+        Play
+      </gw-button>
+      <gw-button
+        data-tour="next"
+        variant="neutral"
+        appearance="filled"
+        icon="M6 18l8.500-6L6 6zM16 6v12h2V6z"
+      >
+        Next
+      </gw-button>
+      <gw-button data-tour="sound" variant="neutral" appearance="filled" toggle>
+        Sound off
+      </gw-button>
+      <gw-button
+        data-tour="close"
+        variant="neutral"
+        appearance="filled"
+        icon="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+      >
+        Close
+      </gw-button>
+    </div>
+    <p class="home-tour-hint">
+      <span class="home-tour-music"></span><span class="home-tour-keys">
+        · ← → previous and next · Space pause · M sound · Esc close</span>
+    </p>
+  </footer>
+</dialog>
+
+<script>
+  import "~/scripts/home/tour";
+</script>

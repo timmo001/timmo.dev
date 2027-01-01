@@ -1,0 +1,47 @@
+---
+import Clip from "~/components/media/Clip.astro";
+import MusicButton from "~/components/media/MusicButton.astro";
+import { type ProjectEntry } from "~/lib/project-list";
+
+type Props = { projects: Array<ProjectEntry> };
+
+const { projects } = Astro.props;
+
+// The main contribution opens its section below, not a page of its own
+const address = (entry: ProjectEntry) =>
+  entry.section === "main" ? "#contributions" : (entry.page ?? entry.href);
+---
+
+<section class="home-section" aria-labelledby="h-featured">
+  <h2 id="h-featured">Featured</h2>
+  <ul class="home-cards">
+    {projects.map((entry) => (
+      <li class="home-card" id={`card-${entry.id}`}>
+        <div class="home-screen">
+          <Clip clip={entry.media?.loop} />
+          {/* The picture opens it too; Open below is the named way */}
+          <a href={address(entry)} aria-hidden="true" tabindex="-1" />
+        </div>
+        <div class="home-card-foot">
+          <div>
+            {entry.badge && <p class="home-badge">{entry.badge}</p>}
+            <h3>{entry.title}</h3>
+            <p class="home-card-line">{entry.line}</p>
+            {entry.media?.loop && !entry.media.music && (
+              <p class="home-quiet">No music yet</p>
+            )}
+          </div>
+          <MusicButton
+            project={entry.id}
+            {...{ labels: "hide", label: `${entry.title} music` }}
+          />
+          <gw-button variant="neutral" appearance="filled">
+            <a href={address(entry)}>
+              Open<span class="home-sr"> {entry.title}</span>
+            </a>
+          </gw-button>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

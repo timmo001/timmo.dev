@@ -1,0 +1,115 @@
+---
+import Clip from "~/components/media/Clip.astro";
+import { betaReleases } from "~/data/betas";
+import { contributions, type Contribution } from "~/data/contributions";
+import { demos } from "~/lib/demos";
+import { isReleaseOut } from "~/lib/releases";
+
+type Props = {
+  // Home Assistant's newest release
+  latest?: string;
+};
+
+const { latest } = Astro.props;
+
+const clips = demos["home-assistant"]?.clips ?? [];
+const entries = contributions.map((contribution, index) => ({
+  ...contribution,
+  number: index + 1,
+  video: clips.find((clip) => clip.id === contribution.clip),
+}));
+const large = entries.filter((entry) => entry.video);
+const slim = entries.filter((entry) => !entry.video);
+
+function pullAddress(reference: string) {
+  const [repo, number] = reference.split("#");
+
+  return `https://github.com/home-assistant/${repo}/pull/${number}`;
+}
+
+const beta = (contribution: Contribution) =>
+  betaReleases.some(
+    (release) =>
+      contribution.beta?.includes(release) && !isReleaseOut(release, latest),
+  )
+    ? contribution.beta
+    : undefined;
+
+// The text between and around its `@name`s and `repo#123`s
+const parts = (text: string) =>
+  text.split(/(@[\w-]+|(?:frontend|core)#\d+)/).map((part) => ({
+    text: part,
+    href: part.startsWith("@")
+      ? `https://github.com/${part.slice(1)}`
+      : /^(?:frontend|core)#\d+$/.test(part)
+        ? pullAddress(part)
+        : undefined,
+  }));
+
+// Its last word, kept on one line with the footnote number
+const lastWord = (name: string) => name.slice(name.lastIndexOf(" ") + 1);
+const beforeLast = (name: string) => name.slice(0, name.lastIndexOf(" ") + 1);
+---
+
+<section class="home-section" id="contributions" aria-labelledby="h-contributions">
+  <h2 id="h-contributions">Contributions</h2>
+  <p class="home-lead">
+    Work I've put into Home Assistant. Numbers open who else worked on each.
+  </p>
+
+  <div class="home-big">
+    {large.map((entry) => (
+      <article id={`c-${entry.number}`}>
+        <div class="home-big-clip">
+          <Clip clip={entry.video} />
+        </div>
+        <div class="home-words">
+          <h3>
+            {beforeLast(entry.name)}<span class="home-nowrap">{lastWord(entry.name)}<sup><a class="home-ref" id={`ref-${entry.number}`} href={`#fn-${entry.number}`} aria-label={`Credits ${entry.number}: ${entry.name}`}>{entry.number}</a></sup></span>
+          </h3>
+          <p>{entry.line}</p>
+          <p class="home-mine">{entry.mine}</p>
+          {beta(entry) && <p class="home-beta">{beta(entry)}</p>}
+          <gw-button variant="neutral" appearance="filled">
+            <a href={pullAddress(entry.pr)}>
+              Pull request<span class="home-sr"> for {entry.name}</span>
+            </a>
+          </gw-button>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <ul class="home-slim">
+    {slim.map((entry) => (
+      <li id={`c-${entry.number}`}>
+        <a href={pullAddress(entry.pr)}>
+          <b>{entry.name}</b>
+          <span>
+            {entry.line}
+            {beta(entry) && <span class="home-beta">{beta(entry)}</span>}
+          </span>
+        </a>
+        <sup><a class="home-ref" id={`ref-${entry.number}`} href={`#fn-${entry.number}`} aria-label={`Credits ${entry.number}: ${entry.name}`}>{entry.number}</a></sup>
+      </li>
+    ))}
+  </ul>
+
+  <section class="home-credits" aria-labelledby="h-credits">
+    <h3 id="h-credits">Who else worked on these</h3>
+    <ol>
+      {entries.map((entry) => (
+        <li id={`fn-${entry.number}`} tabindex="-1">
+          <b>{entry.name}.</b>{" "}
+          {!entry.video && `${entry.mine} `}
+          {parts(entry.others).map((part) =>
+            part.href ? <a href={part.href}>{part.text}</a> : part.text,
+          )}{" "}
+          <a class="home-back" href={`#ref-${entry.number}`}>
+            Back<span class="home-sr"> to {entry.name}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+</section>
