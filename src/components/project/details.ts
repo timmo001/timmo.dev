@@ -10,7 +10,10 @@ export type ProjectDetails = {
 
 const LICENCE = { term: "Licence", text: "Apache 2.0" };
 
-export const projectDetails: Record<string, ProjectDetails> = {
+// By project id
+type DetailsByProject = Record<string, ProjectDetails>;
+
+export const projectDetails: DetailsByProject = {
   "system-bridge": {
     made: "Its data is made up.",
     runsOn: [
