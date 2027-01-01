@@ -12,7 +12,7 @@ import { type GitHubHaProject } from "~/types/github/ha-project";
 
 const DEFAULT_HA_STACK = ["TypeScript", "Lit"] as const;
 
-function isHaProjectNavItem(item: NavItem): boolean {
+export function isHaProjectNavItem(item: NavItem): boolean {
   return getRepoNameFromHref(item.href) !== null;
 }
 
@@ -33,6 +33,7 @@ function mergeHaProject(
     "";
 
   return {
+    ...staticItem,
     title: staticItem?.title ?? titleFromHaRepoName(repoName, kind),
     href,
     description,
@@ -42,7 +43,7 @@ function mergeHaProject(
   };
 }
 
-function buildHaProjectBlock(
+export function buildHaProjectBlock(
   haStatic: Array<NavItem>,
   githubProjects: Array<GitHubHaProject>,
 ): Array<NavItem> {

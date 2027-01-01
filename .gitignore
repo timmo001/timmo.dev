@@ -13,6 +13,9 @@
 .astro/
 /dist/
 
+# stand-in clips and music for a preview, from scripts/stand-ins.ts
+/public/preview-media/
+
 # production
 /build
 
@@ -39,6 +42,7 @@ yarn-error.log*
 
 # cloudflare
 .wrangler
+.cloudflare/
 
 # alchemy
 .alchemy/

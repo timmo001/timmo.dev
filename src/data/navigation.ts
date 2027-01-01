@@ -11,11 +11,71 @@ export type NavItem = {
   // A demo on the app's own docs site: its tile frames the embed as a preview
   // and links to the page
   appDemo?: { embedUrl: string; pageUrl: string };
+  // One short sentence, for the home page and project pages
+  line?: string;
+  // Where the home page shows it: a large card, the logo strip, "More
+  // projects" (the default) or only the Projects page. Found by search anyway
+  show?: ProjectShow;
+  group?: ProjectGroup;
+  // A file in the item's own repository, or a full address. Served by /logos/<id>
+  logo?: string;
+  // Its name in the logo strip, where the title alone would say too little
+  stripName?: string;
+  // A label on its large card
+  badge?: string;
+};
+
+export type ProjectShow = "featured" | "strip" | "listed" | "projects";
+
+export type ProjectGroup = "agents" | "desktop" | "home" | "libs";
+
+// The order of the large cards and the logo strip on the home page, by id
+export const homeOrder: Array<string> = [
+  "system-bridge",
+  "home-assistant",
+  "kestrel",
+  "groundwork",
+  "triage",
+  "ha-bridge",
+  "upkeep",
+  "dotfiles",
+  "context",
+  "notes",
+  "upnext",
+  "skills",
+  "agent-checks",
+  "effect-gh",
+  "omarchy-momentumctl",
+  "site-defluffer",
+  "ha-overlay-effects",
+  "ha-integration-opencode",
+  "ha-system_bridge",
+  "ha-lyric",
+  "ha-ovo_energy",
+  "ha-azure_devops",
+  "ha-github",
+];
+
+// My main contribution rather than a project, featured among them
+export const mainContribution: NavItem = {
+  title: "Home Assistant",
+  line: "Cards, dashboard tools and docs demos I've built into it.",
+  show: "featured",
+  group: "home",
+  badge: "Main contribution",
+  tags: ["Contribution", "Home Assistant"],
+  stack: ["TypeScript", "Lit", "Python"],
+  href: "https://www.home-assistant.io",
+  description: "Cards, dashboard tools and docs demos I've built into it.",
 };
 
 export const projects: Array<NavItem> = [
   {
     title: "Dotfiles",
+    line: "Arch and Omarchy dotfiles with a compiled dot CLI.",
+    show: "strip",
+    group: "desktop",
+    logo: "docs/public/logo-dark.svg",
     tags: ["CLI", "OpenCode", "Omarchy", "Stow"],
     stack: ["TypeScript", "Shell", "Lua", "QML", "Effect", "OpenTUI", "Solid", "Blume"],
     href: "https://dotfiles.timmo.dev",
@@ -25,6 +85,10 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Skills",
+    line: "Portable agent skills for many agent clients.",
+    show: "strip",
+    group: "agents",
+    logo: "docs/public/logo-dark.svg",
     tags: ["Skills", "Agents", "OpenCode"],
     stack: ["Markdown", "TypeScript", "Effect"],
     href: "https://github.com/timmo001/skills",
@@ -33,6 +97,10 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Agent Checks",
+    line: "CI and lint status for each workspace, in Herdr and Omarchy.",
+    show: "strip",
+    group: "agents",
+    logo: "docs/public/logo-dark.svg",
     tags: ["Plugins", "Herdr", "Omarchy", "CI/CD", "GitHub Actions", "Linting"],
     stack: ["TypeScript", "Effect", "QML"],
     href: "https://github.com/timmo001/agent-checks",
@@ -41,6 +109,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Herdr Mascot",
+    line: "An animated mascot on the active Herdr pane.",
+    group: "agents",
     tags: ["Archive", "Plugins", "Herdr"],
     stack: ["TypeScript", "Effect"],
     href: "https://github.com/timmo001/herdr-mascot",
@@ -49,6 +119,10 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Effect GH",
+    line: "An Effect SDK for the GitHub CLI.",
+    show: "strip",
+    group: "libs",
+    logo: "docs/public/logo-dark.svg",
     tags: ["CLI", "Git", "SDK"],
     stack: ["TypeScript", "Effect"],
     href: "https://github.com/timmo001/effect-gh",
@@ -57,6 +131,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Waybar Config",
+    line: "Waybar config for Omarchy.",
+    group: "desktop",
     tags: ["Archive", "Omarchy", "Waybar", "Home Assistant"],
     stack: ["Shell", "JSON", "CSS"],
     href: "https://github.com/timmo001/omarchy-waybar",
@@ -65,6 +141,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Omarchy Clock",
+    line: "A calendar and world clocks in place of Omarchy's clock.",
+    group: "desktop",
     tags: ["Omarchy", "Plugins", "Calendar"],
     stack: ["QML"],
     href: "https://github.com/timmo001/omarchy-clock",
@@ -73,6 +151,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Omarchy Notes",
+    line: "A keyboard-first Omarchy panel for Notes.",
+    group: "desktop",
     tags: ["Omarchy", "Plugins", "Notes"],
     stack: ["QML"],
     href: "https://github.com/timmo001/omarchy-notes",
@@ -81,6 +161,10 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Omarchy Momentumctl",
+    line: "Battery and noise control for Sennheiser headphones.",
+    show: "strip",
+    group: "desktop",
+    logo: "docs/public/logo-dark.svg",
     tags: ["Omarchy", "Plugins", "Audio"],
     stack: ["QML"],
     href: "https://github.com/timmo001/omarchy-momentumctl",
@@ -89,6 +173,9 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Home Assistant Bridge",
+    line: "One shared Home Assistant connection for your machine.",
+    show: "featured",
+    group: "home",
     tags: ["CLI", "SDK", "Home Assistant", "Automation", "WebSocket"],
     stack: ["TypeScript", "Effect", "Bun", "Blume"],
     href: "https://ha-bridge.timmo.dev",
@@ -98,6 +185,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Go Automate",
+    line: "Trigger Home Assistant automations from Linux.",
+    group: "home",
     tags: ["Archive", "CLI", "Home Assistant", "Automation", "WebSocket"],
     stack: ["Go", "Astro", "Starlight"],
     href: "https://github.com/timmo001/go-automate",
@@ -106,6 +195,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Float App",
+    line: "Keep chosen Hyprland windows floating.",
+    group: "desktop",
     tags: ["Archive", "CLI", "Omarchy", "Hyprland"],
     stack: ["TypeScript", "Effect"],
     href: "https://github.com/timmo001/float-app",
@@ -114,6 +205,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Chromium Relaunch As App",
+    line: "Reopen the current page as an app window.",
+    group: "desktop",
     tags: ["Omarchy", "Extension"],
     stack: ["TypeScript", "Effect"],
     href: "https://github.com/timmo001/chromium-relaunch-as-app",
@@ -122,6 +215,10 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Site Defluffer",
+    line: "Hides distracting parts of supported sites.",
+    show: "strip",
+    group: "desktop",
+    logo: "extension/icons/icon.svg",
     tags: ["Extension"],
     stack: ["TypeScript", "Lit", "CSS"],
     href: "https://github.com/timmo001/site-defluffer",
@@ -130,6 +227,10 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Up Next",
+    line: "Twitch live, YouTube uploads and watch later in one feed.",
+    show: "strip",
+    group: "desktop",
+    logo: "docs/public/logo-dark.svg",
     tags: ["CLI", "Omarchy", "SDK"],
     stack: ["TypeScript", "Effect", "Bun", "QML", "Blume"],
     href: "https://upnext.timmo.dev",
@@ -139,6 +240,10 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Context",
+    line: "Repository facts for people and agents, from one command.",
+    show: "strip",
+    group: "agents",
+    logo: "docs/public/logo-dark.svg",
     tags: ["CLI", "MCP", "OpenCode", "Git", "Stack"],
     stack: ["TypeScript", "Effect", "Astro", "Starlight"],
     href: "https://context.timmo.dev",
@@ -148,6 +253,10 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Notes",
+    line: "Markdown notes for each repository, in a TUI, CLI and MCP server.",
+    show: "strip",
+    group: "agents",
+    logo: "docs/public/logo-dark.svg",
     tags: ["TUI", "CLI", "MCP", "OpenCode", "Markdown", "Handoffs"],
     stack: ["TypeScript", "Effect", "OpenTUI", "Lit", "Astro", "Starlight"],
     href: "https://notes.timmo.dev",
@@ -157,6 +266,9 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Triage",
+    line: "Catch crashes on your machines and decide which to fix.",
+    show: "featured",
+    group: "agents",
     tags: ["CLI", "MCP", "Monitoring", "SDK"],
     stack: ["TypeScript", "Effect", "Bun", "Lit", "Blume"],
     href: "https://triage.timmo.dev",
@@ -170,6 +282,9 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Kestrel",
+    line: "Cameras and recorders on your own network, in one app.",
+    show: "featured",
+    group: "home",
     tags: ["Desktop App", "CLI", "PWA", "OpenCode", "Home Assistant", "MCP"],
     stack: ["TypeScript", "Effect", "Bun", "Groundwork", "Blume"],
     href: "https://kestrel.timmo.dev",
@@ -179,6 +294,9 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Cardstock",
+    line: "Greeting cards that open as paper.",
+    show: "projects",
+    group: "libs",
     tags: ["PWA", "CLI", "MCP", "Agents", "Skills"],
     stack: ["TypeScript", "Effect", "Bun", "Groundwork", "Three.js", "GSAP", "Cloudflare"],
     href: "https://cardstock.timmo.dev",
@@ -192,6 +310,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Particles",
+    line: "Particle effects for three.js, moved on the GPU.",
+    group: "libs",
     stack: ["TypeScript", "Three.js"],
     href: "https://github.com/timmo001/particles",
     description:
@@ -199,6 +319,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Home Assistant Apps",
+    line: "One app repository for Triage, OpenCode, Upkeep and Kestrel.",
+    group: "home",
     tags: ["Home Assistant"],
     stack: ["YAML"],
     href: "https://github.com/timmo001/home-assistant-apps",
@@ -207,6 +329,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Music Assistant TUI",
+    line: "A terminal client for Music Assistant.",
+    group: "desktop",
     tags: ["Archive", "TUI", "CLI", "WebSocket"],
     stack: ["TypeScript", "Effect", "OpenTUI"],
     href: "https://github.com/timmo001/music-assistant-tui",
@@ -215,6 +339,9 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "System Bridge",
+    line: "See and control your computers through one API.",
+    show: "featured",
+    group: "desktop",
     tags: ["CLI", "Desktop App", "Home Assistant", "Omarchy", "MCP", "SDK", "WebSocket"],
     stack: ["Go", "TypeScript", "Python", "Effect", "Lit", "QML", "Bun", "Blume"],
     href: "https://system-bridge.timmo.dev",
@@ -228,6 +355,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "GitHub Workflows",
+    line: "GitHub Actions workflows shared between projects.",
+    group: "libs",
     tags: ["CI/CD", "GitHub Actions", "Automation"],
     stack: ["YAML", "TypeScript", "Effect"],
     href: "https://github.com/timmo001/workflows",
@@ -236,6 +365,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Packages",
+    line: "Signed Arch, APT and RPM repositories for these projects.",
+    group: "libs",
     tags: ["Arch", "CI/CD", "GitHub Actions"],
     stack: ["Shell", "JSON", "YAML", "Cloudflare"],
     href: "https://github.com/timmo001/packages",
@@ -244,6 +375,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Oxlint Rules",
+    line: "Shared Oxlint plugins and configs.",
+    group: "libs",
     tags: ["CI/CD", "Plugins", "Linting"],
     stack: ["TypeScript", "Oxlint"],
     href: "https://github.com/timmo001/oxlint-rules",
@@ -252,6 +385,9 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Groundwork",
+    line: "The shared base these apps are designed and built on.",
+    show: "featured",
+    group: "libs",
     tags: ["Design System", "Documentation", "Skills", "Omarchy"],
     stack: ["TypeScript", "Lit", "CSS", "QML", "Effect", "Astro", "Blume"],
     href: "https://groundwork.timmo.dev",
@@ -261,6 +397,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "timmo.dev",
+    line: "This site.",
+    group: "libs",
     tags: ["Portfolio", "Cloudflare"],
     stack: ["TypeScript", "Astro", "Groundwork", "Cloudflare"],
     href: "https://timmo.dev",
@@ -270,6 +408,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Renovate Config",
+    line: "Shared Renovate dependency policy.",
+    group: "libs",
     tags: ["CI/CD", "Renovate"],
     stack: ["JSON"],
     href: "https://github.com/timmo001/renovate-config",
@@ -278,6 +418,10 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Upkeep",
+    line: "Keeps repositories and what depends on them up to date.",
+    show: "strip",
+    group: "agents",
+    logo: "docs/public/logo-dark.svg",
     tags: ["CLI", "OpenCode", "Home Assistant", "MCP", "Automation"],
     stack: ["TypeScript", "Effect", "Bun", "Lit", "Blume"],
     href: "https://upkeep.timmo.dev",
@@ -287,6 +431,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Tooling Drift",
+    line: "Flags wrapped tools that have newer releases.",
+    group: "agents",
     tags: ["Archive", "CLI", "CI/CD", "Automation"],
     stack: ["TypeScript", "Effect"],
     href: "https://github.com/timmo001/tooling-drift",
@@ -295,6 +441,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Weather",
+    line: "A web app for conditions and forecasts.",
+    group: "libs",
     tags: ["Archive", "Forecast", "PWA", "Geolocation"],
     stack: ["TypeScript", "Next.js", "React", "Tailwind"],
     href: "https://github.com/timmo001/weather.timmo.dev",
@@ -303,6 +451,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Pouch",
+    line: "Lists and notepads, synced across devices.",
+    group: "libs",
     tags: ["Archive", "Lists", "Notes"],
     stack: ["TypeScript", "Next.js", "React", "Convex", "Tailwind"],
     href: "https://github.com/timmo001/pouch",
@@ -311,6 +461,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Home Panel",
+    line: "A web frontend for controlling the home.",
+    group: "home",
     tags: ["Archive", "Home Assistant", "WebSocket"],
     stack: ["TypeScript", "Next.js", "React", "MUI", "Prisma"],
     href: "https://github.com/timmo001/home-panel",
@@ -319,6 +471,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Go Commands",
+    line: "Run commands on a machine over MQTT.",
+    group: "home",
     tags: ["Archive", "CLI", "Home Assistant", "MQTT"],
     stack: ["Go"],
     href: "https://github.com/timmo001/go-commands",
@@ -327,6 +481,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Dashboard Collections",
+    line: "Dashboards built from collections of entities.",
+    group: "home",
     tags: ["Marketplace", "Home Assistant Dashboard"],
     stack: ["TypeScript", "Lit"],
     href: "https://github.com/timmo001/ha-dashboard-collections",
@@ -335,6 +491,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Dashboard Maintenance",
+    line: "Low batteries, repairs, updates and offline devices.",
+    group: "home",
     tags: ["Marketplace", "Home Assistant Dashboard", "Monitoring"],
     stack: ["TypeScript", "Lit"],
     href: "https://github.com/timmo001/ha-dashboard-maintenance",
@@ -343,6 +501,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Calendar Agenda",
+    line: "Upcoming calendar events in a simple list.",
+    group: "home",
     tags: ["Marketplace", "Home Assistant Card", "Calendar"],
     stack: ["TypeScript", "Lit"],
     href: "https://github.com/timmo001/ha-card-calendar-agenda",
@@ -351,6 +511,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Energy Breakdown",
+    line: "What's using power right now, by room and device.",
+    group: "home",
     tags: ["Marketplace", "Home Assistant Card", "Energy", "Monitoring"],
     stack: ["TypeScript", "Lit"],
     href: "https://github.com/timmo001/ha-card-energy-breakdown",
@@ -359,6 +521,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Tile Popup",
+    line: "A dashboard tile that opens more cards.",
+    group: "home",
     tags: ["Marketplace", "Home Assistant Card", "Navigation"],
     stack: ["TypeScript", "Lit"],
     href: "https://github.com/timmo001/ha-card-tile-popup",
@@ -367,6 +531,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Camera Views",
+    line: "A camera card with more than one view.",
+    group: "home",
     tags: ["Marketplace", "Home Assistant Card", "Cameras"],
     stack: ["TypeScript", "Lit"],
     href: "https://github.com/timmo001/ha-card-camera-views",
@@ -375,6 +541,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Anchor",
+    line: "Link to a place on a long dashboard.",
+    group: "home",
     tags: ["Marketplace", "Home Assistant Card", "Navigation"],
     stack: ["TypeScript", "Lit"],
     href: "https://github.com/timmo001/ha-card-anchor",
@@ -383,6 +551,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Weather Forecast",
+    line: "A forecast strip for tile cards.",
+    group: "home",
     tags: ["Marketplace", "Home Assistant Card Feature", "Forecast"],
     stack: ["TypeScript", "Lit"],
     href: "https://github.com/timmo001/ha-card-feature-weather-forecast",
@@ -391,6 +561,8 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "State",
+    line: "An entity's state on a tile card.",
+    group: "home",
     tags: ["Marketplace", "Home Assistant Card Feature", "Monitoring"],
     stack: ["TypeScript", "Lit"],
     href: "https://github.com/timmo001/ha-card-feature-state",
@@ -453,6 +625,11 @@ export const contributions: Array<NavItem> = [
   },
   {
     title: "System Bridge",
+    stripName: "System Bridge integration",
+    line: "Your computers in Home Assistant: sensors, media, power and notifications.",
+    show: "strip",
+    group: "home",
+    logo: "https://brands.home-assistant.io/_/system_bridge/icon.png",
     tags: [
       "Contribution",
       "Home Assistant Integration",
@@ -466,6 +643,11 @@ export const contributions: Array<NavItem> = [
   },
   {
     title: "OpenCode",
+    stripName: "OpenCode integration",
+    line: "Lets OpenCode agents answer Home Assistant Assist.",
+    show: "strip",
+    group: "home",
+    logo: "custom_components/opencode/brand/dark_icon.png",
     tags: ["Home Assistant Integration", "OpenCode"],
     stack: ["Python", "Home Assistant"],
     href: "https://github.com/timmo001/ha-integration-opencode",
@@ -474,6 +656,10 @@ export const contributions: Array<NavItem> = [
   },
   {
     title: "Overlay Effects",
+    line: "Snow, confetti and more drawn over every Home Assistant page.",
+    show: "strip",
+    group: "home",
+    logo: "custom_components/overlay_effects/brand/icon.png",
     tags: ["Home Assistant Integration"],
     stack: ["TypeScript", "Python", "Lit", "Three.js", "Home Assistant"],
     href: "https://github.com/timmo001/ha-overlay-effects",
@@ -482,6 +668,10 @@ export const contributions: Array<NavItem> = [
   },
   {
     title: "Honeywell Lyric",
+    line: "Honeywell Lyric thermostats in Home Assistant.",
+    show: "strip",
+    group: "home",
+    logo: "https://brands.home-assistant.io/_/lyric/icon.png",
     tags: ["Contribution", "Home Assistant Integration", "Climate"],
     stack: ["Python", "Home Assistant"],
     href: "https://www.home-assistant.io/integrations/lyric",
@@ -498,6 +688,10 @@ export const contributions: Array<NavItem> = [
   },
   {
     title: "OVO Energy",
+    line: "Energy use for UK OVO Energy accounts.",
+    show: "strip",
+    group: "home",
+    logo: "https://brands.home-assistant.io/_/ovo_energy/icon.png",
     tags: [
       "Contribution",
       "Home Assistant Integration",
@@ -511,6 +705,10 @@ export const contributions: Array<NavItem> = [
   },
   {
     title: "Azure DevOps",
+    line: "Pipelines and work items from Azure DevOps.",
+    show: "strip",
+    group: "home",
+    logo: "https://brands.home-assistant.io/_/azure_devops/icon.png",
     tags: ["Contribution", "Home Assistant Integration", "CI/CD", "Monitoring"],
     stack: ["Python", "Home Assistant"],
     href: "https://www.home-assistant.io/integrations/azure_devops",
@@ -519,6 +717,10 @@ export const contributions: Array<NavItem> = [
   },
   {
     title: "GitHub",
+    line: "GitHub repositories. I wrote the first sensor and share it with @ludeeus.",
+    show: "strip",
+    group: "home",
+    logo: "https://brands.home-assistant.io/_/github/icon.png",
     tags: ["Contribution", "Home Assistant Integration", "Git", "Monitoring"],
     stack: ["Python", "Home Assistant"],
     href: "https://www.home-assistant.io/integrations/github",

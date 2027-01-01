@@ -87,6 +87,8 @@ function mergeIntegration(
       : [...CUSTOM_INTEGRATION_DEFAULT_TAGS];
 
   return {
+    // Keeps the home page's fields
+    ...staticItem,
     title,
     href,
     description,
@@ -107,7 +109,7 @@ type IntegrationEntry = {
   staticIndex: number;
 };
 
-function buildIntegrationBlock(
+export function buildIntegrationBlock(
   staticIntegrations: Array<NavItem>,
   githubIntegrations: Array<GitHubHaIntegration>,
 ): Array<NavItem> {
