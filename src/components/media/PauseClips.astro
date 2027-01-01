@@ -1,0 +1,29 @@
+---
+// Pause clips / Play clips, for every clip on the page. Any number of these
+// stay in step. Extra attributes go to the gw-button.
+type Props = {
+  variant?: string;
+  appearance?: string;
+  size?: string;
+  class?: string;
+  slot?: string;
+};
+
+const { variant = "neutral", appearance = "plain", ...rest } = Astro.props;
+---
+
+<gw-button
+  data-clips-toggle
+  variant={variant}
+  appearance={appearance}
+  icon="M6 5h4v14H6zm8 0h4v14h-4z"
+  {...rest}
+>
+  Pause clips
+</gw-button>
+
+<script>
+  import { watchClips } from "~/scripts/media/clips";
+
+  watchClips();
+</script>

@@ -1,0 +1,129 @@
+---
+// A silent, looping clip: its poster first, playing only while on screen, and
+// the tall cut on narrow screens. Without a clip it holds the space and says
+// one is coming. Groundwork's gw-video plays on a press with controls; a
+// silent looping clip from Groundwork would replace this.
+import { type DemoVideo } from "~/lib/demos";
+
+type Props = {
+  clip?: DemoVideo;
+  // What screen readers hear, in place of the title and transcript
+  label?: string;
+  // For the clip at the top of a page
+  eager?: boolean;
+  class?: string;
+};
+
+const { clip, label, eager = false, class: className } = Astro.props;
+const tall = clip?.tall;
+
+const name =
+  label ??
+  (clip?.transcript ? `${clip.title}: ${clip.transcript}` : clip?.title);
+---
+
+{clip ? (
+  <div
+    class:list={["clip", className]}
+    role="img"
+    aria-label={name}
+    style={{
+      "--clip-ratio": `${clip.width} / ${clip.height}`,
+      "--clip-tall-ratio": tall && `${tall.width} / ${tall.height}`,
+    }}
+  >
+    <picture>
+      {tall && (
+        <source
+          media="(max-width: 640px)"
+          srcset={tall.poster}
+          width={tall.width}
+          height={tall.height}
+        />
+      )}
+      <img
+        src={clip.poster}
+        alt=""
+        width={clip.width}
+        height={clip.height}
+        loading={eager ? "eager" : "lazy"}
+        fetchpriority={eager ? "high" : undefined}
+        decoding="async"
+      />
+    </picture>
+    <video
+      data-clip
+      data-src={clip.src}
+      data-tall-src={tall?.src}
+      crossorigin={clip.captions ? "anonymous" : undefined}
+      muted
+      loop
+      playsinline
+      preload="none"
+      disableRemotePlayback
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      {clip.captions && (
+        <track
+          kind="captions"
+          src={clip.captions}
+          srclang="en"
+          label="English"
+          default
+        />
+      )}
+    </video>
+  </div>
+) : (
+  <div class:list={["clip", "clip-missing", className]}>Clip to come</div>
+)}
+
+<style>
+  .clip {
+    position: relative;
+    inline-size: 100%;
+    aspect-ratio: var(--clip-ratio, 16 / 9);
+    overflow: hidden;
+    border-radius: var(--gw-radius-panel);
+    background: var(--gw-color-surface-raised);
+  }
+
+  .clip img,
+  .clip video {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+
+  .clip video {
+    opacity: 0;
+  }
+
+  .clip video:global([data-started]) {
+    opacity: 1;
+  }
+
+  .clip-missing {
+    display: grid;
+    place-items: center;
+    color: var(--gw-color-text-secondary);
+    border: var(--gw-border-width) dashed var(--gw-color-border-normal);
+  }
+
+  @media (max-width: 640px) {
+    .clip {
+      aspect-ratio: var(--clip-tall-ratio, var(--clip-ratio, 16 / 9));
+    }
+  }
+</style>
+
+<script>
+  import { watchClips } from "~/scripts/media/clips";
+
+  watchClips();
+
+  document.addEventListener("astro:page-load", watchClips);
+</script>

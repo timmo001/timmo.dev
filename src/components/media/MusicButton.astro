@@ -1,0 +1,37 @@
+---
+// A project's Music button. Nothing shows for a project without music.
+import { demos } from "~/lib/demos";
+
+type Props = {
+  project: string;
+  variant?: string;
+  appearance?: string;
+  size?: string;
+  class?: string;
+  slot?: string;
+};
+
+const {
+  project,
+  variant = "neutral",
+  appearance = "outlined",
+  ...rest
+} = Astro.props;
+---
+
+{demos[project]?.music && (
+  <gw-button
+    data-music={project}
+    toggle
+    variant={variant}
+    appearance={appearance}
+    icon="M12 3v10.6A4 4 0 1 0 14 17V7h5V3z"
+    {...rest}
+  >
+    Music
+  </gw-button>
+)}
+
+<script>
+  import "~/scripts/media/music-button";
+</script>
