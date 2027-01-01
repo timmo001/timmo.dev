@@ -1,0 +1,33 @@
+---
+// A project page's bar: back to every project, sound and clips. It takes the
+// site bar's place, which project.css hides; an option on Layout would replace
+// that.
+import PauseClips from "~/components/media/PauseClips.astro";
+
+const narrow = { labels: "auto", "labels-below": "47.5em" };
+---
+
+<gw-app-bar class="project-bar" size="full" data-project-bar>
+  <a slot="brand" class="project-home" href="/projects">
+    <img src="/logo-letter-square-nobackground.png" alt="" width="40" height="40" />
+    All projects
+  </a>
+  <gw-button
+    slot="actions"
+    data-sound
+    hidden
+    variant="neutral"
+    appearance="outlined"
+    icon="M3,9V15H7L12,20V4L7,9H3Z"
+    {...narrow}
+  >
+    Sound off
+  </gw-button>
+  <PauseClips slot="actions" appearance="outlined" {...narrow} />
+</gw-app-bar>
+
+<script>
+  import { initProjectSound } from "~/scripts/project-sound";
+
+  initProjectSound();
+</script>

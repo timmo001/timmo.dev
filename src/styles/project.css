@@ -1,0 +1,264 @@
+/* A project's own page, /projects/<id> */
+
+/* The page's own bar takes the site bar's place */
+body:has([data-project-bar]) > gw-app-bar {
+  display: none;
+}
+
+.project-page {
+  /* The logo's magenta. Groundwork has no second highlight colour; a token from
+     the theme would replace this. */
+  --project-neon: #e83dff;
+  /* A finger's worth of hit area with any pointer, without a bigger look */
+  --gw-target-min: 2.75rem;
+
+  /* main centres its children, which would shrink the page to its column */
+  inline-size: 100%;
+  background: linear-gradient(
+    var(--gw-color-surface-raised),
+    var(--gw-color-surface-default) 56rem
+  );
+}
+
+.project-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-block-size: var(--gw-target-min);
+  color: var(--gw-color-text-strong);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.project-bar [hidden] {
+  display: none;
+}
+
+.project-body {
+  max-inline-size: 72.5rem;
+  margin-inline: auto;
+  padding: 0 2rem 6rem;
+}
+
+.project-top {
+  padding-block-start: 2.5rem;
+}
+
+.project-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-block-end: 1.5rem;
+}
+
+.project-page :is(h1, h2) {
+  margin: 0;
+  color: var(--gw-color-text-strong);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.project-page h1 {
+  font-size: 4rem;
+}
+
+.project-page h2 {
+  margin-block-end: 0.625rem;
+  font-size: 2rem;
+}
+
+.project-line {
+  margin: 0.5rem 0 0;
+  color: var(--gw-color-text-strong);
+  font-size: 1.375rem;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.project-actions :is(.project-try, [data-music][appearance="accent"]) {
+  --gw-button-tone: var(--project-neon);
+  --gw-button-ink: #16001a;
+
+  border-radius: 999px;
+  box-shadow: 0 0 1.75rem
+    color-mix(in oklab, var(--project-neon) 33%, transparent);
+}
+
+.project-page .clip {
+  border: var(--gw-border-width) solid var(--gw-color-border-normal);
+  border-radius: 0.875rem;
+}
+
+.project-page .project-screen .clip {
+  border-color: color-mix(in oklab, var(--project-neon) 40%, transparent);
+  border-radius: 1.125rem;
+  box-shadow:
+    0 0 3.75rem color-mix(in oklab, var(--project-neon) 19%, transparent),
+    0 1.875rem 5rem #000c;
+}
+
+.project-made {
+  margin: 0.625rem 0 0;
+  color: var(--gw-color-text-secondary);
+  font-size: 0.8125rem;
+}
+
+.project-page section {
+  margin-block-start: 5.5rem;
+}
+
+.project-page section p {
+  margin: 0;
+  color: var(--gw-color-text-secondary);
+}
+
+.project-beside {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+}
+
+.project-banner {
+  text-align: center;
+}
+
+.project-page .project-banner .clip {
+  margin-block-start: 1.25rem;
+  border-radius: 1.375rem;
+}
+
+.project-offset .project-words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  margin-block-end: 1.25rem;
+}
+
+.project-page .project-offset h2 {
+  margin: 0;
+}
+
+.project-page .project-offset .clip {
+  inline-size: 88%;
+  margin-inline-start: auto;
+}
+
+.project-get {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-content: start;
+  gap: 2rem;
+  border-block-start: var(--gw-border-width) solid var(--gw-color-border-normal);
+  padding-block-start: 2.5rem;
+}
+
+.project-get dl {
+  margin: 0;
+}
+
+.project-get dl div {
+  display: grid;
+  grid-template-columns: 11.25rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.625rem;
+  border-block-end: var(--gw-border-width) solid var(--gw-color-border-normal);
+}
+
+.project-get dt {
+  color: var(--gw-color-text-strong);
+  font-weight: 600;
+}
+
+.project-get dd {
+  margin: 0;
+  color: var(--gw-color-text-secondary);
+}
+
+.project-get dd a {
+  display: inline-block;
+  min-inline-size: var(--gw-target-min);
+  min-block-size: var(--gw-target-min);
+  margin-block: -0.625rem;
+  padding-block: 0.625rem;
+  color: var(--gw-color-accent);
+}
+
+.project-next a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22.5rem);
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem;
+  border: var(--gw-border-width) solid var(--gw-color-border-normal);
+  border-radius: 1.25rem;
+  background: var(--gw-color-surface-low);
+  color: var(--gw-color-text-secondary);
+  text-decoration: none;
+}
+
+.project-next a:hover {
+  border-color: color-mix(in oklab, var(--project-neon) 40%, transparent);
+}
+
+.project-next b {
+  display: block;
+  color: var(--gw-color-text-strong);
+  font-size: 2rem;
+}
+
+/* In em, so larger text stacks the page as a narrow window does */
+@media (max-width: 47.5em) {
+  .project-body {
+    padding: 0 1rem 4rem;
+  }
+
+  .project-top {
+    padding-block-start: 1.25rem;
+  }
+
+  .project-page h1 {
+    font-size: 2.5rem;
+  }
+
+  .project-page h2 {
+    font-size: 1.625rem;
+  }
+
+  .project-line {
+    font-size: 1.125rem;
+  }
+
+  .project-actions {
+    inline-size: 100%;
+  }
+
+  .project-page section {
+    margin-block-start: 3.5rem;
+  }
+
+  .project-beside,
+  .project-get,
+  .project-next a {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .project-page .project-offset .clip {
+    inline-size: 100%;
+  }
+
+  .project-get dl div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem;
+  }
+}

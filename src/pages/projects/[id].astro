@@ -1,0 +1,147 @@
+---
+// A featured project's own page. Rendered per request, so a new release shows
+// without a rebuild.
+export const prerender = false;
+
+import Clip from "~/components/media/Clip.astro";
+import MusicButton from "~/components/media/MusicButton.astro";
+import { projectDetails } from "~/components/project/details";
+import ProjectBar from "~/components/project/ProjectBar.astro";
+import Layout from "~/layouts/Layout.astro";
+import { mainClip } from "~/lib/demos";
+import { nextProject } from "~/lib/project-list";
+import { getProjectList } from "~/server/project-list";
+import "~/styles/project.css";
+
+const list = await getProjectList({ timeoutMs: 1500 });
+
+const project = list.featured.find(
+  (entry) => entry.page === `/projects/${Astro.params.id}`,
+);
+
+if (!project) {
+  return new Response(null, { status: 404 });
+}
+
+Astro.response.headers.set("Cache-Control", list.cacheControl);
+
+const details = projectDetails[project.id];
+const next = nextProject(list, project.id);
+const nextLoop = next?.media?.loop;
+const further = project.media?.clips?.slice(1) ?? [];
+const tryHref = project.demo?.pagePath ?? project.appDemo?.pageUrl;
+const docsHref = project.href === project.githubHref ? undefined : project.href;
+
+const released =
+  project.release &&
+  new Date(project.release.publishedAt).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+// A wide, short clip has its words above it; a fairly wide one sits to the side
+// under them; any other has them beside it
+const layoutFor = (ratio: number) =>
+  ratio > 4 ? "banner" : ratio > 2.2 ? "offset" : "beside";
+---
+
+<Layout
+  title={`${project.title} | Aidan Timson (Timmo)`}
+  description={project.line}
+>
+  <div class="project-page">
+    <ProjectBar />
+    <div class="project-body">
+      <div class="project-top">
+        <header class="project-head">
+          <div>
+            <h1>{project.title}</h1>
+            <p class="project-line">{project.line}</p>
+          </div>
+          <div class="project-actions">
+            {tryHref && (
+              <gw-button class="project-try" size="large">
+                <a href={tryHref}>Try it</a>
+              </gw-button>
+            )}
+            {docsHref && (
+              <gw-button variant="neutral" appearance="outlined" size="large">
+                <a href={docsHref}>Docs</a>
+              </gw-button>
+            )}
+            {project.githubHref && (
+              <gw-button variant="neutral" appearance="outlined" size="large">
+                <a href={project.githubHref}>Source</a>
+              </gw-button>
+            )}
+            <MusicButton project={project.id} size="large" />
+          </div>
+        </header>
+        <div class="project-screen">
+          <Clip clip={mainClip(project.media)} eager />
+        </div>
+        {details?.made && project.media?.clips && (
+          <p class="project-made">{details.made}</p>
+        )}
+      </div>
+
+      {further.map((clip) => (
+        <section
+          class={`project-${layoutFor(clip.width / clip.height)}`}
+          aria-labelledby={`clip-${clip.id}`}
+        >
+          {layoutFor(clip.width / clip.height) === "beside" && (
+            <Clip clip={clip} />
+          )}
+          <div class="project-words">
+            <h2 id={`clip-${clip.id}`}>{clip.title}</h2>
+            {clip.text && <p>{clip.text}</p>}
+          </div>
+          {layoutFor(clip.width / clip.height) !== "beside" && (
+            <Clip clip={clip} />
+          )}
+        </section>
+      ))}
+
+      {details && (
+        <section class="project-get" aria-labelledby="get-it">
+          <h2 id="get-it">Runs on and get it</h2>
+          <dl>
+            {project.release && (
+              <div>
+                <dt>Newest release</dt>
+                <dd>
+                  <a href={project.release.url}>{project.release.version}</a>,{" "}
+                  {released}
+                </dd>
+              </div>
+            )}
+            {details.runsOn.map(({ term, text, link }) => (
+              <div>
+                <dt>{term}</dt>
+                <dd>
+                  {text} {link && <a href={link.href}>{link.label}</a>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      {next && next.id !== project.id && (
+        <section class="project-next" aria-label="Next project">
+          <a href={next.page}>
+            <span>
+              <span>Next project</span>
+              <b>{next.title}</b>
+              {next.line}
+            </span>
+            <Clip clip={nextLoop && { ...nextLoop, tall: undefined }} />
+          </a>
+        </section>
+      )}
+    </div>
+  </div>
+</Layout>

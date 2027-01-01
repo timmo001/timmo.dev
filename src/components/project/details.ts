@@ -1,0 +1,113 @@
+// What each project page says beyond the project list: where it runs and how to
+// get it.
+type Link = { label: string; href: string };
+
+export type ProjectDetails = {
+  // Said under the main clip
+  made?: string;
+  runsOn: Array<{ term: string; text: string; link?: Link }>;
+};
+
+const LICENCE = { term: "Licence", text: "Apache 2.0" };
+
+export const projectDetails: Record<string, ProjectDetails> = {
+  "system-bridge": {
+    made: "Its data is made up.",
+    runsOn: [
+      {
+        term: "Computers",
+        text: "Linux and Windows. macOS builds are experimental.",
+        link: { label: "Install", href: "https://system-bridge.timmo.dev/install" },
+      },
+      {
+        term: "Home Assistant",
+        text: "An integration, with a dashboard from the Marketplace.",
+        link: {
+          label: "Integration",
+          href: "https://www.home-assistant.io/integrations/system_bridge",
+        },
+      },
+      {
+        term: "Phone",
+        text: "An Android app, from F-Droid or each release.",
+        link: { label: "Android app", href: "https://system-bridge.timmo.dev/using/android" },
+      },
+      {
+        term: "Omarchy",
+        text: "An optional bar plugin.",
+        link: { label: "Plugin", href: "https://system-bridge.timmo.dev/using/omarchy" },
+      },
+      LICENCE,
+    ],
+  },
+  kestrel: {
+    runsOn: [
+      {
+        term: "Computers",
+        text: "A desktop app, with packages for Arch, Debian, RPM and Windows.",
+        link: { label: "Install", href: "https://kestrel.timmo.dev/install" },
+      },
+      { term: "Browser", text: "An installable web app, or a container image." },
+      {
+        term: "Home Assistant",
+        text: "A Home Assistant app.",
+        link: { label: "About the app", href: "https://kestrel.timmo.dev/home-assistant" },
+      },
+      { term: "Agents", text: "A CLI with MCP, and an OpenCode plugin." },
+      LICENCE,
+    ],
+  },
+  groundwork: {
+    runsOn: [
+      {
+        term: "Web",
+        text: "Themes, tokens and web components.",
+        link: { label: "Install", href: "https://groundwork.timmo.dev/components/install" },
+      },
+      {
+        term: "Omarchy",
+        text: "Shared panel components.",
+        link: { label: "Panels", href: "https://groundwork.timmo.dev/platforms/desktop/panels" },
+      },
+      {
+        term: "Phone",
+        text: "Installed web apps and Android.",
+        link: { label: "Phones", href: "https://groundwork.timmo.dev/platforms/phones" },
+      },
+      LICENCE,
+    ],
+  },
+  triage: {
+    runsOn: [
+      {
+        term: "Machines",
+        text: "Reads the systemd journal on each Linux machine.",
+        link: { label: "Install", href: "https://triage.timmo.dev/install" },
+      },
+      { term: "Server", text: "One server of yours keeps the issues, with a web app." },
+      {
+        term: "Home Assistant",
+        text: "A Home Assistant app.",
+        link: { label: "App repository", href: "https://github.com/timmo001/home-assistant-apps" },
+      },
+      { term: "Code", text: "Effect client libraries." },
+      LICENCE,
+    ],
+  },
+  "ha-bridge": {
+    runsOn: [
+      {
+        term: "Linux",
+        text: "A user service and a CLI, with Arch, Debian and RPM packages.",
+        link: { label: "Install", href: "https://ha-bridge.timmo.dev/install" },
+      },
+      {
+        term: "Status bars",
+        text: "The CLI prints JSON for bars.",
+        link: { label: "Bar JSON", href: "https://ha-bridge.timmo.dev/using/bar-json" },
+      },
+      { term: "Code", text: "Effect libraries on npm and JSR." },
+      LICENCE,
+    ],
+  },
+};
