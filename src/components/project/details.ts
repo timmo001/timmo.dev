@@ -60,7 +60,7 @@ const byProject = {
       { term: "Browser", text: "A web client that installs as an app." },
       {
         term: "Phone",
-        text: "An Android app.",
+        text: "An app for Android 14 or later.",
         link: {
           label: "Android app",
           href: "https://kestrel.timmo.dev/running#android-app",
