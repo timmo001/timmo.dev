@@ -942,7 +942,7 @@ gw-app-bar[collapsed] {
   --gw-app-bar-menu-size: 44px;
 }
 
-gw-app-bar[collapsed] > gw-button[slot="actions"] {
+gw-app-bar[collapsed] > gw-button[slot="actions"]:not([hidden]) {
   display: flex;
 }
 

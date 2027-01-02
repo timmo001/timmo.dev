@@ -3,11 +3,12 @@
 import { queryElement } from "~/scripts/dom";
 import {
   isPlaying,
+  lastMusic,
   onSoundChange,
   requestMusic,
   setSound,
   soundChoice,
-  wantedMusic,
+  soundHeard,
 } from "~/scripts/media/sound";
 
 const SOUND_ON =
@@ -26,10 +27,9 @@ export function initProjectSound(): void {
   }
 
   const paint = () => {
-    const choice = soundChoice();
-    const on = choice === "on";
+    const on = soundHeard();
 
-    toggle.hidden = choice === null;
+    toggle.hidden = soundChoice() === null;
     toggle.setAttribute("icon", on ? SOUND_ON : SOUND_OFF);
     toggle.textContent = on ? "Sound on" : "Sound off";
 
@@ -42,11 +42,11 @@ export function initProjectSound(): void {
   };
 
   toggle.addEventListener("click", () => {
-    const on = soundChoice() !== "on";
+    const on = !soundHeard();
 
-    // A choice carried from another page has no music asked for yet
-    if (on && !wantedMusic()) {
-      requestMusic(id);
+    // Nothing is asked for after a load, or once Music is pressed off
+    if (on) {
+      requestMusic(lastMusic() ?? id);
     }
 
     setSound(on);

@@ -33,6 +33,7 @@ function readChoice(): SoundChoice {
 let choice = readChoice();
 let engine: Engine | undefined;
 let wanted: string | undefined;
+let last: string | undefined;
 let voice: Voice | undefined;
 let quietAt = 0;
 let turn = 0;
@@ -196,15 +197,22 @@ async function play() {
 
 export const hasMusic = (id: string) => Boolean(demos[id]?.music);
 
-// "on", "off", or null before anyone has chosen
+// "on", "off", or null before anyone has chosen. It lasts the visit, so it can
+// be "on" with nothing to hear: controls go by soundOn() or soundHeard().
 export const soundChoice = () => choice;
 
-export const wantedMusic = () => wanted;
+// Whether a press on this page has let sound through. A choice remembered from
+// another page, or from before a reload, hasn't.
+export const soundOn = () => choice === "on" && engine !== undefined;
 
-// Whether this project's music is on. A choice remembered from another page
-// isn't, until a press here.
-export const isPlaying = (id: string) =>
-  choice === "on" && engine !== undefined && wanted === id;
+// Whether some project's music is on
+export const soundHeard = () =>
+  soundOn() && wanted !== undefined && hasMusic(wanted);
+
+// The music asked for, or the last one that was
+export const lastMusic = () => wanted ?? last;
+
+export const isPlaying = (id: string) => soundOn() && wanted === id;
 
 // Call from a press: "on" is what lets a browser play
 export function setSound(on: boolean) {
@@ -229,6 +237,7 @@ export function setSound(on: boolean) {
 // to call as a tour moves.
 export function requestMusic(id: string | undefined) {
   wanted = id;
+  last = id ?? last;
   void play();
   changed();
 }
@@ -236,6 +245,7 @@ export function requestMusic(id: string | undefined) {
 // A press on a project's Music button
 export function playMusic(id: string) {
   wanted = id;
+  last = id;
   setSound(true);
 }
 
@@ -280,4 +290,21 @@ export function onSoundChange(listener: () => void) {
 
 document.addEventListener("visibilitychange", () => {
   holdSound("hidden", document.hidden);
+});
+
+// A page that Back brings again starts silent, like a freshly loaded one
+addEventListener("pagehide", () => {
+  turn += 1;
+  clearTimeout(sleeping);
+  void engine?.ctx.close();
+  engine = undefined;
+  voice = undefined;
+  quietAt = 0;
+});
+
+addEventListener("pageshow", ({ persisted }) => {
+  if (persisted) {
+    choice = readChoice();
+    changed();
+  }
 });
