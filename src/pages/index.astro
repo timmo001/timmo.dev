@@ -40,7 +40,7 @@ Astro.response.headers.set("Cache-Control", list.cacheControl);
   <div class="home">
     <Hero list={list} />
     <Featured projects={list.featured} />
-    <Contributions latest={list.haRelease?.version} />
+    <Contributions />
     <Strip projects={list.strip} haRelease={list.haRelease} />
     <MoreProjects projects={list.all} />
     <section class="home-section home-about" id="about" aria-labelledby="h-about">

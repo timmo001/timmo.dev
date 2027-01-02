@@ -18,11 +18,9 @@ const ready: ReadyInput = {
   featured: ["one"],
   media: { one: { loop: video, music: { src: published("one.opus") } } },
   reel: video,
-  betas: ["2027.1"],
-  haRelease: "2026.12.4",
 };
 
-void test("passes with published clips and a beta still to come", () => {
+void test("passes with published clips", () => {
   assert.deepEqual(readyProblems(ready), []);
 });
 
@@ -43,10 +41,9 @@ void test("names each thing that isn't ready", () => {
         music: { src: published("../../private/one.opus") },
       },
     },
-    haRelease: "2027.1.0",
   });
 
-  assert.equal(problems.length, 5);
+  assert.equal(problems.length, 4);
   assert.match(problems[0] ?? "", /^two: featured with no clip/);
   assert.match(problems[1] ?? "", /^one loop: a stand-in/);
   assert.match(
@@ -54,11 +51,4 @@ void test("names each thing that isn't ready", () => {
     /^one clip more: not under .*\/preview-media\/tall\.jpg/,
   );
   assert.match(problems[3] ?? "", /^one music: /);
-  assert.match(problems[4] ?? "", /^beta 2027\.1: the release is out/);
-});
-
-void test("fails when it can't tell whether a beta is out", () => {
-  const problems = readyProblems({ ...ready, haRelease: undefined });
-
-  assert.match(problems[0] ?? "", /^beta labels: couldn't read/);
 });

@@ -304,16 +304,6 @@ gw-app-bar > gw-button[slot="actions"] {
   margin-block-start: 0.75rem;
 }
 
-.home .home-beta {
-  display: inline-block;
-  padding: 0.125rem 0.625rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--home-neon-soft);
-  border: var(--gw-border-width) solid var(--home-neon-line);
-  border-radius: var(--gw-radius-pill);
-}
-
 .home sup {
   line-height: 0;
   vertical-align: baseline;
@@ -385,11 +375,6 @@ gw-app-bar > gw-button[slot="actions"] {
   margin-block-start: 2rem;
   font-size: 0.875rem;
   color: var(--gw-color-text-secondary);
-}
-
-.home .home-credits h3 {
-  margin-block-end: 0.5rem;
-  font-size: 0.9375rem;
 }
 
 .home-credits ol {

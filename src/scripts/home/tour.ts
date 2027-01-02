@@ -101,7 +101,7 @@ function paint() {
   set(
     ".home-tour-music",
     !hasMusic(slides[at]?.dataset.id ?? "")
-      ? "No music for this one yet"
+      ? "No music for this one"
       : !on
         ? "Sound is off"
         : ended

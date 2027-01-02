@@ -1,6 +1,5 @@
 // What still stands between the site and going live, for scripts/check-live.ts
 import { type DemoVideo, type ProjectMedia } from "~/lib/demos";
-import { isReleaseOut } from "~/lib/releases";
 
 const MEDIA_BASE = "https://files.timmo.dev/public/demos/";
 
@@ -9,9 +8,6 @@ export type ReadyInput = {
   featured: Array<string>;
   media: Record<string, ProjectMedia>;
   reel: DemoVideo;
-  betas: Array<string>;
-  // Home Assistant's newest release, where it could be read
-  haRelease?: string;
 };
 
 type Item = { name: string; standIn?: boolean; addresses: Array<string> };
@@ -82,20 +78,6 @@ export function readyProblems(input: ReadyInput): Array<string> {
 
     if (reasons.length > 0) {
       problems.push(`${name}: ${reasons.join("; ")}`);
-    }
-  }
-
-  if (!input.haRelease && input.betas.length > 0) {
-    problems.push(
-      "beta labels: couldn't read Home Assistant's newest release to check them",
-    );
-  }
-
-  for (const beta of input.betas) {
-    if (isReleaseOut(beta, input.haRelease)) {
-      problems.push(
-        `beta ${beta}: the release is out (${input.haRelease}), so remove its labels`,
-      );
     }
   }
 

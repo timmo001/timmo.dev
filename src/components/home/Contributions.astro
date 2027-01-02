@@ -1,16 +1,7 @@
 ---
 import Clip from "~/components/media/Clip.astro";
-import { betaReleases } from "~/data/betas";
-import { contributions, type Contribution } from "~/data/contributions";
+import { contributions } from "~/data/contributions";
 import { demos } from "~/lib/demos";
-import { isReleaseOut } from "~/lib/releases";
-
-type Props = {
-  // Home Assistant's newest release
-  latest?: string;
-};
-
-const { latest } = Astro.props;
 
 const clips = demos["home-assistant"]?.clips ?? [];
 
@@ -28,14 +19,6 @@ function pullAddress(reference: string) {
 
   return `https://github.com/home-assistant/${repo}/pull/${number}`;
 }
-
-const beta = (contribution: Contribution) =>
-  betaReleases.some(
-    (release) =>
-      contribution.beta?.includes(release) && !isReleaseOut(release, latest),
-  )
-    ? contribution.beta
-    : undefined;
 
 // The text between and around its `@name`s and `repo#123`s
 const parts = (text: string) =>
@@ -88,7 +71,6 @@ const beforeLast = (name: string) => name.slice(0, name.lastIndexOf(" ") + 1);
           </h3>
           <p>{entry.line}</p>
           <p class="home-mine">{entry.mine}</p>
-          {beta(entry) && <p class="home-beta">{beta(entry)}</p>}
           <gw-button variant="neutral" appearance="filled">
             <a href={pullAddress(entry.pr)}>
               Pull request<span class="home-sr"> for {entry.name}</span>
@@ -104,10 +86,7 @@ const beforeLast = (name: string) => name.slice(0, name.lastIndexOf(" ") + 1);
       <li id={`c-${entry.number}`}>
         <a href={pullAddress(entry.pr)}>
           <b>{entry.name}</b>
-          <span>
-            {entry.line}{" "}
-            {beta(entry) && <span class="home-beta">{beta(entry)}</span>}
-          </span>
+          <span>{entry.line}</span>
         </a>
         <sup>
           <a
@@ -123,12 +102,16 @@ const beforeLast = (name: string) => name.slice(0, name.lastIndexOf(" ") + 1);
     ))}
   </ul>
 
-  <section class="home-credits" aria-labelledby="h-credits">
-    <h3 id="h-credits">Who else worked on these</h3>
+  {/* Opened from its footnote numbers too, by ~/scripts/home/credits.ts */}
+  <gw-expansion
+    class="home-credits"
+    id="h-credits"
+    heading="Who else worked on these"
+  >
     <ol>
       {entries.map((entry) => (
         <li id={`fn-${entry.number}`} tabindex="-1">
-          <b>{entry.name}.</b> {!entry.video && `${entry.mine} `}
+          <b>{entry.name}.</b>{" "}
           {parts(entry.others).map((part) =>
             part.href ? <a href={part.href}>{part.text}</a> : part.text,
           )}{" "}
@@ -138,5 +121,10 @@ const beforeLast = (name: string) => name.slice(0, name.lastIndexOf(" ") + 1);
         </li>
       ))}
     </ol>
-  </section>
+  </gw-expansion>
 </section>
+
+<script>
+  import "@timmo001/groundwork-ui/define/gw-expansion.ts";
+  import "~/scripts/home/credits";
+</script>
