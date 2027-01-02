@@ -84,7 +84,11 @@ const fetched =
                 {fact(entry) && <p class="home-fact">{fact(entry)}</p>}
                 <gw-button variant="neutral" appearance="filled">
                   <a href={entry.href}>
-                    Open<span class="home-sr"> {entry.stripName ?? entry.title}</span>
+                    Open
+                    <span class="home-sr">
+                      {" "}
+                      {entry.stripName ?? entry.title}
+                    </span>
                   </a>
                 </gw-button>
               </div>

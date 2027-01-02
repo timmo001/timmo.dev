@@ -6,7 +6,12 @@
       "width": 960,
       "height": 540,
       "title": "System Bridge in use",
-      "tall": { "src": "/preview-media/system-bridge-tall.mp4", "poster": "/preview-media/system-bridge-tall.jpg", "width": 440, "height": 560 },
+      "tall": {
+        "src": "/preview-media/system-bridge-tall.mp4",
+        "poster": "/preview-media/system-bridge-tall.jpg",
+        "width": 440,
+        "height": 560
+      },
       "standIn": true
     },
     "clips": [
@@ -29,7 +34,12 @@
         "title": "Jump to anything",
         "text": "Press Ctrl and K, type a few letters, and go straight to a page, a display or a disk.",
         "transcript": "Searching for the displays page and opening it",
-        "tall": { "src": "/preview-media/sb-search-tall.mp4", "poster": "/preview-media/sb-search-tall.jpg", "width": 580, "height": 430 },
+        "tall": {
+          "src": "/preview-media/sb-search-tall.mp4",
+          "poster": "/preview-media/sb-search-tall.jpg",
+          "width": 580,
+          "height": 430
+        },
         "standIn": true
       },
       {
@@ -41,7 +51,12 @@
         "title": "Sound, from wherever you are",
         "text": "Set the volume, pick the output, pause what's playing.",
         "transcript": "Changing the volume and pausing playback",
-        "tall": { "src": "/preview-media/sb-sound-tall.mp4", "poster": "/preview-media/sb-sound-tall.jpg", "width": 446, "height": 172 },
+        "tall": {
+          "src": "/preview-media/sb-sound-tall.mp4",
+          "poster": "/preview-media/sb-sound-tall.jpg",
+          "width": 446,
+          "height": 172
+        },
         "standIn": true
       },
       {
@@ -53,11 +68,20 @@
         "title": "Screens too",
         "text": "Brightness for each display, and turn one off or on again.",
         "transcript": "Changing display brightness and turning a display off and on",
-        "tall": { "src": "/preview-media/sb-displays-tall.mp4", "poster": "/preview-media/sb-displays-tall.jpg", "width": 446, "height": 300 },
+        "tall": {
+          "src": "/preview-media/sb-displays-tall.mp4",
+          "poster": "/preview-media/sb-displays-tall.jpg",
+          "width": 446,
+          "height": 300
+        },
         "standIn": true
       }
     ],
-    "music": { "src": "/preview-media/system-bridge.opus", "fallback": "/preview-media/system-bridge.m4a", "standIn": true }
+    "music": {
+      "src": "/preview-media/system-bridge.opus",
+      "fallback": "/preview-media/system-bridge.m4a",
+      "standIn": true
+    }
   },
   "home-assistant": {
     "loop": {
@@ -66,7 +90,12 @@
       "width": 1024,
       "height": 576,
       "title": "My work in Home Assistant",
-      "tall": { "src": "/preview-media/home-assistant-tall.mp4", "poster": "/preview-media/home-assistant-tall.jpg", "width": 560, "height": 700 },
+      "tall": {
+        "src": "/preview-media/home-assistant-tall.mp4",
+        "poster": "/preview-media/home-assistant-tall.jpg",
+        "width": 560,
+        "height": 700
+      },
       "standIn": true
     },
     "clips": [
@@ -78,7 +107,12 @@
         "height": 576,
         "title": "Live demos in the Home Assistant docs",
         "transcript": "A live card and a live dashboard being pressed inside Home Assistant's documentation",
-        "tall": { "src": "/preview-media/contrib-demos-tall.mp4", "poster": "/preview-media/contrib-demos-tall.jpg", "width": 720, "height": 540 },
+        "tall": {
+          "src": "/preview-media/contrib-demos-tall.mp4",
+          "poster": "/preview-media/contrib-demos-tall.jpg",
+          "width": 720,
+          "height": 540
+        },
         "standIn": true
       },
       {
@@ -89,7 +123,12 @@
         "height": 576,
         "title": "Analog clock for dashboards",
         "transcript": "The clock card editor switching to an analog face and changing its style",
-        "tall": { "src": "/preview-media/contrib-clock-tall.mp4", "poster": "/preview-media/contrib-clock-tall.jpg", "width": 560, "height": 700 },
+        "tall": {
+          "src": "/preview-media/contrib-clock-tall.mp4",
+          "poster": "/preview-media/contrib-clock-tall.jpg",
+          "width": 560,
+          "height": 700
+        },
         "standIn": true
       },
       {
@@ -100,11 +139,20 @@
         "height": 576,
         "title": "Alert card and active alerts",
         "transcript": "An alert card being set up on a lock in the Home Assistant demo",
-        "tall": { "src": "/preview-media/contrib-alert-tall.mp4", "poster": "/preview-media/contrib-alert-tall.jpg", "width": 560, "height": 700 },
+        "tall": {
+          "src": "/preview-media/contrib-alert-tall.mp4",
+          "poster": "/preview-media/contrib-alert-tall.jpg",
+          "width": 560,
+          "height": 700
+        },
         "standIn": true
       }
     ],
-    "music": { "src": "/preview-media/home-assistant.opus", "fallback": "/preview-media/home-assistant.m4a", "standIn": true }
+    "music": {
+      "src": "/preview-media/home-assistant.opus",
+      "fallback": "/preview-media/home-assistant.m4a",
+      "standIn": true
+    }
   },
   "kestrel": {
     "loop": {
@@ -114,7 +162,12 @@
       "height": 720,
       "title": "Kestrel in use",
       "transcript": "Four cameras live, then a recording of a courier leaving a parcel",
-      "tall": { "src": "/preview-media/kestrel-tall.mp4", "poster": "/preview-media/kestrel-tall.jpg", "width": 440, "height": 560 },
+      "tall": {
+        "src": "/preview-media/kestrel-tall.mp4",
+        "poster": "/preview-media/kestrel-tall.jpg",
+        "width": 440,
+        "height": 560
+      },
       "standIn": true
     },
     "clips": [
@@ -129,7 +182,11 @@
         "standIn": true
       }
     ],
-    "music": { "src": "/preview-media/kestrel.opus", "fallback": "/preview-media/kestrel.m4a", "standIn": true }
+    "music": {
+      "src": "/preview-media/kestrel.opus",
+      "fallback": "/preview-media/kestrel.m4a",
+      "standIn": true
+    }
   },
   "groundwork": {
     "loop": {
@@ -138,10 +195,19 @@
       "width": 960,
       "height": 540,
       "title": "Groundwork in use",
-      "tall": { "src": "/preview-media/groundwork-tall.mp4", "poster": "/preview-media/groundwork-tall.jpg", "width": 700, "height": 540 },
+      "tall": {
+        "src": "/preview-media/groundwork-tall.mp4",
+        "poster": "/preview-media/groundwork-tall.jpg",
+        "width": 700,
+        "height": 540
+      },
       "standIn": true
     },
-    "music": { "src": "/preview-media/groundwork.opus", "fallback": "/preview-media/groundwork.m4a", "standIn": true }
+    "music": {
+      "src": "/preview-media/groundwork.opus",
+      "fallback": "/preview-media/groundwork.m4a",
+      "standIn": true
+    }
   },
   "triage": {
     "loop": {
@@ -150,13 +216,26 @@
       "width": 960,
       "height": 540,
       "title": "Triage in use",
-      "tall": { "src": "/preview-media/triage-tall.mp4", "poster": "/preview-media/triage-tall.jpg", "width": 440, "height": 560 },
+      "tall": {
+        "src": "/preview-media/triage-tall.mp4",
+        "poster": "/preview-media/triage-tall.jpg",
+        "width": 440,
+        "height": 560
+      },
       "standIn": true
     },
-    "music": { "src": "/preview-media/triage.opus", "fallback": "/preview-media/triage.m4a", "standIn": true }
+    "music": {
+      "src": "/preview-media/triage.opus",
+      "fallback": "/preview-media/triage.m4a",
+      "standIn": true
+    }
   },
   "ha-bridge": {
-    "music": { "src": "/preview-media/ha-bridge.opus", "fallback": "/preview-media/ha-bridge.m4a", "standIn": true }
+    "music": {
+      "src": "/preview-media/ha-bridge.opus",
+      "fallback": "/preview-media/ha-bridge.m4a",
+      "standIn": true
+    }
   },
   "cardstock": {
     "loop": {
@@ -165,10 +244,19 @@
       "width": 960,
       "height": 540,
       "title": "Cardstock in use",
-      "tall": { "src": "/preview-media/cardstock-tall.mp4", "poster": "/preview-media/cardstock-tall.jpg", "width": 600, "height": 540 },
+      "tall": {
+        "src": "/preview-media/cardstock-tall.mp4",
+        "poster": "/preview-media/cardstock-tall.jpg",
+        "width": 600,
+        "height": 540
+      },
       "standIn": true
     },
-    "music": { "src": "/preview-media/cardstock.opus", "fallback": "/preview-media/cardstock.m4a", "standIn": true }
+    "music": {
+      "src": "/preview-media/cardstock.opus",
+      "fallback": "/preview-media/cardstock.m4a",
+      "standIn": true
+    }
   },
   "context": {
     "loop": {
@@ -179,7 +267,11 @@
       "title": "Context in use",
       "standIn": true
     },
-    "music": { "src": "/preview-media/context.opus", "fallback": "/preview-media/context.m4a", "standIn": true }
+    "music": {
+      "src": "/preview-media/context.opus",
+      "fallback": "/preview-media/context.m4a",
+      "standIn": true
+    }
   },
   "ha-card-visual-select": {
     "loop": {
@@ -188,7 +280,12 @@
       "width": 1280,
       "height": 720,
       "title": "Visual Select in use",
-      "tall": { "src": "/preview-media/visual-select-tall.mp4", "poster": "/preview-media/visual-select-tall.jpg", "width": 736, "height": 692 },
+      "tall": {
+        "src": "/preview-media/visual-select-tall.mp4",
+        "poster": "/preview-media/visual-select-tall.jpg",
+        "width": 736,
+        "height": 692
+      },
       "standIn": true
     }
   }

@@ -14,10 +14,7 @@ function paint() {
   }
 
   sound.hidden = choice === null;
-  sound.setAttribute(
-    "icon",
-    choice === "on" ? SOUND_ON_ICON : SOUND_OFF_ICON,
-  );
+  sound.setAttribute("icon", choice === "on" ? SOUND_ON_ICON : SOUND_OFF_ICON);
   sound.textContent = choice === "on" ? "Sound on" : "Sound off";
   sound.toggleAttribute("pressed", choice === "on");
 }

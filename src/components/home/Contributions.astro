@@ -53,7 +53,11 @@ const lastWord = (name: string) => name.slice(name.lastIndexOf(" ") + 1);
 const beforeLast = (name: string) => name.slice(0, name.lastIndexOf(" ") + 1);
 ---
 
-<section class="home-section" id="contributions" aria-labelledby="h-contributions">
+<section
+  class="home-section"
+  id="contributions"
+  aria-labelledby="h-contributions"
+>
   <h2 id="h-contributions">Contributions</h2>
   <p class="home-lead">
     Work I've put into Home Assistant. Numbers open who else worked on each.
@@ -67,7 +71,20 @@ const beforeLast = (name: string) => name.slice(0, name.lastIndexOf(" ") + 1);
         </div>
         <div class="home-words">
           <h3>
-            {beforeLast(entry.name)}<span class="home-nowrap">{lastWord(entry.name)}<sup><a class="home-ref" id={`ref-${entry.number}`} href={`#fn-${entry.number}`} aria-label={`Credits ${entry.number}: ${entry.name}`}>{entry.number}</a></sup></span>
+            {beforeLast(entry.name)}
+            <span class="home-nowrap">
+              {lastWord(entry.name)}
+              <sup>
+                <a
+                  class="home-ref"
+                  id={`ref-${entry.number}`}
+                  href={`#fn-${entry.number}`}
+                  aria-label={`Credits ${entry.number}: ${entry.name}`}
+                >
+                  {entry.number}
+                </a>
+              </sup>
+            </span>
           </h3>
           <p>{entry.line}</p>
           <p class="home-mine">{entry.mine}</p>
@@ -92,7 +109,16 @@ const beforeLast = (name: string) => name.slice(0, name.lastIndexOf(" ") + 1);
             {beta(entry) && <span class="home-beta">{beta(entry)}</span>}
           </span>
         </a>
-        <sup><a class="home-ref" id={`ref-${entry.number}`} href={`#fn-${entry.number}`} aria-label={`Credits ${entry.number}: ${entry.name}`}>{entry.number}</a></sup>
+        <sup>
+          <a
+            class="home-ref"
+            id={`ref-${entry.number}`}
+            href={`#fn-${entry.number}`}
+            aria-label={`Credits ${entry.number}: ${entry.name}`}
+          >
+            {entry.number}
+          </a>
+        </sup>
       </li>
     ))}
   </ul>
@@ -102,8 +128,7 @@ const beforeLast = (name: string) => name.slice(0, name.lastIndexOf(" ") + 1);
     <ol>
       {entries.map((entry) => (
         <li id={`fn-${entry.number}`} tabindex="-1">
-          <b>{entry.name}.</b>{" "}
-          {!entry.video && `${entry.mine} `}
+          <b>{entry.name}.</b> {!entry.video && `${entry.mine} `}
           {parts(entry.others).map((part) =>
             part.href ? <a href={part.href}>{part.text}</a> : part.text,
           )}{" "}

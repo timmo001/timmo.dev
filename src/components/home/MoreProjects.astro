@@ -67,7 +67,8 @@ const sections = [
       label="Search all projects"
       placeholder="Search all projects"
       autocomplete="off"
-      size="large"></gw-input>
+      size="large"
+    ></gw-input>
     <output aria-live="polite"></output>
   </div>
   <div class="home-index">
@@ -125,7 +126,10 @@ const sections = [
         <div class="home-preview" data-for={entry.id} hidden={entry !== first}>
           <h4>{entry.title}</h4>
           <p>
-            In use · <a href={entry.href}>open<span class="home-sr"> {entry.title}</span></a>
+            In use ·{" "}
+            <a href={entry.href}>
+              open<span class="home-sr"> {entry.title}</span>
+            </a>
           </p>
           <div class="home-preview-screen">
             <Clip clip={entry.media?.loop} />
