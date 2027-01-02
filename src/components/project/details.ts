@@ -5,6 +5,8 @@ type Link = { label: string; href: string };
 export type ProjectDetails = {
   // Said under the main clip
   made?: string;
+  // The sentence beside a further clip, by its id, where demos.json has none
+  clipText?: Record<string, string>;
   runsOn: Array<{ term: string; text: string; link?: Link }>;
 };
 
@@ -13,6 +15,7 @@ const LICENCE = { term: "Licence", text: "Apache 2.0" };
 const byProject = {
   "system-bridge": {
     made: "Its data is made up.",
+    clipText: { sound: "Set the volume, pick the output, pause what's playing." },
     runsOn: [
       {
         term: "Computers",
