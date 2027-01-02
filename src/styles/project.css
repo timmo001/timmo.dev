@@ -226,6 +226,8 @@ body:has([data-project-bar]) > gw-app-bar {
   display: block;
   color: var(--gw-color-text-strong);
   font-size: 2rem;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 /* Projects: 44 px to press, without a bigger look where that will do */

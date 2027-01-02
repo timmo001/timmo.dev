@@ -277,6 +277,8 @@ h4 {
   font-size: var(--gw-font-size-m);
   line-height: 1.6;
   color: var(--gw-color-text-primary);
+  /* A long address wraps rather than widening the page at large text */
+  overflow-wrap: anywhere;
 }
 
 /* Columns stop at the grid's max: 3 for activity, 4 for projects and stats */
@@ -861,6 +863,26 @@ gw-app-bar [slot="brand"] img {
   display: block;
   width: 2.5rem;
   height: 2.5rem;
+  /* A percentage limit lets the bar squeeze the link to nothing */
+  max-width: none;
+  margin: 0.125rem;
+}
+
+/* The bar's controls are at least 44 px with any pointer. Groundwork's are
+   40 px, which only reaches 44 on a touch screen */
+gw-app-bar gw-button::part(button),
+gw-app-bar::part(menu) {
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+}
+
+/* Groundwork's menu keeps each link on one line, so it scrolls sideways at
+   200% text on a phone. gw-app-bar giving the links in its menu gw-button's
+   wrap would replace this */
+gw-app-bar[collapsed] > gw-button::part(button) {
+  padding-block: var(--gw-space-2);
+  line-height: 1.35;
+  white-space: normal;
 }
 
 .contact-links {
