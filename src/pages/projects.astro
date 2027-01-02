@@ -4,126 +4,64 @@
 export const prerender = false;
 
 import ProjectFilters from "~/components/ProjectFilters.astro";
+import PauseClips from "~/components/media/PauseClips.astro";
 import SectionBlock from "~/components/SectionBlock.astro";
 import SubpageHeader from "~/components/SubpageHeader.astro";
 import WorkItem from "~/components/WorkItem.astro";
 import Layout from "~/layouts/Layout.astro";
-import { contributions, projects as staticProjects, type NavItem } from "~/data/navigation";
 import { sortStack } from "~/data/stack-sort";
 import { sortTags } from "~/data/tag-sort";
-import { getEnv } from "~/env";
 import { orderByActivity } from "~/lib/activity-order";
-import { mergeIntegrationsWithGitHub } from "~/lib/ha-integrations";
-import { mergeProjectsWithHaGitHub } from "~/lib/ha-projects";
-import {
-  PROJECTS_CACHE_TTL_SECONDS,
-  PROJECTS_STALE_SECONDS,
-} from "~/lib/stats-cache";
-import { getCurrentActivity } from "~/server/github";
+import { type ProjectEntry, type ProjectSection } from "~/lib/project-list";
+import { getProjectList } from "~/server/project-list";
+import "~/styles/project.css";
 
-async function loadActivity() {
-  try {
-    return await getCurrentActivity(getEnv().GITHUB_USERNAME);
-  } catch (error) {
-    console.warn("GitHub activity unavailable; ordering by name.", error);
+// Long enough for a cold sync, so a GitHub that never answers can't hang it
+const list = await getProjectList({ timeoutMs: 8000 });
 
-    return undefined;
-  }
-}
-
-const [{ projects, haProjects, haGitHubSynced }, activity] = await Promise.all([
-  mergeProjectsWithHaGitHub(staticProjects),
-  loadActivity(),
-]);
-
-const orderItems = (items: Array<NavItem>) =>
+const orderItems = (items: Array<ProjectEntry>) =>
   orderByActivity(
     items,
-    (item) => activity?.scores.get(item.githubHref ?? item.href) ?? 0,
+    (item) => item.score,
     (item) => item.title,
   );
 
-function isArchivedItem(item: NavItem): boolean {
-  return item.tags?.includes("Archive") ?? false;
-}
-
-function hasMarketplaceTag(item: NavItem): boolean {
-  return item.tags?.includes("Marketplace") ?? false;
-}
-
-function dedupeByHref(items: Array<NavItem>): Array<NavItem> {
-  const seen = new Set<string>();
-
-  return items.filter((item) => {
-    if (seen.has(item.href)) {
-      return false;
-    }
-
-    seen.add(item.href);
-
-    return true;
-  });
-}
-
-function isHomeAssistantOrgContribution(item: NavItem): boolean {
-  try {
-    const { hostname, pathname } = new URL(item.githubHref ?? item.href);
-    const [owner] = pathname.split("/").filter(Boolean);
-
-    return hostname === "github.com" && owner === "home-assistant";
-  } catch {
-    return false;
-  }
-}
-
-const haOrgContributions = contributions.filter(isHomeAssistantOrgContribution);
-
-const staticIntegrations = contributions.filter(
-  (item) => !isHomeAssistantOrgContribution(item),
-);
-
-const { integrations: integrationCards, integrationsSynced } =
-  await mergeIntegrationsWithGitHub(staticIntegrations);
-
-const leadingHaCards = dedupeByHref([
-  ...haOrgContributions,
-  ...haProjects.filter((item) => !hasMarketplaceTag(item)),
-]);
-
-const marketplaceCards = dedupeByHref(haProjects.filter(hasMarketplaceTag));
-
-const homeAssistantHrefs = new Set(
-  [...leadingHaCards, ...marketplaceCards, ...integrationCards].map(
-    (item) => item.href,
-  ),
-);
-
-const contributionHrefs = new Set(contributions.map((item) => item.href));
-
-const projectCards = projects.filter(
-  (item) =>
-    !homeAssistantHrefs.has(item.href) && !contributionHrefs.has(item.href),
-);
+// The main contribution is the home page's, not a project of its own here
+const cards = list.all.filter((item) => item.section !== "main");
 
 // Archived items are listed only in their own panel, at the end of the page
-const archivedItems = orderItems(
-  [
-    ...projectCards,
-    ...leadingHaCards,
-    ...marketplaceCards,
-    ...integrationCards,
-  ].filter(isArchivedItem),
+const archivedItems = orderItems(cards.filter((item) => item.archived));
+
+const currentItems = cards.filter((item) => !item.archived);
+
+// Kept off the other lists, near the end of the page
+const lastItems = orderItems(
+  currentItems.filter((item) => item.show === "projects"),
 );
 
-const isCurrentItem = (item: NavItem) => !isArchivedItem(item);
+const mainItems = currentItems.filter((item) => item.show !== "projects");
 
-const activeProjects = orderItems(projectCards.filter(isCurrentItem));
+const canWatchOrTry = (item: ProjectEntry) =>
+  Boolean(item.media?.loop || item.demo || item.appDemo);
 
-const leadingHaItems = orderItems(leadingHaCards.filter(isCurrentItem));
+// First, everything with something to watch or try, whatever its kind
+const watchItems = orderItems(mainItems.filter(canWatchOrTry));
 
-const marketplaceItems = orderItems(marketplaceCards.filter(isCurrentItem));
+const inSections = (...sections: Array<ProjectSection>) =>
+  mainItems.filter(
+    (item) => sections.includes(item.section) && !canWatchOrTry(item),
+  );
 
-const integrationItems = integrationCards.filter(isCurrentItem);
+const activeProjects = orderItems(inSections("projects"));
+
+const leadingHaItems = orderItems(
+  inSections("contributions", "home-assistant"),
+);
+
+const marketplaceItems = orderItems(inSections("marketplace"));
+
+// In their own order, as Core ones have no repository to score
+const integrationItems = inSections("integrations");
 
 const hasHomeAssistantSection =
   leadingHaItems.length > 0 ||
@@ -131,10 +69,12 @@ const hasHomeAssistantSection =
   integrationItems.length > 0;
 
 const filterableItems = [
+  ...watchItems,
   ...activeProjects,
   ...leadingHaItems,
   ...marketplaceItems,
   ...integrationItems,
+  ...lastItems,
   ...archivedItems,
 ];
 
@@ -148,13 +88,9 @@ const filterStack = sortStack([
   ...new Set(filterableItems.flatMap((item) => item.stack ?? [])),
 ]);
 
-// Don't cache the static fallback, so the next request retries GitHub.
-Astro.response.headers.set(
-  "Cache-Control",
-  haGitHubSynced && integrationsSynced && activity
-    ? `public, s-maxage=${PROJECTS_CACHE_TTL_SECONDS}, stale-while-revalidate=${PROJECTS_STALE_SECONDS}`
-    : "no-store",
-);
+const syncTitle = list.synced ? "Synced from GitHub" : "Static fallback";
+
+Astro.response.headers.set("Cache-Control", list.cacheControl);
 ---
 
 <Layout
@@ -246,14 +182,38 @@ Astro.response.headers.set(
 
         <ProjectFilters tags={filterTags} stack={filterStack} />
 
-        <gw-grid
-          gap="l"
-          max="4"
-          class="stagger-grid project-grid"
-          data-filter-group="active"
-        >
-          {activeProjects.map((item) => <WorkItem {...item} />)}
-        </gw-grid>
+        {
+          watchItems.length > 0 ? (
+            <div class="project-group" data-filter-group="watch">
+              <div class="watch-head">
+                <h4 id="watch-or-try" class="reveal subsection-heading">
+                  <a class="heading-anchor" href="#watch-or-try">
+                    Watch or try
+                  </a>
+                </h4>
+                <PauseClips appearance="outlined" />
+              </div>
+              <gw-grid gap="l" max="4" class="stagger-grid project-grid">
+                {watchItems.map((item) => <WorkItem {...item} />)}
+              </gw-grid>
+            </div>
+          ) : null
+        }
+
+        {
+          activeProjects.length > 0 ? (
+            <div class="project-group" data-filter-group="active">
+              <h4 id="more-projects" class="reveal subsection-heading">
+                <a class="heading-anchor" href="#more-projects">
+                  More projects
+                </a>
+              </h4>
+              <gw-grid gap="l" max="4" class="stagger-grid project-grid">
+                {activeProjects.map((item) => <WorkItem {...item} />)}
+              </gw-grid>
+            </div>
+          ) : null
+        }
 
         {
           hasHomeAssistantSection ? (
@@ -292,17 +252,9 @@ Astro.response.headers.set(
                       </a>
                       <span
                         class="sync-mark"
-                        data-synced={haGitHubSynced ? "" : undefined}
-                        title={
-                          haGitHubSynced
-                            ? "Synced from GitHub"
-                            : "Static fallback"
-                        }
-                        aria-label={
-                          haGitHubSynced
-                            ? "Synced from GitHub"
-                            : "Static fallback"
-                        }
+                        data-synced={list.synced ? "" : undefined}
+                        title={syncTitle}
+                        aria-label={syncTitle}
                       >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
@@ -332,17 +284,9 @@ Astro.response.headers.set(
                       </a>
                       <span
                         class="sync-mark"
-                        data-synced={integrationsSynced ? "" : undefined}
-                        title={
-                          integrationsSynced
-                            ? "Synced from GitHub"
-                            : "Static fallback"
-                        }
-                        aria-label={
-                          integrationsSynced
-                            ? "Synced from GitHub"
-                            : "Static fallback"
-                        }
+                        data-synced={list.synced ? "" : undefined}
+                        title={syncTitle}
+                        aria-label={syncTitle}
                       >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
@@ -359,6 +303,21 @@ Astro.response.headers.set(
                   </div>
                 ) : null
               }
+            </div>
+          ) : null
+        }
+
+        {
+          lastItems.length > 0 ? (
+            <div class="project-group" data-filter-group="last">
+              <h4 id="also-by-me" class="reveal subsection-heading">
+                <a class="heading-anchor" href="#also-by-me">
+                  Also by me
+                </a>
+              </h4>
+              <gw-grid gap="l" max="4" class="stagger-grid project-grid">
+                {lastItems.map((item) => <WorkItem {...item} />)}
+              </gw-grid>
             </div>
           ) : null
         }

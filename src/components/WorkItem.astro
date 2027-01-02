@@ -1,16 +1,28 @@
 ---
 import AppCardDemo from "~/components/AppCardDemo.astro";
 import HaCardDemo from "~/components/HaCardDemo.astro";
+import Clip from "~/components/media/Clip.astro";
 import TagChip from "~/components/TagChip.astro";
-import { type NavItem } from "~/data/navigation";
 import { sortStack } from "~/data/stack-sort";
 import { sortTags } from "~/data/tag-sort";
+import { type ProjectEntry } from "~/lib/project-list";
 
-type Props = NavItem;
+type Props = ProjectEntry;
 
-const { title, href, description, tags, stack, demo, appDemo } = Astro.props;
+const { title, href, description, tags, stack, demo, appDemo, media, page } =
+  Astro.props;
 
 const demoHref = demo?.pagePath ?? appDemo?.pageUrl;
+
+// A featured project has a page here; anything else opens its own site
+const titleHref = page ?? href;
+
+const titleLinkAttrs = page
+  ? {}
+  : { target: "_blank", rel: "noopener noreferrer" };
+
+// A live demo shows what a clip would
+const clip = demoHref ? undefined : media?.loop;
 
 // An app's demo is on its docs site, so it opens like the title link does
 const demoLinkAttrs = demo
@@ -34,13 +46,7 @@ const stackAttr = (stack ?? []).map((item) => item.toLowerCase()).join("|");
   data-tags={tagsAttr}
   data-stack={stackAttr}
 >
-  <a
-    slot="heading"
-    class="card-title"
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer"
-  >
+  <a slot="heading" class="card-title" href={titleHref} {...titleLinkAttrs}>
     {title}
   </a>
   {sortedTags && sortedTags.length > 0 && (
@@ -51,6 +57,16 @@ const stackAttr = (stack ?? []).map((item) => item.toLowerCase()).join("|");
     </gw-row>
   )}
   <p class="card-text">{description}</p>
+  {clip && (
+    <a
+      class="card-clip"
+      href={titleHref}
+      {...titleLinkAttrs}
+      aria-label={`Open ${title}`}
+    >
+      <Clip clip={clip} />
+    </a>
+  )}
   {demoHref && (
     <div class="card-demo">
       <a

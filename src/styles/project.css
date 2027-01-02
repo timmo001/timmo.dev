@@ -20,6 +20,11 @@ body:has([data-project-bar]) > gw-app-bar {
   );
 }
 
+.project-page a:not(gw-button a):focus-visible {
+  outline: 2px solid var(--gw-color-focus);
+  outline-offset: 3px;
+}
+
 .project-home {
   display: inline-flex;
   align-items: center;
@@ -28,6 +33,13 @@ body:has([data-project-bar]) > gw-app-bar {
   color: var(--gw-color-text-strong);
   text-decoration: none;
   font-weight: 600;
+  white-space: nowrap;
+}
+
+/* With larger text the buttons take a row of their own rather than overlap */
+.project-bar::part(bar) {
+  flex-wrap: wrap;
+  block-size: auto;
 }
 
 .project-bar [hidden] {
@@ -216,6 +228,21 @@ body:has([data-project-bar]) > gw-app-bar {
   font-size: 2rem;
 }
 
+/* Projects: the first group's heading, with Pause clips beside it */
+.watch-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gw-space-3);
+}
+
+.card-clip {
+  display: block;
+  margin-block-end: var(--gw-space-3);
+  border-radius: var(--gw-radius-panel);
+}
+
 /* In em, so larger text stacks the page as a narrow window does */
 @media (max-width: 47.5em) {
   .project-body {
@@ -227,7 +254,8 @@ body:has([data-project-bar]) > gw-app-bar {
   }
 
   .project-page h1 {
-    font-size: 2.5rem;
+    /* Capped by the width, so a long word isn't broken with larger text */
+    font-size: min(2.5rem, 14vw);
   }
 
   .project-page h2 {
