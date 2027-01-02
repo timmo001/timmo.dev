@@ -25,9 +25,9 @@
   "dependencies": {
     "@astrojs/cloudflare": "15.0.1",
     "@astrojs/sitemap": "3.7.8",
-    "@timmo001/groundwork-tokens": "0.120.0",
-    "@timmo001/groundwork-ui": "0.120.0",
-    "astro": "7.5.7",
+    "@timmo001/groundwork-tokens": "0.128.0",
+    "@timmo001/groundwork-ui": "0.128.0",
+    "astro": "7.5.8",
     "date-fns": "4.4.0",
     "fuse.js": "7.5.0",
     "octokit": "5.0.7",
