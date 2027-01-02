@@ -43,7 +43,11 @@ function toRelease(node: RepoNode | undefined): Release | undefined {
 export async function fetchProjectFacts(
   names: Array<string>,
 ): Promise<GitHubFacts | null> {
-  const { GITHUB_TOKEN: token, GITHUB_USERNAME: username } = getEnv();
+  const {
+    GITHUB_TOKEN: token,
+    GITHUB_USERNAME: username,
+    GITHUB_API_URL: apiUrl,
+  } = getEnv();
 
   if (!token) {
     return null;
@@ -62,7 +66,8 @@ export async function fetchProjectFacts(
   }`;
 
   try {
-    const result = await new Octokit({ auth: token }).graphql<FactsQueryResult>(
+    const octokit = new Octokit({ auth: token, baseUrl: apiUrl });
+    const result = await octokit.graphql<FactsQueryResult>(
       query,
       Object.fromEntries<string>([
         ["owner", username],
