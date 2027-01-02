@@ -720,7 +720,7 @@ export const contributions: Array<NavItem> = [
     line: "GitHub repositories. I wrote the first sensor and share it with @ludeeus.",
     show: "strip",
     group: "home",
-    logo: "https://brands.home-assistant.io/_/github/icon.png",
+    logo: "https://brands.home-assistant.io/_/github/dark_icon.png",
     tags: ["Contribution", "Home Assistant Integration", "Git", "Monitoring"],
     stack: ["Python", "Home Assistant"],
     href: "https://www.home-assistant.io/integrations/github",
