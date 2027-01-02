@@ -3,7 +3,11 @@ import { getEnv } from "~/env";
 import { demos } from "~/lib/demos";
 import { buildHaProjectBlock, isHaProjectNavItem } from "~/lib/ha-projects";
 import { buildIntegrationBlock } from "~/lib/ha-integrations";
-import { buildProjectList, type ProjectList } from "~/lib/project-list";
+import {
+  buildProjectList,
+  type ProjectList,
+  repoName,
+} from "~/lib/project-list";
 import {
   PROJECTS_CACHE_TTL_SECONDS,
   PROJECTS_STALE_SECONDS,
@@ -23,15 +27,13 @@ const isHomeAssistantContribution = (item: {
   );
 
 // The repositories whose last change and release are shown
-const shownRepos = [...projects, ...contributions].flatMap((item) => {
-  const repo = (item.githubHref ?? item.href).match(
-    /github\.com\/timmo001\/([^/]+)/,
-  )?.[1];
-
-  return repo && (item.show === "featured" || item.show === "strip")
-    ? [repo]
-    : [];
-});
+const shownRepos = [...projects, ...contributions].flatMap((item) =>
+  item.show === "featured" || item.show === "strip"
+    ? [item.githubHref ?? item.href, ...(item.includes ?? [])].flatMap(
+        (address) => repoName(address) ?? [],
+      )
+    : [],
+);
 
 // Uses GitHub's last good answers. Only where there's none yet does it wait, at
 // most `timeoutMs`, then fills the gaps from the committed list. `synced` is

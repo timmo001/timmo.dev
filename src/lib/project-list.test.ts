@@ -94,6 +94,27 @@ void test("lists what GitHub finds once, as listed Home Assistant work", () => {
   assert.deepEqual(ids(list.listed), ["ha-card-new"]);
 });
 
+void test("leaves out what another entry includes, and counts its activity", () => {
+  const card = item("ha-card-both", { tags: ["Marketplace"] });
+
+  const list = buildProjectList({
+    ...committed,
+    projects: [item("other")],
+    haProjects: [card],
+    integrations: [item("ha-integration-both", { includes: [card.href] })],
+    scores: new Map([
+      ["https://github.com/timmo001/ha-integration-both", 2],
+      [card.href, 3],
+    ]),
+  });
+
+  assert.ok(!ids(list.all).includes("ha-card-both"));
+  assert.equal(
+    list.all.find((entry) => entry.id === "ha-integration-both")?.score,
+    5,
+  );
+});
+
 void test("keeps a project that's only for Home Assistant in its section", () => {
   const list = buildProjectList(committed);
 

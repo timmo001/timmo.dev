@@ -114,12 +114,27 @@ export function projectId(item: NavItem): string {
   return item.title.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-");
 }
 
+// The name of one of Timmo's repositories, from its address
+export function repoName(address: string): string | undefined {
+  return address.match(/github\.com\/timmo001\/([^/]+)/)?.[1];
+}
+
 function isArchived(item: NavItem) {
   return item.tags?.includes("Archive") ?? false;
 }
 
 export function buildProjectList(input: ProjectListInput): ProjectList {
   const seen = new Set<string>();
+
+  // Repositories another entry already covers aren't listed by themselves
+  const included = new Set(
+    [
+      ...input.projects,
+      ...input.haProjects,
+      ...input.contributions,
+      ...input.integrations,
+    ].flatMap((item) => item.includes ?? []),
+  );
 
   const toEntry = (
     item: NavItem,
@@ -130,11 +145,15 @@ export function buildProjectList(input: ProjectListInput): ProjectList {
     const isHa = section !== "projects";
     const isIntegration = section === "integrations";
 
-    const repo = (item.githubHref ?? item.href).match(
-      /github\.com\/timmo001\/([^/]+)/,
-    )?.[1];
+    // The entry's own repository and any it also covers count together
+    const addresses = [item.githubHref ?? item.href, ...(item.includes ?? [])];
 
-    const facts = input.facts?.repos.get(repo ?? id);
+    const facts = [
+      input.facts?.repos.get(repoName(item.githubHref ?? item.href) ?? id),
+      ...(item.includes ?? []).map((address) =>
+        input.facts?.repos.get(repoName(address) ?? ""),
+      ),
+    ].filter((entry) => entry !== undefined);
 
     return {
       ...item,
@@ -144,7 +163,10 @@ export function buildProjectList(input: ProjectListInput): ProjectList {
       group: item.group ?? (isHa ? "home" : "libs"),
       section,
       archived: isArchived(item),
-      score: input.scores.get(item.githubHref ?? item.href) ?? 0,
+      score: addresses.reduce(
+        (total, address) => total + (input.scores.get(address) ?? 0),
+        0,
+      ),
       logo: item.logo ? `/logos/${id}` : undefined,
       media: input.media[id],
       page:
@@ -154,15 +176,23 @@ export function buildProjectList(input: ProjectListInput): ProjectList {
             ? `/projects/${id}`
             : undefined,
       haDomain: isIntegration ? getCoreDomain(item) : undefined,
-      updatedAt: facts?.updatedAt,
-      release: facts?.release,
+      updatedAt: facts
+        .map((entry) => entry.updatedAt)
+        .toSorted()
+        .at(-1),
+      release: facts
+        .flatMap((entry) => entry.release ?? [])
+        .toSorted((left, right) =>
+          left.publishedAt.localeCompare(right.publishedAt),
+        )
+        .at(-1),
     };
   };
 
   // Each address is listed once, in the first section that has it
   const toSection = (items: Array<NavItem>, section: ProjectSection) =>
     items.flatMap((item) => {
-      if (seen.has(item.href)) {
+      if (seen.has(item.href) || included.has(item.githubHref ?? item.href)) {
         return [];
       }
 
