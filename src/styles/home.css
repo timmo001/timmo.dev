@@ -9,10 +9,6 @@
 
   box-sizing: border-box;
   inline-size: 100%;
-  background: linear-gradient(
-    var(--gw-color-surface-raised),
-    transparent 56rem
-  );
 }
 
 /* The bar's Sound and Pause clips match the page's buttons */

@@ -20,13 +20,26 @@ Astro.response.headers.set("Cache-Control", list.cacheControl);
 ---
 
 <Layout>
+  <Fragment slot="bar">
+    <gw-button
+      slot="actions"
+      data-sound
+      variant="neutral"
+      appearance="filled"
+      labels="auto"
+      labels-below="53.75em"
+      toggle
+      hidden
+    >
+      Sound off
+    </gw-button>
+    <PauseClips
+      slot="actions"
+      appearance="filled"
+      {...{ labels: "auto", "labels-below": "53.75em" }}
+    />
+  </Fragment>
   <div class="home">
-    <div data-bar hidden>
-      <gw-button data-sound data-overflow variant="neutral" appearance="filled" toggle hidden>
-        Sound off
-      </gw-button>
-      <PauseClips appearance="filled" {...{ "data-overflow": true }} />
-    </div>
     <Hero list={list} />
     <Featured projects={list.featured} />
     <Contributions latest={list.haRelease?.version} />

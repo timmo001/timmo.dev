@@ -1,12 +1,17 @@
 ---
+import ContactLinks from "~/components/ContactLinks.astro";
 import { getCurrentYear } from "~/lib/dates";
 
 const year = getCurrentYear();
 
 const repoUrl = "https://github.com/timmo001/timmo.dev";
+
+// The home page has a contact section of its own
+const contact = Astro.url.pathname !== "/";
 ---
 
 <footer class="site-footer muted">
+  {contact && <ContactLinks />}
   <p>
     <span>© {year} Aidan Timson</span>
     <span aria-hidden="true">·</span>

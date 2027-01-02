@@ -1,5 +1,4 @@
 ---
-import ContactLinks from "~/components/ContactLinks.astro";
 import Footer from "~/components/Footer.astro";
 import Navigation from "~/components/Navigation.astro";
 import "@timmo001/groundwork-tokens/themes.css";
@@ -36,27 +35,26 @@ const {
     <meta property="og:site_name" content="Aidan Timson (Timmo)" />
     <meta property="og:image" content="/og.png" />
     <meta property="og:url" content="https://timmo.dev" />
-    <link rel="icon" href="/logo-letter-square-nobackground.png" />
+    <link rel="icon" href="/logo-letter-square-nobackground-256.png" />
   </head>
   <body>
     {siteBar && (
       <gw-app-bar
-        reveal-after="[data-hero]"
-        overlay
-        menu-below="1024"
+        class="site-bar"
+        menu-below="720"
         menu-label="Main navigation"
       >
         <a slot="brand" href="/">
           <img
-            src="/logo-letter-square-nobackground.png"
+            src="/logo-letter-square-nobackground-256.png"
             alt="Aidan Timson (Timmo)"
             width="40"
             height="40"
           />
         </a>
         <Navigation />
-        <ContactLinks class="contact-links-menu" />
-        <ContactLinks slot="actions" class="contact-links-bar" />
+        {/* A page's own buttons, each with slot="actions" */}
+        <slot name="bar" />
       </gw-app-bar>
     )}
     <main>
@@ -67,5 +65,6 @@ const {
 </html>
 
 <script>
-  import "@timmo001/groundwork-ui";
+  import "@timmo001/groundwork-ui/define/gw-app-bar.ts";
+  import "@timmo001/groundwork-ui/define/gw-button.ts";
 </script>
