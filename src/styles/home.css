@@ -120,11 +120,6 @@ gw-app-bar > gw-button[slot="actions"] {
   box-shadow: 0 0 1.5rem var(--home-neon-line);
 }
 
-.home-take p {
-  font-size: 0.875rem;
-  color: var(--gw-color-text-secondary);
-}
-
 .home-reel .clip {
   border: var(--gw-border-width) solid var(--home-neon-line);
   border-radius: 1.125rem;
@@ -426,12 +421,6 @@ gw-app-bar > gw-button[slot="actions"] {
   max-inline-size: 47.5rem;
   margin-block-end: 0.875rem;
   font-size: 0.875rem;
-  color: var(--gw-color-text-secondary);
-}
-
-.home-fetched {
-  margin-block-start: 0.75rem;
-  font-size: 0.8125rem;
   color: var(--gw-color-text-secondary);
 }
 
@@ -822,8 +811,7 @@ gw-app-bar > gw-button[slot="actions"] {
   justify-content: center;
 }
 
-.home-tour-hint {
-  min-block-size: 1.25rem;
+.home-tour-keys {
   font-size: 0.8125rem;
   text-align: center;
   color: var(--gw-color-text-secondary);
@@ -878,7 +866,6 @@ gw-app-bar > gw-button[slot="actions"] {
     order: 5;
     align-items: stretch;
     margin-block-start: 1rem;
-    text-align: center;
   }
 
   .home-cuts button {
@@ -976,7 +963,7 @@ gw-app-bar > gw-button[slot="actions"] {
   }
 
   .home-tour-count,
-  .home-tour-hint {
+  .home-tour-keys {
     display: none;
   }
 

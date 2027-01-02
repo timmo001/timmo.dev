@@ -10,7 +10,6 @@ import {
   setClipsPaused,
 } from "~/scripts/media/clips";
 import {
-  hasMusic,
   holdSound,
   onSoundChange,
   requestMusic,
@@ -97,19 +96,6 @@ function paint() {
     sound.textContent = on ? "Sound on" : "Sound off";
     sound.toggleAttribute("pressed", on);
   }
-
-  set(
-    ".home-tour-music",
-    !hasMusic(slides[at]?.dataset.id ?? "")
-      ? "No music for this one"
-      : !on
-        ? "Sound is off"
-        : ended
-          ? "Music stopped"
-          : paused
-            ? "Music paused"
-            : "Music playing",
-  );
 }
 
 // Icons alone on a phone, their names kept for screen readers
@@ -153,12 +139,7 @@ function go(index: number) {
     href = "",
   } = slide.dataset;
 
-  const after = slides[at + 1]?.dataset.title;
-
-  set(
-    ".home-tour-count",
-    `${at + 1} of ${slides.length}${after ? ` · next: ${after}` : ""}`,
-  );
+  set(".home-tour-count", `${at + 1} of ${slides.length}`);
   set("#tour-name", title);
   set(".home-tour-line", line);
 

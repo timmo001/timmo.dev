@@ -30,9 +30,6 @@ const address = (entry: ProjectEntry) =>
             {entry.media?.loop?.note && (
               <p class="home-quiet">{entry.media.loop.note}</p>
             )}
-            {entry.media?.loop && !entry.media.music && (
-              <p class="home-quiet">No music</p>
-            )}
           </div>
           <MusicButton
             project={entry.id}

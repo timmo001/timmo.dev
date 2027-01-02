@@ -33,9 +33,6 @@ function fact(entry: ProjectEntry) {
 
 const own = projects.filter((entry) => !entry.haDomain);
 const integrations = projects.filter((entry) => entry.haDomain);
-
-const fetched =
-  haRelease || projects.some((entry) => entry.release || entry.updatedAt);
 ---
 
 {/* Groundwork's popover opens on a press only and is a sheet on a phone; a
@@ -50,9 +47,8 @@ const fetched =
             Home Assistant integrations I wrote or maintain
           </h3>
           <p class="home-note">
-            I wrote these integrations and look after them; GitHub I share with
-            @ludeeus. I'm not connected to Honeywell, OVO, Microsoft or GitHub.
-            The icons are the ones Home Assistant shows.
+            I share the GitHub one with @ludeeus. I'm not connected to
+            Honeywell, OVO, Microsoft or GitHub.
           </p>
         </Fragment>
       )}
@@ -98,11 +94,6 @@ const fetched =
       </ul>
     </Fragment>
   ))}
-  {fetched && (
-    <p class="home-fetched">
-      Release details from GitHub, fetched {date.format(new Date())}.
-    </p>
-  )}
 </section>
 
 <script>
