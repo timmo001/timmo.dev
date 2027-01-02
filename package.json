@@ -30,8 +30,8 @@
   "dependencies": {
     "@astrojs/cloudflare": "15.0.1",
     "@astrojs/sitemap": "3.7.8",
-    "@timmo001/groundwork-tokens": "0.130.0",
-    "@timmo001/groundwork-ui": "0.130.0",
+    "@timmo001/groundwork-tokens": "0.135.0",
+    "@timmo001/groundwork-ui": "0.135.0",
     "astro": "7.5.8",
     "date-fns": "4.4.0",
     "fuse.js": "7.5.0",
