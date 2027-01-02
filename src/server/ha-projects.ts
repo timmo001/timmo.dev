@@ -229,7 +229,11 @@ export async function fetchHaProjectsFromGitHub(): Promise<Array<GitHubHaProject
     return null;
   }
 
-  const github = await fetchGitHubData(token, env.GITHUB_USERNAME);
+  const github = await fetchGitHubData(
+    token,
+    env.GITHUB_USERNAME,
+    env.GITHUB_API_URL,
+  );
 
   if (!github) {
     return null;
@@ -259,6 +263,7 @@ export async function fetchHaProjectsFromGitHub(): Promise<Array<GitHubHaProject
 async function fetchGitHubData(
   token: string,
   username: string,
+  apiUrl: string,
 ): Promise<CacheEntry | null> {
   const cached = haProjectsCache.get(username);
 
@@ -266,7 +271,7 @@ async function fetchGitHubData(
     return cached;
   }
 
-  const octokit = new Octokit({ auth: token });
+  const octokit = new Octokit({ auth: token, baseUrl: apiUrl });
 
   try {
     const result = await octokit.graphql<HaProjectsQueryResult>(

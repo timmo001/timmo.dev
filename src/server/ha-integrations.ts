@@ -226,7 +226,7 @@ export async function fetchHaIntegrationsFromGitHub(): Promise<HaIntegrationsFet
     return cached.value;
   }
 
-  const octokit = new Octokit({ auth: token });
+  const octokit = new Octokit({ auth: token, baseUrl: env.GITHUB_API_URL });
   const integrations: Array<GitHubHaIntegration> = [];
   let coreSynced = false;
   let customSynced = false;
