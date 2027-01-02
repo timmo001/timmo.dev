@@ -1,10 +1,5 @@
 /* A project's own page, /projects/<id> */
 
-/* The page's own bar takes the site bar's place */
-body:has([data-project-bar]) > gw-app-bar {
-  display: none;
-}
-
 .project-page {
   /* The logo's magenta. Groundwork has no second highlight colour; a token from
      the theme would replace this. */

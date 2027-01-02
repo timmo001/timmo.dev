@@ -9,11 +9,14 @@ import "~/styles/site.css";
 type Props = {
   title?: string;
   description?: string;
+  // Off for a page with a bar of its own
+  siteBar?: boolean;
 };
 
 const {
   title = "Aidan Timson (Timmo)",
   description = "Personal website for Aidan Timson (Timmo)",
+  siteBar = true,
 } = Astro.props;
 ---
 
@@ -36,24 +39,26 @@ const {
     <link rel="icon" href="/logo-letter-square-nobackground.png" />
   </head>
   <body>
-    <gw-app-bar
-      reveal-after="[data-hero]"
-      overlay
-      menu-below="1024"
-      menu-label="Main navigation"
-    >
-      <a slot="brand" href="/">
-        <img
-          src="/logo-letter-square-nobackground.png"
-          alt="Aidan Timson (Timmo)"
-          width="40"
-          height="40"
-        />
-      </a>
-      <Navigation />
-      <ContactLinks class="contact-links-menu" />
-      <ContactLinks slot="actions" class="contact-links-bar" />
-    </gw-app-bar>
+    {siteBar && (
+      <gw-app-bar
+        reveal-after="[data-hero]"
+        overlay
+        menu-below="1024"
+        menu-label="Main navigation"
+      >
+        <a slot="brand" href="/">
+          <img
+            src="/logo-letter-square-nobackground.png"
+            alt="Aidan Timson (Timmo)"
+            width="40"
+            height="40"
+          />
+        </a>
+        <Navigation />
+        <ContactLinks class="contact-links-menu" />
+        <ContactLinks slot="actions" class="contact-links-bar" />
+      </gw-app-bar>
+    )}
     <main>
       <slot />
     </main>
