@@ -4,6 +4,8 @@ import data from "~/data/demos.json";
 
 export type DemoCut = {
   src: string;
+  // AV1 cut, used where the browser can play it; src stays the H.264 fallback
+  av1?: string;
   poster: string;
   width: number;
   height: number;
@@ -17,8 +19,11 @@ export type DemoVideo = DemoCut & {
   // What happens in it, for people who can't see it
   transcript?: string;
   captions?: string;
-  // A narrower cut for phones
-  tall?: DemoCut;
+  // A narrower cut for phones, with words of its own where it shows something
+  // else
+  tall?: DemoCut & { title?: string; transcript?: string };
+  // A short caption beside the clip where it needs one, such as "Made-up cameras"
+  note?: string;
   // Temporary, until the real clip is approved
   standIn?: boolean;
 };

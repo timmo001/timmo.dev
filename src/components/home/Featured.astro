@@ -27,6 +27,9 @@ const address = (entry: ProjectEntry) =>
             {entry.badge && <p class="home-badge">{entry.badge}</p>}
             <h3>{entry.title}</h3>
             <p class="home-card-line">{entry.line}</p>
+            {entry.media?.loop?.note && (
+              <p class="home-quiet">{entry.media.loop.note}</p>
+            )}
             {entry.media?.loop && !entry.media.music && (
               <p class="home-quiet">No music yet</p>
             )}

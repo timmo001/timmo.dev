@@ -138,6 +138,9 @@ const layoutFor = (ratio: number) =>
               <span>Next project</span>
               <b>{next.title}</b>
               {next.line}
+              {nextLoop?.note && (
+                <span class="project-next-note">{nextLoop.note}</span>
+              )}
             </span>
             <Clip clip={nextLoop && { ...nextLoop, tall: undefined }} />
           </a>

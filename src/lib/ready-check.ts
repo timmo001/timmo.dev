@@ -22,9 +22,11 @@ function videoItem(name: string, video: DemoVideo): Item {
     standIn: video.standIn,
     addresses: [
       video.src,
+      video.av1,
       video.poster,
       video.captions,
       video.tall?.src,
+      video.tall?.av1,
       video.tall?.poster,
     ].filter((address) => address !== undefined),
   };

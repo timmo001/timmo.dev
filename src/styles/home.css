@@ -761,7 +761,8 @@ gw-app-bar > gw-button[slot="actions"] {
   color: var(--gw-color-text-strong);
 }
 
-.home-tour-count {
+.home-tour-count,
+.home-tour-note {
   font-size: 0.8125rem;
   color: var(--gw-color-text-secondary);
 }
@@ -794,7 +795,10 @@ gw-app-bar > gw-button[slot="actions"] {
 }
 
 .home-tour-slide .clip {
-  inline-size: min(100cqw, 100cqh * var(--ratio));
+  inline-size: min(
+    100cqw,
+    100cqh * var(--clip-shown, var(--clip-ratio, 16 / 9))
+  );
   border: var(--gw-border-width) solid var(--home-neon-line);
 }
 

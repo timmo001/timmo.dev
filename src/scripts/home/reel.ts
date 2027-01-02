@@ -9,9 +9,7 @@ const marks = queryElements(document, ".home-cuts button", HTMLButtonElement);
 // Lands just past the slide between two parts
 const PAST_CUT = 0.6;
 
-function mark() {
-  const time = video?.currentTime ?? 0;
-
+function mark(time = video?.currentTime ?? 0) {
   for (const button of marks) {
     const from = Number(button.dataset.at);
     const to = Number(button.dataset.to);
@@ -46,6 +44,8 @@ function seek(at: number) {
     }
   };
 
+  // The chapter pressed, now rather than at the next timeupdate
+  mark(at + PAST_CUT);
   loadClip(video);
 
   if (video.readyState > 0) {
@@ -57,7 +57,7 @@ function seek(at: number) {
   }
 }
 
-video?.addEventListener("timeupdate", mark);
+video?.addEventListener("timeupdate", () => mark());
 
 for (const button of marks) {
   button.addEventListener("click", () => seek(Number(button.dataset.at)));

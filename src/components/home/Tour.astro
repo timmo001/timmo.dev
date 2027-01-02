@@ -6,19 +6,12 @@ type Props = { projects: Array<ProjectEntry> };
 
 const { projects } = Astro.props;
 
-const stops = projects.map((entry) => {
-  const loop = entry.media?.loop;
-  const tall = loop?.tall ?? loop;
-
-  return {
-    ...entry,
-    loop,
-    ratio: loop ? loop.width / loop.height : 16 / 9,
-    tallRatio: tall ? tall.width / tall.height : 16 / 9,
-    address:
-      entry.section === "main" ? "#contributions" : (entry.page ?? entry.href),
-  };
-});
+const stops = projects.map((entry) => ({
+  ...entry,
+  loop: entry.media?.loop,
+  address:
+    entry.section === "main" ? "#contributions" : (entry.page ?? entry.href),
+}));
 ---
 
 {/* Groundwork has no full-window viewer that steps between clips; one would
@@ -29,6 +22,7 @@ const stops = projects.map((entry) => {
       <p class="home-tour-count"></p>
       <h2 id="tour-name"></h2>
       <p class="home-tour-line" aria-live="polite"></p>
+      <p class="home-tour-note" hidden></p>
     </div>
     <gw-button variant="neutral" appearance="filled">
       <a class="home-tour-open" href="#contributions">
@@ -44,8 +38,8 @@ const stops = projects.map((entry) => {
           data-id={stop.id}
           data-title={stop.title}
           data-line={stop.badge ? `${stop.badge}. ${stop.line}` : stop.line}
+          data-note={stop.loop?.note}
           data-href={stop.address}
-          style={{ "--ratio": stop.ratio, "--tall-ratio": stop.tallRatio }}
           inert
         >
           <Clip clip={stop.loop} loop={false} />

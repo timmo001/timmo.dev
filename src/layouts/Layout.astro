@@ -4,6 +4,7 @@ import Navigation from "~/components/Navigation.astro";
 import "@timmo001/groundwork-tokens/themes.css";
 import "~/styles/theme.generated.css";
 import "~/styles/site.css";
+import { TALL_CLIPS } from "~/lib/tall-clips";
 
 type Props = {
   title?: string;
@@ -36,6 +37,12 @@ const {
     <meta property="og:image" content="/og.png" />
     <meta property="og:url" content="https://timmo.dev" />
     <link rel="icon" href="/logo-letter-square-nobackground-256.png" />
+    {/* Here, not in Clip.astro's styles, so the CSS, the posters and clips.ts
+        all read one query */}
+    <style
+      is:inline
+      set:html={`@media ${TALL_CLIPS}{.clip{--clip-shown:var(--clip-tall-ratio)}}`}
+    />
   </head>
   <body>
     {siteBar && (

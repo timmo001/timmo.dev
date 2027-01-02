@@ -225,6 +225,19 @@
   overflow-wrap: anywhere;
 }
 
+.project-next-note {
+  display: block;
+  margin-block-start: 0.25rem;
+  color: var(--gw-color-text-secondary);
+  font-size: 0.8125rem;
+}
+
+.card-note {
+  margin: calc(-1 * var(--gw-space-2)) 0 var(--gw-space-3);
+  color: var(--gw-color-text-secondary);
+  font-size: 0.8125rem;
+}
+
 /* Projects: 44 px to press, without a bigger look where that will do */
 .projects-page {
   --gw-target-min: 2.75rem;

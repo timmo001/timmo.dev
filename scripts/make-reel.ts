@@ -132,9 +132,9 @@ mkdirSync(out, { recursive: true });
 ffmpeg(
   ...parts.flatMap(({ src }) => ["-i", file(src)]),
   "-filter_complex",
-  filters.join(";"),
+  `${filters.join(";")};[v]split[vh][va]`,
   "-map",
-  "[v]",
+  "[vh]",
   "-c:v",
   "libx264",
   "-crf",
@@ -145,6 +145,18 @@ ffmpeg(
   "+faststart",
   "-an",
   join(out, "reel.mp4"),
+  "-map",
+  "[va]",
+  "-c:v",
+  "libsvtav1",
+  "-crf",
+  "38",
+  "-preset",
+  "5",
+  "-movflags",
+  "+faststart",
+  "-an",
+  join(out, "reel-av1.mp4"),
 );
 
 // The first picture, so the video takes over from it without a jump
@@ -153,14 +165,17 @@ ffmpeg(
   join(out, "reel.mp4"),
   "-frames:v",
   "1",
-  "-q:v",
-  "3",
-  join(out, "reel.jpg"),
+  "-c:v",
+  "libwebp",
+  "-quality",
+  "82",
+  join(out, "reel.webp"),
 );
 
 const reel = {
   src: "/preview-media/reel.mp4",
-  poster: "/preview-media/reel.jpg",
+  av1: "/preview-media/reel-av1.mp4",
+  poster: "/preview-media/reel.webp",
   width: WIDTH,
   height: HEIGHT,
   title: `A short look at ${stops.map((stop) => stop.title).join(", ")}`,

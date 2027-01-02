@@ -1,11 +1,19 @@
 // Silent clips (Clip.astro): each plays only while on screen, and one page-wide
 // Pause clips / Play clips stops them all. With less motion, nothing moves
 // until Play clips is pressed.
+import { TALL_CLIPS } from "~/lib/tall-clips";
+import { queryElements } from "~/scripts/dom";
+
 const PLAY_ICON = "M8 5v14l11-7z";
 const PAUSE_ICON = "M6 5h4v14H6zm8 0h4v14h-4z";
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const narrow = matchMedia("(max-width: 640px)");
+const tall = matchMedia(TALL_CLIPS);
+
+const av1 =
+  document
+    .createElement("video")
+    .canPlayType('video/mp4; codecs="av01.0.08M.08"') !== "";
 
 let paused = reducedMotion.matches;
 // What's holding clips still, such as an open tour, and the element whose own
@@ -16,13 +24,24 @@ const onScreen = new Set<HTMLVideoElement>();
 const watched = new WeakSet<HTMLVideoElement>();
 const listeners = new Set<() => void>();
 
+// Each clip's captions, kept while its tall cut shows
+const captions = new WeakMap<HTMLVideoElement, HTMLTrackElement>();
+
 const videos = () =>
   [...document.querySelectorAll("video")].filter((video) =>
     video.hasAttribute("data-clip"),
   );
 
+function usingTall(video: HTMLVideoElement) {
+  return tall.matches && Boolean(video.dataset.tallSrc);
+}
+
 function source(video: HTMLVideoElement) {
-  return (narrow.matches && video.dataset.tallSrc) || video.dataset.src;
+  if (usingTall(video)) {
+    return (av1 && video.dataset.tallAv1) || video.dataset.tallSrc;
+  }
+
+  return (av1 && video.dataset.av1) || video.dataset.src;
 }
 
 // Gives a clip its video, which isn't fetched before this
@@ -30,9 +49,17 @@ export function loadClip(video: HTMLVideoElement) {
   const src = source(video);
 
   if (src && video.getAttribute("src") !== src) {
+    const track = video.querySelector("track") ?? captions.get(video);
+
     // A tall cut is its own edit, so the wide clip's captions don't fit it
-    if (src === video.dataset.tallSrc) {
-      video.querySelector("track")?.remove();
+    if (track) {
+      captions.set(video, track);
+
+      if (usingTall(video)) {
+        track.remove();
+      } else if (track.parentNode !== video) {
+        video.appendChild(track);
+      }
     }
 
     video.src = src;
@@ -65,6 +92,21 @@ function paint() {
   for (const button of document.querySelectorAll("[data-clips-toggle]")) {
     button.setAttribute("icon", paused ? PLAY_ICON : PAUSE_ICON);
     button.textContent = paused ? "Play clips" : "Pause clips";
+  }
+}
+
+// What screen readers hear follows the cut that shows
+function relabel() {
+  for (const clip of queryElements(
+    document,
+    "[data-tall-label]",
+    HTMLElement,
+  )) {
+    const label = tall.matches
+      ? clip.dataset.tallLabel
+      : clip.dataset.wideLabel;
+
+    clip.setAttribute("aria-label", label ?? "");
   }
 }
 
@@ -110,9 +152,21 @@ export function watchClips() {
     video.addEventListener("playing", () => {
       video.dataset.started = "";
     });
+    // Drop to H.264 if a browser claimed AV1 support but won't decode this cut
+    video.addEventListener("error", () => {
+      const fallback = usingTall(video)
+        ? video.dataset.tallSrc
+        : video.dataset.src;
+
+      if (fallback && video.getAttribute("src") !== fallback) {
+        video.src = fallback;
+        update(video);
+      }
+    });
     observer.observe(video);
   }
 
+  relabel();
   paint();
 }
 
@@ -154,7 +208,7 @@ reducedMotion.addEventListener("change", () => {
   setClipsPaused(reducedMotion.matches);
 });
 
-narrow.addEventListener("change", () => {
+tall.addEventListener("change", () => {
   for (const video of videos()) {
     // The other cut has its own poster, shown until it plays
     if (video.getAttribute("src") && video.dataset.tallSrc) {
@@ -164,6 +218,7 @@ narrow.addEventListener("change", () => {
     }
   }
 
+  relabel();
   changed();
 });
 

@@ -16,6 +16,7 @@ import {
   requestMusic,
   setSound,
   soundChoice,
+  soundOn,
 } from "~/scripts/media/sound";
 
 const PLAY_ICON = "M8 5v14l11-7z";
@@ -89,7 +90,7 @@ function paint() {
   previous?.toggleAttribute("disabled", at === 0);
   next?.toggleAttribute("disabled", at === slides.length - 1);
 
-  const on = soundChoice() === "on";
+  const on = soundOn();
 
   if (sound) {
     sound.setAttribute("icon", on ? SOUND_ON_ICON : SOUND_OFF_ICON);
@@ -101,9 +102,13 @@ function paint() {
     ".home-tour-music",
     !hasMusic(slides[at]?.dataset.id ?? "")
       ? "No music for this one yet"
-      : on
-        ? "Music playing"
-        : "Sound is off",
+      : !on
+        ? "Sound is off"
+        : ended
+          ? "Music stopped"
+          : paused
+            ? "Music paused"
+            : "Music playing",
   );
 }
 
@@ -140,7 +145,14 @@ function go(index: number) {
     return;
   }
 
-  const { id = "", title = "", line = "", href = "" } = slide.dataset;
+  const {
+    id = "",
+    title = "",
+    line = "",
+    note = "",
+    href = "",
+  } = slide.dataset;
+
   const after = slides[at + 1]?.dataset.title;
 
   set(
@@ -149,6 +161,14 @@ function go(index: number) {
   );
   set("#tour-name", title);
   set(".home-tour-line", line);
+
+  const noteElement = find(".home-tour-note");
+
+  if (noteElement) {
+    noteElement.textContent = note;
+    noteElement.hidden = note === "";
+  }
+
   openLink.href = href;
 
   const name = openLink.querySelector(".home-sr");
@@ -249,7 +269,7 @@ tour?.addEventListener("close", () => {
   cancelAnimationFrame(frame);
 
   // A paused tour's music is cut short, so none of it is heard on the way out
-  const cut = clipsPaused() && soundChoice() === "on";
+  const cut = clipsPaused() && soundOn();
 
   if (cut) {
     setSound(false);
@@ -305,7 +325,7 @@ previous?.addEventListener("click", () => go(at - 1));
 next?.addEventListener("click", () => go(at + 1));
 
 sound?.addEventListener("click", () => {
-  setSound(soundChoice() !== "on");
+  setSound(!soundOn());
 });
 
 close?.addEventListener("click", leave);
@@ -335,7 +355,7 @@ tour?.addEventListener("keydown", (event) => {
   } else if (event.key === "ArrowRight" && at < slides.length - 1) {
     go(at + 1);
   } else if (event.key.toLowerCase() === "m") {
-    setSound(soundChoice() !== "on");
+    setSound(!soundOn());
   } else if (event.key === " " && !onControl) {
     toggle();
   } else {

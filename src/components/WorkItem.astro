@@ -58,14 +58,17 @@ const stackAttr = (stack ?? []).map((item) => item.toLowerCase()).join("|");
   )}
   <p class="card-text">{description}</p>
   {clip && (
-    <a
-      class="card-clip"
-      href={titleHref}
-      {...titleLinkAttrs}
-      aria-label={`Open ${title}`}
-    >
-      <Clip clip={clip} />
-    </a>
+    <>
+      <a
+        class="card-clip"
+        href={titleHref}
+        {...titleLinkAttrs}
+        aria-label={`Open ${title}`}
+      >
+        <Clip clip={clip} />
+      </a>
+      {clip.note && <p class="card-note">{clip.note}</p>}
+    </>
   )}
   {demoHref && (
     <div class="card-demo">

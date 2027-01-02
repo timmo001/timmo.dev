@@ -50,6 +50,7 @@ const byProject = {
     ],
   },
   kestrel: {
+    made: "Made-up cameras.",
     runsOn: [
       {
         term: "Computers",

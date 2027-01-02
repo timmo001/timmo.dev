@@ -1,9 +1,11 @@
 ---
 // A silent, looping clip: its poster first, playing only while on screen, and
-// the tall cut on narrow screens. Without a clip it holds the space and says
-// one is coming. Not gw-video's autoplay loop: that has a Pause button of its
-// own under each, and here one stops every clip on the page.
+// the tall cut on narrow screens held upright (TALL_CLIPS). Without a clip it
+// holds the space and says one is coming. Not gw-video's autoplay loop: that
+// has a Pause button of its own under each, and here one stops every clip on
+// the page.
 import { type DemoVideo } from "~/lib/demos";
+import { TALL_CLIPS } from "~/lib/tall-clips";
 
 type Props = {
   clip?: DemoVideo;
@@ -29,6 +31,12 @@ const tall = clip?.tall;
 const name =
   label ??
   (clip?.transcript ? `${clip.title}: ${clip.transcript}` : clip?.title);
+
+// For a tall cut that shows something else. clips.ts swaps the two
+const tallName =
+  !label && tall?.transcript
+    ? `${tall.title ?? clip?.title}: ${tall.transcript}`
+    : undefined;
 ---
 
 {clip ? (
@@ -36,15 +44,18 @@ const name =
     class:list={["clip", className]}
     role="img"
     aria-label={name}
+    data-wide-label={tallName && name}
+    data-tall-label={tallName}
     style={{
-      "--clip-ratio": `${clip.width} / ${clip.height}`,
-      "--clip-tall-ratio": tall && `${tall.width} / ${tall.height}`,
+      // Numbers, so the tour can size by them
+      "--clip-ratio": clip.width / clip.height,
+      "--clip-tall-ratio": tall && tall.width / tall.height,
     }}
   >
     <picture>
       {tall && (
         <source
-          media="(max-width: 640px)"
+          media={TALL_CLIPS}
           srcset={tall.poster}
           width={tall.width}
           height={tall.height}
@@ -63,7 +74,9 @@ const name =
     <video
       data-clip
       data-src={clip.src}
+      data-av1={clip.av1}
       data-tall-src={tall?.src}
+      data-tall-av1={tall?.av1}
       crossorigin={clip.captions ? "anonymous" : undefined}
       muted
       loop={loop}
@@ -92,7 +105,8 @@ const name =
   .clip {
     position: relative;
     inline-size: 100%;
-    aspect-ratio: var(--clip-ratio, 16 / 9);
+    /* --clip-shown is the tall cut's, set in Layout.astro by TALL_CLIPS */
+    aspect-ratio: var(--clip-shown, var(--clip-ratio, 16 / 9));
     overflow: hidden;
     border-radius: var(--gw-radius-panel);
     background: var(--gw-color-surface-raised);
@@ -120,12 +134,6 @@ const name =
     place-items: center;
     color: var(--gw-color-text-secondary);
     border: var(--gw-border-width) dashed var(--gw-color-border-normal);
-  }
-
-  @media (max-width: 640px) {
-    .clip {
-      aspect-ratio: var(--clip-tall-ratio, var(--clip-ratio, 16 / 9));
-    }
   }
 </style>
 
