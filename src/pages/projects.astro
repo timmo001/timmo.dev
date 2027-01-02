@@ -44,15 +44,15 @@ const mainItems = currentItems.filter((item) => item.show !== "projects");
 const canWatchOrTry = (item: ProjectEntry) =>
   Boolean(item.media?.loop || item.demo || item.appDemo);
 
-// First, everything with something to watch or try, whatever its kind
-const watchItems = orderItems(mainItems.filter(canWatchOrTry));
-
 const inSections = (...sections: Array<ProjectSection>) =>
-  mainItems.filter(
-    (item) => sections.includes(item.section) && !canWatchOrTry(item),
-  );
+  mainItems.filter((item) => sections.includes(item.section));
 
-const activeProjects = orderItems(inSections("projects"));
+const ownProjects = orderItems(inSections("projects"));
+
+// First, the projects with something to watch or try. Home Assistant's stay
+// together in their own section, with their demos
+const watchItems = ownProjects.filter(canWatchOrTry);
+const activeProjects = ownProjects.filter((item) => !canWatchOrTry(item));
 
 const leadingHaItems = orderItems(
   inSections("contributions", "home-assistant"),

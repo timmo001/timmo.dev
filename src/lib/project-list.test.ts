@@ -93,3 +93,12 @@ void test("lists what GitHub finds once, as listed Home Assistant work", () => {
   assert.equal(matches[0]?.group, "home");
   assert.deepEqual(ids(list.listed), ["ha-card-new"]);
 });
+
+void test("keeps a project that's only for Home Assistant in its section", () => {
+  const list = buildProjectList(committed);
+
+  assert.deepEqual(
+    ids(list.all.filter((entry) => entry.section === "home-assistant")),
+    ["home-assistant-apps", "ha-bridge"],
+  );
+});

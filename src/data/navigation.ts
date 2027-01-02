@@ -23,6 +23,9 @@ export type NavItem = {
   stripName?: string;
   // A label on its large card
   badge?: string;
+  // A project that only makes sense with Home Assistant: Projects lists it
+  // there. Cards, dashboards and integrations are found by repository name
+  forHomeAssistant?: boolean;
 };
 
 export type ProjectShow = "featured" | "strip" | "listed" | "projects";
@@ -176,6 +179,7 @@ export const projects: Array<NavItem> = [
     line: "One shared Home Assistant connection for your machine.",
     show: "featured",
     group: "home",
+    forHomeAssistant: true,
     tags: ["CLI", "SDK", "Home Assistant", "Automation", "WebSocket"],
     stack: ["TypeScript", "Effect", "Bun", "Blume"],
     href: "https://ha-bridge.timmo.dev",
@@ -321,6 +325,7 @@ export const projects: Array<NavItem> = [
     title: "Home Assistant Apps",
     line: "One app repository for Triage, OpenCode, Upkeep and Kestrel.",
     group: "home",
+    forHomeAssistant: true,
     tags: ["Home Assistant"],
     stack: ["YAML"],
     href: "https://github.com/timmo001/home-assistant-apps",
@@ -569,6 +574,33 @@ export const projects: Array<NavItem> = [
     description:
       "Shows an entity's state on a tile card, including attributes or extra details like area name. Adjustable text size in the editor.",
   },
+  {
+    title: "Home Notes",
+    line: "Your home's message board, on a dashboard.",
+    tags: ["Marketplace", "Home Assistant Card", "Notes"],
+    stack: ["TypeScript", "Lit"],
+    href: "https://github.com/timmo001/ha-card-home-notes",
+    description:
+      "Shows the Home notes board in groups: what needs attention, messages, what's happening now, what's done, and what you already know. Press a note to mark it known or done, change it, or write one for everyone at home.",
+  },
+  {
+    title: "Visual Cards",
+    line: "Pick from pictures instead of a list.",
+    tags: ["Marketplace", "Home Assistant Card"],
+    stack: ["TypeScript", "Lit"],
+    href: "https://github.com/timmo001/ha-card-visual-select",
+    description:
+      "Shows a select's options as pictures, as a card or a tile feature, and adds a Blinds card for a blind with more than one motor. Options can use an icon, an image, or a drawing of the slats.",
+  },
+  {
+    title: "Markdown",
+    line: "Text from a template, on a tile card.",
+    tags: ["Marketplace", "Home Assistant Card Feature", "Markdown"],
+    stack: ["TypeScript", "Lit"],
+    href: "https://github.com/timmo001/ha-card-feature-markdown",
+    description:
+      "Adds Markdown with templates to a tile card, including bold text, links and alert boxes. Choose wrapping text or one line that shrinks to fit. When there's no text, the feature takes no space.",
+  },
 ];
 
 export const contributions: Array<NavItem> = [
@@ -621,7 +653,7 @@ export const contributions: Array<NavItem> = [
     stack: ["Rust", "TypeScript", "Lit", "Tauri"],
     href: "https://github.com/home-assistant/installer",
     description:
-      "I contribute to the Home Assistant installer, a proof-of-concept desktop installer, including opening external links from the Tauri app.",
+      "I contribute to the Home Assistant installer, a desktop app that puts Home Assistant on a Raspberry Pi, a mini PC or a virtual machine, including opening external links from the Tauri app.",
   },
   {
     title: "System Bridge",
@@ -665,6 +697,15 @@ export const contributions: Array<NavItem> = [
     href: "https://github.com/timmo001/ha-overlay-effects",
     description:
       "Draws snow, leaves, confetti, fireworks and more over every Home Assistant page. Turn it on and pick the effect, amount and size from the integration, and choose the pages and conditions it stays off for. Clicks pass through, it stops while the tab is hidden, and it stays off when the browser asks for reduced motion. Install from the Marketplace.",
+  },
+  {
+    title: "Home Notes",
+    line: "A message board for everyone at home.",
+    tags: ["Home Assistant Integration", "Notes"],
+    stack: ["Python", "Home Assistant"],
+    href: "https://github.com/timmo001/ha-integration-home-notes",
+    description:
+      "A message board for the home. Automations, scripts, agents and people send notes, and everyone sees the same ones. Actions, entities, Assist and blueprints are included. Install from the Marketplace. The Home notes card shows the board on a dashboard.",
   },
   {
     title: "Honeywell Lyric",

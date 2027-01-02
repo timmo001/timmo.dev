@@ -180,7 +180,13 @@ export function buildProjectList(input: ProjectListInput): ProjectList {
 
   const main = toEntry(mainContribution, "main", "home-assistant");
   const contributions = toSection(input.contributions, "contributions");
-  const haProjects = toSection(input.haProjects, "home-assistant");
+  const isForHomeAssistant = (item: NavItem) => item.forHomeAssistant ?? false;
+
+  const haProjects = toSection(
+    [...input.projects.filter(isForHomeAssistant), ...input.haProjects],
+    "home-assistant",
+  );
+
   const integrations = toSection(input.integrations, "integrations");
   const projects = toSection(input.projects, "projects");
 
