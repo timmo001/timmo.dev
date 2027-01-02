@@ -75,8 +75,8 @@ gw-app-bar > gw-button[slot="actions"] {
   grid-template-columns: minmax(18.75rem, 23.75rem) minmax(0, 1fr);
   gap: 2.5rem;
   align-items: center;
-  min-block-size: 44rem;
-  padding-block: 5rem 0.5rem;
+  min-block-size: 40rem;
+  padding-block: 1.5rem 0.5rem;
 }
 
 .home-mark {
@@ -851,7 +851,7 @@ gw-app-bar > gw-button[slot="actions"] {
     gap: 0;
     align-items: stretch;
     min-block-size: 0;
-    padding-block-start: 4rem;
+    padding-block-start: 0;
   }
 
   .home-intro {
