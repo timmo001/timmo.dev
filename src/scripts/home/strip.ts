@@ -1,5 +1,5 @@
-// The logo strip: hover or keyboard focus shows a logo's card, a tap toggles
-// it, and Esc or a press elsewhere closes it.
+// The logo strip: hover or keyboard focus shows a logo's card, a press on the
+// logo toggles it, and Esc or a press elsewhere closes it.
 import { queryElement, queryElements } from "~/scripts/dom";
 
 const strip = queryElement(document, ".home-strip", HTMLElement);
@@ -40,8 +40,6 @@ function open(item: HTMLElement, on: boolean) {
 
 for (const item of items) {
   const press = button(item);
-  let wasOpen = false;
-  let touch = false;
 
   item.addEventListener("pointerenter", (event) => {
     if (event.pointerType === "mouse") {
@@ -56,10 +54,6 @@ for (const item of items) {
       open(item, false);
     }
   });
-  press?.addEventListener("pointerdown", (event) => {
-    wasOpen = press.getAttribute("aria-expanded") === "true";
-    touch = event.pointerType !== "mouse";
-  });
   press?.addEventListener("focus", () => {
     if (press.matches(":focus-visible")) {
       open(item, true);
@@ -73,8 +67,8 @@ for (const item of items) {
       open(item, false);
     }
   });
-  press?.addEventListener("click", (event) => {
-    open(item, event.detail === 0 || !(touch && wasOpen));
+  press?.addEventListener("click", () => {
+    open(item, press.getAttribute("aria-expanded") !== "true");
   });
   item.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
