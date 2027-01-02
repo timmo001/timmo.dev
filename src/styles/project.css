@@ -228,7 +228,25 @@ body:has([data-project-bar]) > gw-app-bar {
   font-size: 2rem;
 }
 
-/* Projects: the first group's heading, with Pause clips beside it */
+/* Projects: 44 px to press, without a bigger look where that will do */
+.projects-page {
+  --gw-target-min: 2.75rem;
+}
+
+.projects-page :is(.card-title, .heading-anchor, .card-demo > .text-link) {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--gw-target-min);
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* The search field's own box doesn't grow with the target size */
+.projects-page gw-input input {
+  min-block-size: var(--gw-target-min);
+}
+
+/* The first group's heading, with Pause clips beside it */
 .watch-head {
   display: flex;
   flex-wrap: wrap;
@@ -241,6 +259,11 @@ body:has([data-project-bar]) > gw-app-bar {
   display: block;
   margin-block-end: var(--gw-space-3);
   border-radius: var(--gw-radius-panel);
+}
+
+.card-clip:focus-visible {
+  outline: 2px solid var(--gw-color-focus);
+  outline-offset: 2px;
 }
 
 /* In em, so larger text stacks the page as a narrow window does */

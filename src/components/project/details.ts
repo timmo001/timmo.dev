@@ -15,12 +15,17 @@ const LICENCE = { term: "Licence", text: "Apache 2.0" };
 const byProject = {
   "system-bridge": {
     made: "Its data is made up.",
-    clipText: { sound: "Set the volume, pick the output, pause what's playing." },
+    clipText: {
+      sound: "Set the volume, pick the output, pause what's playing.",
+    },
     runsOn: [
       {
         term: "Computers",
         text: "Linux and Windows. macOS builds are experimental.",
-        link: { label: "Install", href: "https://system-bridge.timmo.dev/install" },
+        link: {
+          label: "Install",
+          href: "https://system-bridge.timmo.dev/install",
+        },
       },
       {
         term: "Home Assistant",
@@ -33,12 +38,18 @@ const byProject = {
       {
         term: "Phone",
         text: "An Android app, from F-Droid or each release.",
-        link: { label: "Android app", href: "https://system-bridge.timmo.dev/using/android" },
+        link: {
+          label: "Android app",
+          href: "https://system-bridge.timmo.dev/using/android",
+        },
       },
       {
         term: "Omarchy",
         text: "An optional bar plugin.",
-        link: { label: "Plugin", href: "https://system-bridge.timmo.dev/using/omarchy" },
+        link: {
+          label: "Plugin",
+          href: "https://system-bridge.timmo.dev/using/omarchy",
+        },
       },
       LICENCE,
     ],
@@ -50,11 +61,17 @@ const byProject = {
         text: "A desktop app, with packages for Arch, Debian, RPM and Windows.",
         link: { label: "Install", href: "https://kestrel.timmo.dev/install" },
       },
-      { term: "Browser", text: "An installable web app, or a container image." },
+      {
+        term: "Browser",
+        text: "An installable web app, or a container image.",
+      },
       {
         term: "Home Assistant",
         text: "A Home Assistant app.",
-        link: { label: "About the app", href: "https://kestrel.timmo.dev/home-assistant" },
+        link: {
+          label: "About the app",
+          href: "https://kestrel.timmo.dev/home-assistant",
+        },
       },
       { term: "Agents", text: "A CLI with MCP, and an OpenCode plugin." },
       LICENCE,
@@ -65,17 +82,26 @@ const byProject = {
       {
         term: "Web",
         text: "Themes, tokens and web components.",
-        link: { label: "Install", href: "https://groundwork.timmo.dev/components/install" },
+        link: {
+          label: "Install",
+          href: "https://groundwork.timmo.dev/components/install",
+        },
       },
       {
         term: "Omarchy",
         text: "Shared panel components.",
-        link: { label: "Panels", href: "https://groundwork.timmo.dev/platforms/desktop/panels" },
+        link: {
+          label: "Panels",
+          href: "https://groundwork.timmo.dev/platforms/desktop/panels",
+        },
       },
       {
         term: "Phone",
         text: "Installed web apps and Android.",
-        link: { label: "Phones", href: "https://groundwork.timmo.dev/platforms/phones" },
+        link: {
+          label: "Phones",
+          href: "https://groundwork.timmo.dev/platforms/phones",
+        },
       },
       LICENCE,
     ],
@@ -87,11 +113,17 @@ const byProject = {
         text: "Reads the systemd journal on each Linux machine.",
         link: { label: "Install", href: "https://triage.timmo.dev/install" },
       },
-      { term: "Server", text: "One server of yours keeps the issues, with a web app." },
+      {
+        term: "Server",
+        text: "One server of yours keeps the issues, with a web app.",
+      },
       {
         term: "Home Assistant",
         text: "A Home Assistant app.",
-        link: { label: "App repository", href: "https://github.com/timmo001/home-assistant-apps" },
+        link: {
+          label: "App repository",
+          href: "https://github.com/timmo001/home-assistant-apps",
+        },
       },
       { term: "Code", text: "Effect client libraries." },
       LICENCE,
@@ -107,7 +139,10 @@ const byProject = {
       {
         term: "Status bars",
         text: "The CLI prints JSON for bars.",
-        link: { label: "Bar JSON", href: "https://ha-bridge.timmo.dev/using/bar-json" },
+        link: {
+          label: "Bar JSON",
+          href: "https://ha-bridge.timmo.dev/using/bar-json",
+        },
       },
       LICENCE,
     ],
