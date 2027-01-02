@@ -1,4 +1,9 @@
-import { GwExpansion, GwInput, GwSelect } from "@timmo001/groundwork-ui";
+import "@timmo001/groundwork-ui/define/gw-expansion.ts";
+import "@timmo001/groundwork-ui/define/gw-input.ts";
+import "@timmo001/groundwork-ui/define/gw-select.ts";
+import { GwExpansion } from "@timmo001/groundwork-ui/gw-expansion.ts";
+import { GwInput } from "@timmo001/groundwork-ui/gw-input.ts";
+import { GwSelect } from "@timmo001/groundwork-ui/gw-select.ts";
 import Fuse from "fuse.js";
 
 import { queryElement, queryElements } from "~/scripts/dom";

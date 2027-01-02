@@ -4,7 +4,9 @@
  * embed inside it through its providers' `color-scheme`.
  */
 
-import { GwThemePicker, on } from "@timmo001/groundwork-ui";
+import "@timmo001/groundwork-ui/define/gw-theme-picker.ts";
+import { GwThemePicker } from "@timmo001/groundwork-ui/gw-theme-picker.ts";
+import { on } from "@timmo001/groundwork-ui/on.ts";
 
 import { queryElements } from "~/scripts/dom";
 
