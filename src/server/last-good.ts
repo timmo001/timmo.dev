@@ -21,10 +21,17 @@ export async function lastGood<T>(
   const key = `https://timmo.dev/__last-good/v1/${encodeURIComponent(name)}`;
 
   const read = async () => {
-    const cache = await caches.open("last-good");
-    const response = await cache.match(key);
+    try {
+      const cache = await caches.open("last-good");
+      const response = await cache.match(key);
 
-    return response ? response.json<Stored<T>>() : null;
+      return response ? await response.json<Stored<T>>() : null;
+    } catch (error) {
+      // An unreadable answer counts as none, so the page still shows
+      console.warn(`Stored ${name} unreadable.`, error);
+
+      return null;
+    }
   };
 
   const refresh = async () => {
