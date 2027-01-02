@@ -39,6 +39,7 @@
         "width": 906,
         "height": 172,
         "title": "Sound, from wherever you are",
+        "text": "Set the volume, pick the output, pause what's playing.",
         "transcript": "Changing the volume and pausing playback",
         "tall": { "src": "/preview-media/sb-sound-tall.mp4", "poster": "/preview-media/sb-sound-tall.jpg", "width": 446, "height": 172 },
         "standIn": true

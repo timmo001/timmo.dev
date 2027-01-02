@@ -97,9 +97,7 @@ const layoutFor = (ratio: number) =>
           )}
           <div class="project-words">
             <h2 id={`clip-${clip.id}`}>{clip.title}</h2>
-            {(clip.text ?? details?.clipText?.[clip.id]) && (
-              <p>{clip.text ?? details?.clipText?.[clip.id]}</p>
-            )}
+            {clip.text && <p>{clip.text}</p>}
           </div>
           {layoutFor(clip.width / clip.height) !== "beside" && (
             <Clip clip={clip} />
