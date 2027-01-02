@@ -695,7 +695,12 @@ export const contributions: Array<NavItem> = [
   {
     title: "Home Notes",
     line: "A message board for everyone at home.",
-    tags: ["Home Assistant Integration", "Home Assistant Card", "Notes"],
+    tags: [
+      "Home Assistant Integration",
+      "Home Assistant Card",
+      "Marketplace",
+      "Notes",
+    ],
     stack: ["Python", "TypeScript", "Lit", "Home Assistant"],
     href: "https://github.com/timmo001/ha-integration-home-notes",
     includes: ["https://github.com/timmo001/ha-card-home-notes"],

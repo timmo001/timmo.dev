@@ -126,15 +126,15 @@ function isArchived(item: NavItem) {
 export function buildProjectList(input: ProjectListInput): ProjectList {
   const seen = new Set<string>();
 
+  const items = [
+    ...input.projects,
+    ...input.haProjects,
+    ...input.contributions,
+    ...input.integrations,
+  ];
+
   // Repositories another entry already covers aren't listed by themselves
-  const included = new Set(
-    [
-      ...input.projects,
-      ...input.haProjects,
-      ...input.contributions,
-      ...input.integrations,
-    ].flatMap((item) => item.includes ?? []),
-  );
+  const included = new Set(items.flatMap((item) => item.includes ?? []));
 
   const toEntry = (
     item: NavItem,
@@ -148,6 +148,16 @@ export function buildProjectList(input: ProjectListInput): ProjectList {
     // The entry's own repository and any it also covers count together
     const addresses = [item.githubHref ?? item.href, ...(item.includes ?? [])];
 
+    // A live demo of one it covers shows on this entry
+    const covered = items.filter((other) =>
+      item.includes?.includes(other.githubHref ?? other.href),
+    );
+
+    const demo = item.demo ?? covered.find((other) => other.demo)?.demo;
+
+    const appDemo =
+      item.appDemo ?? covered.find((other) => other.appDemo)?.appDemo;
+
     const facts = [
       input.facts?.repos.get(repoName(item.githubHref ?? item.href) ?? id),
       ...(item.includes ?? []).map((address) =>
@@ -157,6 +167,8 @@ export function buildProjectList(input: ProjectListInput): ProjectList {
 
     return {
       ...item,
+      ...(demo && { demo }),
+      ...(appDemo && { appDemo }),
       id,
       line: item.line ?? item.description,
       show,
