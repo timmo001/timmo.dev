@@ -87,6 +87,7 @@ const { integrations: integrationCards, integrationsSynced } =
 
 const leadingHaCards = dedupeByHref([
   ...haOrgContributions,
+  ...projects.filter((item) => item.forHomeAssistant),
   ...haProjects.filter((item) => !hasMarketplaceTag(item)),
 ]);
 

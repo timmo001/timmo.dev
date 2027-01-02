@@ -11,6 +11,9 @@ export type NavItem = {
   // A demo on the app's own docs site: its tile frames the embed as a preview
   // and links to the page
   appDemo?: { embedUrl: string; pageUrl: string };
+  // A project that's only for Home Assistant: Projects lists it there. Cards,
+  // dashboards and integrations are found by their repository's name
+  forHomeAssistant?: boolean;
 };
 
 export const projects: Array<NavItem> = [
@@ -89,6 +92,7 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Home Assistant Bridge",
+    forHomeAssistant: true,
     tags: ["CLI", "SDK", "Home Assistant", "Automation", "WebSocket"],
     stack: ["TypeScript", "Effect", "Bun", "Blume"],
     href: "https://ha-bridge.timmo.dev",
@@ -199,6 +203,7 @@ export const projects: Array<NavItem> = [
   },
   {
     title: "Home Assistant Apps",
+    forHomeAssistant: true,
     tags: ["Home Assistant"],
     stack: ["YAML"],
     href: "https://github.com/timmo001/home-assistant-apps",
