@@ -10,10 +10,20 @@ import { projects } from "~/data/navigation";
 import { demos } from "~/lib/demos";
 import { buildProjectList } from "~/lib/project-list";
 
-const STRETCH = 2.5;
-const SLIDE = 0.3;
-const WIDTH = 1280;
-const HEIGHT = 720;
+// How long each project is on screen, longer where what starts in the first six
+// seconds would be cut off
+const STRETCH = 6;
+
+const STRETCHES = new Map([
+  ["home-assistant", 6.5],
+  ["kestrel", 7],
+  ["triage", 7.5],
+]);
+
+const SLIDE = 0.5;
+const FPS = 24;
+const WIDTH = 1920;
+const HEIGHT = 1080;
 
 const root = resolve(import.meta.dirname, "..");
 const out = join(root, "public/preview-media");
@@ -48,20 +58,46 @@ const ffmpeg = (...args: Array<string>) => {
   execFileSync("ffmpeg", ["-v", "error", "-y", ...args], { stdio: "inherit" });
 };
 
+// A loop shorter than its stretch is used whole, to its last full frame
+const stretch = (id: string, src: string) => {
+  const duration = Number(
+    execFileSync(
+      "ffprobe",
+      [
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        file(src),
+      ],
+      { encoding: "utf8" },
+    ),
+  );
+
+  return Math.min(
+    STRETCHES.get(id) ?? STRETCH,
+    Math.floor(duration * FPS) / FPS,
+  );
+};
+
+const openings = stops.map((stop) => ({
+  src: stop.loop.src,
+  seconds: stretch(stop.id, stop.loop.src),
+}));
+
 // The first opening comes round again, so the reel ends on a slide back to it
-const parts = [
-  ...stops.map((stop) => ({ src: stop.loop.src, seconds: STRETCH })),
-  { src: first.loop.src, seconds: SLIDE },
-];
+const parts = [...openings, { src: first.loop.src, seconds: SLIDE }];
 
 const filters = parts.map(
   ({ seconds }, index) =>
-    `[${index}:v]trim=0:${seconds},setpts=PTS-STARTPTS,fps=24,scale=${WIDTH}:${HEIGHT}:force_original_aspect_ratio=decrease,pad=${WIDTH}:${HEIGHT}:-1:-1:color=0x0b1014,setsar=1,format=yuv420p,settb=AVTB[p${index}]`,
+    `[${index}:v]trim=0:${seconds},setpts=PTS-STARTPTS,fps=${FPS},scale=${WIDTH}:${HEIGHT}:force_original_aspect_ratio=decrease:flags=lanczos,pad=${WIDTH}:${HEIGHT}:-1:-1:color=0x0b1014,setsar=1,format=yuv420p,settb=AVTB[p${index}]`,
 );
 
 const chapters = [{ id: first.id, title: first.title, at: 0 }];
 let last = "p0";
-let length = STRETCH;
+let length = stretch(first.id, first.loop.src);
 
 for (const [index, part] of parts.entries()) {
   if (index === 0) {
@@ -102,7 +138,7 @@ ffmpeg(
   "-c:v",
   "libx264",
   "-crf",
-  "26",
+  "20",
   "-preset",
   "slow",
   "-movflags",
@@ -111,15 +147,14 @@ ffmpeg(
   join(out, "reel.mp4"),
 );
 
+// The first picture, so the video takes over from it without a jump
 ffmpeg(
-  "-ss",
-  "0.4",
   "-i",
   join(out, "reel.mp4"),
   "-frames:v",
   "1",
   "-q:v",
-  "4",
+  "3",
   join(out, "reel.jpg"),
 );
 

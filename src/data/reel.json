@@ -1,11 +1,11 @@
 {
   "src": "/preview-media/reel.mp4",
   "poster": "/preview-media/reel.jpg",
-  "width": 1280,
-  "height": 720,
+  "width": 1920,
+  "height": 1080,
   "title": "A short look at System Bridge, Home Assistant, Kestrel, Groundwork, Triage",
   "standIn": true,
-  "duration": 11,
+  "duration": 30.5,
   "chapters": [
     {
       "id": "system-bridge",
@@ -15,22 +15,22 @@
     {
       "id": "home-assistant",
       "title": "Home Assistant",
-      "at": 1.9
+      "at": 5
     },
     {
       "id": "kestrel",
       "title": "Kestrel",
-      "at": 4.1
+      "at": 11
     },
     {
       "id": "groundwork",
       "title": "Groundwork",
-      "at": 6.3
+      "at": 17.5
     },
     {
       "id": "triage",
       "title": "Triage",
-      "at": 8.5
+      "at": 23
     }
   ]
 }

@@ -6,8 +6,8 @@ import { loadClip, clipsPaused } from "~/scripts/media/clips";
 const video = queryElement(document, "[data-reel] video", HTMLVideoElement);
 const marks = queryElements(document, ".home-cuts button", HTMLButtonElement);
 
-// Lands just past the cut between two parts
-const PAST_CUT = 0.4;
+// Lands just past the slide between two parts
+const PAST_CUT = 0.6;
 
 function mark() {
   const time = video?.currentTime ?? 0;
