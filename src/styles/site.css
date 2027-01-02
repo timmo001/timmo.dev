@@ -874,6 +874,14 @@ h4 {
   justify-content: center;
 }
 
+/* A link on its own takes a finger, without making the footer taller */
+.site-footer > p a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  margin-block: -0.625rem;
+}
+
 .site-footer .contact-links {
   margin-block-end: var(--gw-space-3);
 }

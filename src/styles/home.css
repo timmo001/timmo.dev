@@ -679,9 +679,12 @@ gw-app-bar > gw-button[slot="actions"] {
 }
 
 .home-preview p a {
-  display: inline-block;
-  margin: -0.8125rem -0.25rem;
-  padding: 0.8125rem 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  margin: -0.8125rem -0.5rem;
   color: var(--gw-color-accent);
   text-decoration: underline;
 }
@@ -698,8 +701,7 @@ gw-app-bar > gw-button[slot="actions"] {
   margin-block-start: 3.5rem;
   padding-block: 4.5rem 6rem;
   font-size: 1.25rem;
-  border-block-start: var(--gw-border-width) solid
-    var(--gw-color-border-normal);
+  border-block-start: var(--gw-border-width) solid var(--gw-color-border-normal);
 }
 
 .home-about p {
@@ -723,8 +725,7 @@ gw-app-bar > gw-button[slot="actions"] {
   max-block-size: 100dvh;
   margin: 0;
   padding: max(1rem, env(safe-area-inset-top))
-    max(2rem, env(safe-area-inset-right))
-    max(1rem, env(safe-area-inset-bottom))
+    max(2rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom))
     max(2rem, env(safe-area-inset-left));
   overflow: auto;
   color: var(--gw-color-text-primary);
