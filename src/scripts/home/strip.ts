@@ -40,9 +40,12 @@ function open(item: HTMLElement, on: boolean) {
 
 for (const item of items) {
   const press = button(item);
+  // Open because the mouse is over it, and not yet pressed
+  let hovered = false;
 
   item.addEventListener("pointerenter", (event) => {
     if (event.pointerType === "mouse") {
+      hovered = press?.getAttribute("aria-expanded") !== "true";
       open(item, true);
     }
   });
@@ -67,8 +70,12 @@ for (const item of items) {
       open(item, false);
     }
   });
-  press?.addEventListener("click", () => {
-    open(item, press.getAttribute("aria-expanded") !== "true");
+  press?.addEventListener("click", (event) => {
+    const shown = press.getAttribute("aria-expanded") === "true";
+    // The mouse's first press keeps what hovering showed, rather than take it
+    // away. A key press, with no detail, always toggles.
+    open(item, !shown || (hovered && event.detail > 0));
+    hovered = false;
   });
   item.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
