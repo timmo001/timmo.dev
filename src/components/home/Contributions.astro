@@ -13,11 +13,13 @@ type Props = {
 const { latest } = Astro.props;
 
 const clips = demos["home-assistant"]?.clips ?? [];
+
 const entries = contributions.map((contribution, index) => ({
   ...contribution,
   number: index + 1,
   video: clips.find((clip) => clip.id === contribution.clip),
 }));
+
 const large = entries.filter((entry) => entry.video);
 const slim = entries.filter((entry) => !entry.video);
 

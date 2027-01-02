@@ -33,6 +33,7 @@ function fact(entry: ProjectEntry) {
 
 const own = projects.filter((entry) => !entry.haDomain);
 const integrations = projects.filter((entry) => entry.haDomain);
+
 const fetched =
   haRelease || projects.some((entry) => entry.release || entry.updatedAt);
 ---

@@ -3,6 +3,7 @@
 import { queryElement, queryElements } from "~/scripts/dom";
 
 const root = queryElement(document, ".home-more", HTMLElement);
+
 const all = (selector: string) =>
   root ? queryElements(root, selector, HTMLElement) : [];
 
@@ -14,6 +15,7 @@ const output = root?.querySelector("output");
 const narrow = matchMedia("(max-width: 53.75em)");
 
 let shown = panels.find((panel) => !panel.hidden)?.dataset.for;
+
 // The row a narrow screen shows its preview under
 let under: string | undefined;
 
@@ -26,7 +28,7 @@ function place() {
     panel.hidden = id !== (narrow.matches ? under : shown);
 
     if (home && panel.parentElement !== home) {
-      home.append(panel);
+      home.appendChild(panel);
     }
   }
 
@@ -105,6 +107,7 @@ for (const type of ["pointerover", "focusin"]) {
 root?.addEventListener("click", ({ target }) => {
   const button =
     target instanceof Element ? target.closest("[data-preview]") : null;
+
   const id = rowId(button);
 
   if (!id) {
@@ -122,4 +125,5 @@ root?.addEventListener("click", ({ target }) => {
 });
 
 narrow.addEventListener("change", place);
+
 place();

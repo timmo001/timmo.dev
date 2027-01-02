@@ -1,7 +1,7 @@
 ---
 import Clip from "~/components/media/Clip.astro";
 import reel from "~/data/reel.json";
-import { hasMusic } from "~/lib/demos";
+import { demos } from "~/lib/demos";
 import { type ProjectList } from "~/lib/project-list";
 import wordmark from "./wordmark.webp";
 
@@ -11,12 +11,13 @@ const { list } = Astro.props;
 
 const stops = list.tour.length;
 const featured = list.featured.length;
-const withMusic = list.tour.filter((entry) => hasMusic(entry.id)).length;
+const withMusic = list.tour.filter((entry) => demos[entry.id]?.music).length;
 
 const counted =
   stops === featured
     ? `All ${featured} featured, one at a time.`
     : `${stops} of the ${featured} featured, one at a time.`;
+
 const music = withMusic
   ? ` ${withMusic} ${withMusic === 1 ? "has" : "have"} music.`
   : "";

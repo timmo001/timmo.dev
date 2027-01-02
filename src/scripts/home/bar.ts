@@ -12,7 +12,8 @@ const narrow = matchMedia("(max-width: 53.75em)");
 
 for (const button of buttons) {
   button.slot = "actions";
-  appBar?.append(button);
+  // Cloudflare's types give `append` HTMLRewriter's signature
+  appBar?.appendChild(button);
 }
 
 // Icons alone on a narrow screen, their names kept for screen readers
@@ -46,7 +47,11 @@ function paint() {
 sound?.addEventListener("click", () => {
   setSound(soundChoice() !== "on");
 });
+
 onSoundChange(paint);
+
 narrow.addEventListener("change", fit);
+
 fit();
+
 paint();

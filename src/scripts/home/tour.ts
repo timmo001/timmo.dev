@@ -20,6 +20,7 @@ import {
 
 const PLAY_ICON = "M8 5v14l11-7z";
 const PAUSE_ICON = "M6 5h4v14H6zm8 0h4v14h-4z";
+
 const REPLAY_ICON =
   "M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z";
 
@@ -27,12 +28,14 @@ const REPLAY_ICON =
 const SWIPE = 60;
 
 const tour = queryElement(document, ".home-tour", HTMLDialogElement);
+
 const find = (selector: string) =>
   tour ? queryElement(tour, selector, HTMLElement) : null;
 
 const slides = tour
   ? queryElements(tour, ".home-tour-slide", HTMLElement)
   : [];
+
 const track = find(".home-tour-track");
 const view = find(".home-tour-view");
 const bar = tour && queryElement(tour, "progress", HTMLProgressElement);
@@ -274,6 +277,7 @@ for (const [number] of slides.entries()) {
 
 const leave = () => {
   tour?.close();
+
   if (opener instanceof HTMLElement) {
     opener.focus({ preventScroll: true });
   }
@@ -286,18 +290,24 @@ document.addEventListener("click", ({ target }) => {
 });
 
 play?.addEventListener("click", toggle);
+
 previous?.addEventListener("click", () => go(at - 1));
+
 next?.addEventListener("click", () => go(at + 1));
+
 sound?.addEventListener("click", () => {
   setSound(soundChoice() !== "on");
 });
+
 close?.addEventListener("click", leave);
+
 // "Open" on the main contribution goes to its section, under the tour
 openLink?.addEventListener("click", () => {
   if (openLink.getAttribute("href")?.startsWith("#")) {
     tour?.close();
   }
 });
+
 onSoundChange(paint);
 
 tour?.addEventListener("keydown", (event) => {
@@ -329,9 +339,11 @@ let from: number | undefined;
 view?.addEventListener("pointerdown", (event) => {
   from = event.clientX;
 });
+
 view?.addEventListener("pointercancel", () => {
   from = undefined;
 });
+
 view?.addEventListener("pointerup", (event) => {
   if (from !== undefined && Math.abs(event.clientX - from) > SWIPE) {
     go(event.clientX < from ? at + 1 : at - 1);

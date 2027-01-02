@@ -46,7 +46,9 @@ const archived = ordered.filter((entry) => entry.archived);
 const previews = ordered.filter(
   (entry) => entry.media?.loop && entry.show !== "featured",
 );
+
 const previewed = new Set(previews.map((entry) => entry.id));
+
 const first = groups
   .flatMap((group) => group.entries)
   .find((entry) => isListed(entry) && previewed.has(entry.id));
