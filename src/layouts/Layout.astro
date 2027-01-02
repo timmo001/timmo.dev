@@ -53,8 +53,8 @@ const {
           />
         </a>
         <Navigation />
-        {/* A page's own buttons, each with slot="actions" */}
-        <slot name="bar" />
+        {/* A page's own buttons: its children with slot="actions" */}
+        <slot name="actions" />
       </gw-app-bar>
     )}
     <main>

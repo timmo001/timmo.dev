@@ -280,7 +280,8 @@ gw-app-bar > gw-button[slot="actions"] {
 
 .home-words h3 {
   margin-block-end: 0.5rem;
-  font-size: 1.625rem;
+  /* Capped by the window, so large text keeps a long word on the page */
+  font-size: min(1.625rem, 11svw);
 }
 
 .home-nowrap {
@@ -870,7 +871,7 @@ gw-app-bar > gw-button[slot="actions"] {
   .home h1 {
     order: 2;
     margin-block-start: 0.5rem;
-    font-size: 2.5rem;
+    font-size: min(2.5rem, 14svw);
   }
 
   .home-who {
@@ -896,7 +897,7 @@ gw-app-bar > gw-button[slot="actions"] {
   }
 
   .home h2 {
-    font-size: 1.625rem;
+    font-size: min(1.625rem, 10svw);
   }
 
   .home-cards,
