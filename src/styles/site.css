@@ -878,6 +878,18 @@ h4 {
   margin-block-end: var(--gw-space-3);
 }
 
+/* A long tag wraps rather than widening the page with large text */
+gw-chip {
+  min-width: 0;
+  max-width: 100%;
+}
+
+gw-chip::part(chip) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 /* A language's own colour, as a dot in the share bar's legend */
 .tag-dot {
   display: block;
@@ -1012,7 +1024,7 @@ gw-app-bar[collapsed] > gw-button::part(button) {
   min-width: 0;
   margin: 0;
   /* Capped by the window, so large text never breaks a word */
-  font-size: min(clamp(3rem, 2.25rem + 2.5svw, 4.5rem), 18svw);
+  font-size: min(clamp(3rem, 2.25rem + 2.5svw, 4.5rem), 12.5svw);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.025em;
@@ -1052,7 +1064,7 @@ gw-app-bar[collapsed] > gw-button::part(button) {
 
 @media (min-width: 768px) {
   .hero-title {
-    font-size: min(clamp(3.75rem, 2.75rem + 3.2svw, 5.75rem), 18svw);
+    font-size: min(clamp(3.75rem, 2.75rem + 3.2svw, 5.75rem), 12.5svw);
   }
 
   .hero-subtitle {
