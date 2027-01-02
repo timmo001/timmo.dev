@@ -6,6 +6,7 @@
       "width": 1920,
       "height": 1080,
       "title": "System Bridge in use",
+      "transcript": "From a phone-sized Home Assistant, a virtual computer's volume is turned up from 30% to 70%, its music is paused, then a \"Dinner's ready\" message appears on its screen",
       "tall": {
         "src": "https://files.timmo.dev/public/demos/system-bridge/system-bridge-home-assistant-loop-tall-196fe1538827.mp4",
         "poster": "https://files.timmo.dev/public/demos/system-bridge/system-bridge-home-assistant-loop-tall-196fe1538827.webp",
@@ -43,9 +44,8 @@
       }
     ],
     "music": {
-      "src": "/preview-media/system-bridge.opus",
-      "fallback": "/preview-media/system-bridge.m4a",
-      "standIn": true
+      "src": "https://files.timmo.dev/public/demos/system-bridge/system-bridge-music-9f27e2d24a7e.opus",
+      "fallback": "https://files.timmo.dev/public/demos/system-bridge/system-bridge-music-9f422140b492.m4a"
     }
   },
   "home-assistant": {
@@ -55,6 +55,7 @@
       "width": 1024,
       "height": 576,
       "title": "My work in Home Assistant",
+      "transcript": "A light is turned on from a Home Assistant dashboard, a clock card changes from digital to analog, a card for an unlocked back door pulses red, and a blind is moved from a card with pictured positions",
       "tall": {
         "src": "/preview-media/home-assistant-tall.mp4",
         "poster": "/preview-media/home-assistant-tall.jpg",
@@ -114,43 +115,47 @@
       }
     ],
     "music": {
-      "src": "/preview-media/home-assistant.opus",
-      "fallback": "/preview-media/home-assistant.m4a",
-      "standIn": true
+      "src": "https://files.timmo.dev/public/demos/timmo.dev/home-assistant-music-0ee3a458e816.opus",
+      "fallback": "https://files.timmo.dev/public/demos/timmo.dev/home-assistant-music-c682d3057f6c.m4a"
     }
   },
   "kestrel": {
     "loop": {
-      "src": "/preview-media/kestrel.mp4",
-      "poster": "/preview-media/kestrel.jpg",
+      "src": "https://files.timmo.dev/public/demos/kestrel/kestrel-loop-wide-8f538cba81de.mp4",
+      "poster": "https://files.timmo.dev/public/demos/kestrel/kestrel-loop-wide-8f538cba81de.webp",
       "width": 1920,
       "height": 1080,
       "title": "Kestrel in use",
-      "transcript": "Four cameras live, then a recording of a courier leaving a parcel",
+      "transcript": "Made-up cameras: four cameras live, the front garden opened, Recordings with the day on a timeline, the mark where Kestrel saw a person, and back to a courier carrying a parcel to the door",
+      "note": "Made-up cameras",
       "tall": {
-        "src": "/preview-media/kestrel-tall.mp4",
-        "poster": "/preview-media/kestrel-tall.jpg",
-        "width": 848,
-        "height": 1080
-      },
-      "standIn": true
+        "src": "https://files.timmo.dev/public/demos/kestrel/kestrel-loop-tall-a7757f4bedc3.mp4",
+        "poster": "https://files.timmo.dev/public/demos/kestrel/kestrel-loop-tall-a7757f4bedc3.webp",
+        "width": 1080,
+        "height": 1350
+      }
     },
     "clips": [
       {
         "id": "recordings",
-        "src": "/preview-media/kestrel-full.mp4",
-        "poster": "/preview-media/kestrel-full.jpg",
+        "src": "https://files.timmo.dev/public/demos/kestrel/kestrel-aec08708b456.mp4",
+        "poster": "https://files.timmo.dev/public/demos/kestrel/kestrel-aec08708b456.webp",
         "width": 1920,
         "height": 1080,
-        "title": "From live to the moment it happened",
-        "transcript": "Four cameras live, one is opened, then the recording timeline is zoomed to the event where a courier brings a parcel",
-        "standIn": true
+        "captions": "https://files.timmo.dev/public/demos/kestrel/kestrel-aec08708b456.vtt",
+        "title": "Kestrel: back to the moment it happened",
+        "transcript": "Made-up cameras: four cameras live, the front garden opened, Recordings with the day on a timeline, the mark where Kestrel saw a person, and back to a courier carrying a parcel to the door",
+        "tall": {
+          "src": "https://files.timmo.dev/public/demos/kestrel/kestrel-loop-tall-a7757f4bedc3.mp4",
+          "poster": "https://files.timmo.dev/public/demos/kestrel/kestrel-loop-tall-a7757f4bedc3.webp",
+          "width": 1080,
+          "height": 1350
+        }
       }
     ],
     "music": {
-      "src": "/preview-media/kestrel.opus",
-      "fallback": "/preview-media/kestrel.m4a",
-      "standIn": true
+      "src": "https://files.timmo.dev/public/demos/kestrel/kestrel-music-e73c80cd1d57.opus",
+      "fallback": "https://files.timmo.dev/public/demos/kestrel/kestrel-music-2497f2613f8f.m4a"
     }
   },
   "groundwork": {
@@ -160,6 +165,7 @@
       "width": 1920,
       "height": 1080,
       "title": "Groundwork in use",
+      "transcript": "Groundwork's theme changed from Tokyo Night, dark, to Catppuccin Latte, light, by hand on a website, then in a terminal menu, then in an Android app",
       "tall": {
         "src": "https://files.timmo.dev/public/demos/groundwork/groundwork-loop-tall-bea035a2291c.mp4",
         "poster": "https://files.timmo.dev/public/demos/groundwork/groundwork-loop-tall-bea035a2291c.webp",
@@ -170,25 +176,26 @@
     "clips": [
       {
         "id": "themes",
-        "src": "https://files.timmo.dev/public/demos/groundwork/groundwork-418287862991.mp4",
-        "poster": "https://files.timmo.dev/public/demos/groundwork/groundwork-418287862991.webp",
+        "src": "https://files.timmo.dev/public/demos/groundwork/groundwork-a83fd8ec6240.mp4",
+        "poster": "https://files.timmo.dev/public/demos/groundwork/groundwork-a83fd8ec6240.webp",
         "width": 1920,
         "height": 1080,
-        "captions": "https://files.timmo.dev/public/demos/groundwork/groundwork-418287862991.vtt",
-        "title": "Changing the theme in three places",
-        "transcript": "Groundwork's theme changed from Tokyo Night, dark, to Catppuccin Latte, light, by hand on a website, then in a terminal menu, then in an Android app",
+        "captions": "https://files.timmo.dev/public/demos/groundwork/groundwork-a83fd8ec6240.vtt",
+        "title": "Groundwork on four platforms",
+        "transcript": "Groundwork's theme changed from Tokyo Night, dark, to Catppuccin Latte, light: by hand on a website and in a terminal menu, in a desktop panel that follows the desktop's theme, then by hand in an Android app.",
         "tall": {
           "src": "https://files.timmo.dev/public/demos/groundwork/groundwork-loop-tall-bea035a2291c.mp4",
           "poster": "https://files.timmo.dev/public/demos/groundwork/groundwork-loop-tall-bea035a2291c.webp",
           "width": 1080,
-          "height": 1350
+          "height": 1350,
+          "title": "Groundwork in use",
+          "transcript": "Groundwork's theme changed from Tokyo Night, dark, to Catppuccin Latte, light, by hand on a website, then in a terminal menu, then in an Android app"
         }
       }
     ],
     "music": {
-      "src": "/preview-media/groundwork.opus",
-      "fallback": "/preview-media/groundwork.m4a",
-      "standIn": true
+      "src": "https://files.timmo.dev/public/demos/groundwork/groundwork-music-8e9fbf4067e5.opus",
+      "fallback": "https://files.timmo.dev/public/demos/groundwork/groundwork-music-937e16ca64f2.m4a"
     }
   },
   "triage": {
@@ -198,6 +205,7 @@
       "width": 1920,
       "height": 1080,
       "title": "Triage in use",
+      "transcript": "With made-up data, a list of issues is refreshed and a new crash appears. Opening it shows what happened, then its likely cause and a suggested fix",
       "tall": {
         "src": "https://files.timmo.dev/public/demos/triage/triage-loop-tall-e65481e176e6.mp4",
         "poster": "https://files.timmo.dev/public/demos/triage/triage-loop-tall-e65481e176e6.webp",
@@ -224,16 +232,14 @@
       }
     ],
     "music": {
-      "src": "/preview-media/triage.opus",
-      "fallback": "/preview-media/triage.m4a",
-      "standIn": true
+      "src": "https://files.timmo.dev/public/demos/triage/triage-music-3067292b450c.opus",
+      "fallback": "https://files.timmo.dev/public/demos/triage/triage-music-6530f8b19c7a.m4a"
     }
   },
   "ha-bridge": {
     "music": {
-      "src": "/preview-media/ha-bridge.opus",
-      "fallback": "/preview-media/ha-bridge.m4a",
-      "standIn": true
+      "src": "https://files.timmo.dev/public/demos/ha-bridge/ha-bridge-music-58c1ed1996e4.opus",
+      "fallback": "https://files.timmo.dev/public/demos/ha-bridge/ha-bridge-music-d125f7b770d0.m4a"
     }
   },
   "cardstock": {
@@ -243,6 +249,7 @@
       "width": 960,
       "height": 540,
       "title": "Cardstock in use",
+      "transcript": "A greeting card's envelope opens, the card slides out with \"Hello from Cardstock\" on its front, then it opens to a handwritten message",
       "tall": {
         "src": "/preview-media/cardstock-tall.mp4",
         "poster": "/preview-media/cardstock-tall.jpg",
@@ -252,9 +259,8 @@
       "standIn": true
     },
     "music": {
-      "src": "/preview-media/cardstock.opus",
-      "fallback": "/preview-media/cardstock.m4a",
-      "standIn": true
+      "src": "https://files.timmo.dev/public/demos/cardstock/cardstock-music-fc5ecaca84af.opus",
+      "fallback": "https://files.timmo.dev/public/demos/cardstock/cardstock-music-783614df6ae5.m4a"
     }
   },
   "context": {
@@ -264,12 +270,12 @@
       "width": 1024,
       "height": 576,
       "title": "Context in use",
+      "transcript": "In a terminal, context has listed a repository's languages. A second command is typed to show its frameworks, and they appear",
       "standIn": true
     },
     "music": {
-      "src": "/preview-media/context.opus",
-      "fallback": "/preview-media/context.m4a",
-      "standIn": true
+      "src": "https://files.timmo.dev/public/demos/context/context-music-ed88cb388659.opus",
+      "fallback": "https://files.timmo.dev/public/demos/context/context-music-279ae2ef98bc.m4a"
     }
   },
   "ha-card-visual-select": {
@@ -279,6 +285,7 @@
       "width": 1280,
       "height": 720,
       "title": "Visual Cards in use",
+      "transcript": "On a blinds card, Closed is picked from four pictured positions, the left blind and then the right are dragged all the way up, and other positions are pressed",
       "tall": {
         "src": "/preview-media/visual-select-tall.mp4",
         "poster": "/preview-media/visual-select-tall.jpg",

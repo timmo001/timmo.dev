@@ -1,6 +1,7 @@
 {
   "src": "/preview-media/reel.mp4",
-  "poster": "/preview-media/reel.jpg",
+  "av1": "/preview-media/reel-av1.mp4",
+  "poster": "/preview-media/reel.webp",
   "width": 1920,
   "height": 1080,
   "title": "A short look at System Bridge, Home Assistant, Kestrel, Groundwork, Triage",
