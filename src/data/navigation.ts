@@ -285,12 +285,12 @@ export const projects: Array<NavItem> = [
     line: "Cameras and recorders on your own network, in one app.",
     show: "featured",
     group: "home",
-    tags: ["Desktop App", "CLI", "PWA", "OpenCode", "Home Assistant", "MCP"],
+    tags: ["CLI", "PWA", "OpenCode", "Home Assistant", "MCP"],
     stack: ["TypeScript", "Effect", "Bun", "Groundwork", "Blume"],
     href: "https://kestrel.timmo.dev",
     githubHref: "https://github.com/timmo001/kestrel",
     description:
-      "One app for cameras and recorders on your own network: live view, recordings, events, and health, with nothing sent through a vendor's cloud. It talks to Raysharp recorders such as Swann, Reolink cameras, stream addresses, a Bambu Lab printer camera, and web live streams. Includes a desktop app, an installable web app, a Home Assistant app, a container image, and a CLI with MCP and an OpenCode plugin. Packages for Arch, Debian, RPM, and Windows.",
+      "One app for cameras and recorders on your own network: live view, recordings, events, and health, with nothing sent through a vendor's cloud. It talks to Raysharp recorders such as Swann, Reolink cameras, stream addresses, a Bambu Lab printer camera, and web live streams. Includes a web client that installs as an app, an Android app, a Home Assistant app and integration, a container image, and a CLI with MCP and an OpenCode plugin. Linux packages for Arch, Debian, and RPM, plus a release archive.",
   },
   {
     title: "Cardstock",

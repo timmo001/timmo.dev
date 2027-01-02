@@ -16,7 +16,7 @@ const byProject = {
     runsOn: [
       {
         term: "Computers",
-        text: "Linux and Windows. macOS builds are experimental.",
+        text: "Linux and Windows. macOS is experimental: built from source, with no ready-made builds.",
         link: {
           label: "Install",
           href: "https://system-bridge.timmo.dev/install",
@@ -32,7 +32,7 @@ const byProject = {
       },
       {
         term: "Phone",
-        text: "An Android app, from F-Droid or each release.",
+        text: "An Android app, from its F-Droid repository or each release.",
         link: {
           label: "Android app",
           href: "https://system-bridge.timmo.dev/using/android",
@@ -53,18 +53,32 @@ const byProject = {
     runsOn: [
       {
         term: "Computers",
-        text: "A desktop app, with packages for Arch, Debian, RPM and Windows.",
+        text: "A server and CLI for Linux: Arch, Debian and RPM packages, or an archive.",
         link: { label: "Install", href: "https://kestrel.timmo.dev/install" },
       },
+      { term: "Container", text: "A container image of the server." },
+      { term: "Browser", text: "A web client that installs as an app." },
       {
-        term: "Browser",
-        text: "An installable web app, or a container image.",
+        term: "Phone",
+        text: "An Android app.",
+        link: {
+          label: "Android app",
+          href: "https://kestrel.timmo.dev/running#android-app",
+        },
       },
       {
         term: "Home Assistant",
-        text: "A Home Assistant app.",
+        text: "A Home Assistant app that runs the server.",
         link: {
-          label: "About the app",
+          label: "App repository",
+          href: "https://github.com/timmo001/home-assistant-apps",
+        },
+      },
+      {
+        term: "Integration",
+        text: "Its cameras in Home Assistant, with detections and recordings.",
+        link: {
+          label: "About the integration",
           href: "https://kestrel.timmo.dev/home-assistant",
         },
       },
