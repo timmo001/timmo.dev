@@ -14,6 +14,9 @@ export type NavItem = {
   // A project that's only for Home Assistant: Projects lists it there. Cards,
   // dashboards and integrations are found by their repository's name
   forHomeAssistant?: boolean;
+  // Addresses of repositories this entry also covers, such as an integration's
+  // card. They're not listed by themselves, even when GitHub's sync finds them
+  includes?: Array<string>;
 };
 
 export const projects: Array<NavItem> = [
@@ -403,14 +406,6 @@ export const projects: Array<NavItem> = [
       "Shows an entity's state on a tile card, including attributes or extra details like area name. Adjustable text size in the editor.",
   },
   {
-    title: "Home Notes",
-    tags: ["Marketplace", "Home Assistant Card", "Notes"],
-    stack: ["TypeScript", "Lit"],
-    href: "https://github.com/timmo001/ha-card-home-notes",
-    description:
-      "Shows the Home notes board in groups: what needs attention, messages, what's happening now, what's done, and what you already know. Press a note to mark it known or done, change it, or write one for everyone at home.",
-  },
-  {
     title: "Visual Cards",
     tags: ["Marketplace", "Home Assistant Card"],
     stack: ["TypeScript", "Lit"],
@@ -511,11 +506,12 @@ export const contributions: Array<NavItem> = [
   },
   {
     title: "Home Notes",
-    tags: ["Home Assistant Integration", "Notes"],
-    stack: ["Python", "Home Assistant"],
+    tags: ["Home Assistant Integration", "Home Assistant Card", "Notes"],
+    stack: ["Python", "TypeScript", "Lit", "Home Assistant"],
     href: "https://github.com/timmo001/ha-integration-home-notes",
+    includes: ["https://github.com/timmo001/ha-card-home-notes"],
     description:
-      "A message board for the home. Automations, scripts, agents and people send notes, and everyone sees the same ones. Actions, entities, Assist and blueprints are included. Install from the Marketplace. The Home notes card shows the board on a dashboard.",
+      "A message board for the home, as an integration and a dashboard card. Automations, scripts, agents and people send notes, and everyone sees the same ones: what needs attention, messages, what's happening now and what's done. Press a note on the card to mark it known or done, or write one for everyone. Install both from the Marketplace.",
   },
   {
     title: "Honeywell Lyric",

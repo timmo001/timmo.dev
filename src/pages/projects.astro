@@ -91,7 +91,16 @@ const leadingHaCards = dedupeByHref([
   ...haProjects.filter((item) => !hasMarketplaceTag(item)),
 ]);
 
-const marketplaceCards = dedupeByHref(haProjects.filter(hasMarketplaceTag));
+// Repositories another entry already covers
+const includedHrefs = new Set(
+  [...contributions, ...staticProjects].flatMap((item) => item.includes ?? []),
+);
+
+const marketplaceCards = dedupeByHref(
+  haProjects.filter(
+    (item) => hasMarketplaceTag(item) && !includedHrefs.has(item.href),
+  ),
+);
 
 const homeAssistantHrefs = new Set(
   [...leadingHaCards, ...marketplaceCards, ...integrationCards].map(
