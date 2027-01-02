@@ -21,8 +21,7 @@ import {
 const PLAY_ICON = "M8 5v14l11-7z";
 const PAUSE_ICON = "M6 5h4v14H6zm8 0h4v14h-4z";
 
-const REPLAY_ICON =
-  "M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z";
+const REPLAY_ICON = "M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z";
 
 // How far a finger travels to move one project
 const SWIPE = 60;
@@ -32,9 +31,7 @@ const tour = queryElement(document, ".home-tour", HTMLDialogElement);
 const find = (selector: string) =>
   tour ? queryElement(tour, selector, HTMLElement) : null;
 
-const slides = tour
-  ? queryElements(tour, ".home-tour-slide", HTMLElement)
-  : [];
+const slides = tour ? queryElements(tour, ".home-tour-slide", HTMLElement) : [];
 
 const track = find(".home-tour-track");
 const view = find(".home-tour-view");
@@ -325,8 +322,11 @@ tour?.addEventListener("keydown", (event) => {
     return;
   }
 
+  // Space and Enter are a focused button's own. Groundwork's shortcutKey()
+  // knows that, but it leaves every key in a dialog alone.
   const onControl =
-    event.target instanceof Element && event.target.closest("button, a");
+    event.target instanceof Element &&
+    event.target.closest("button, a, gw-button");
 
   if (event.key === "ArrowLeft" && at > 0) {
     go(at - 1);
