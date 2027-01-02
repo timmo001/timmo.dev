@@ -227,7 +227,9 @@ function open() {
 
   holdSound("tour", still);
 
-  if (soundChoice() !== "off") {
+  // Sound they turned on earlier in the visit carries on: this press is what
+  // lets it play here. Otherwise the tour opens silent.
+  if (soundChoice() === "on") {
     setSound(true);
   }
 
