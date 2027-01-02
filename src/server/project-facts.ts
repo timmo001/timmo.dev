@@ -67,6 +67,7 @@ export async function fetchProjectFacts(
 
   try {
     const octokit = new Octokit({ auth: token, baseUrl: apiUrl });
+
     const result = await octokit.graphql<FactsQueryResult>(
       query,
       Object.fromEntries<string>([
