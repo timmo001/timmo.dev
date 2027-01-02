@@ -30,6 +30,11 @@ export function loadClip(video: HTMLVideoElement) {
   const src = source(video);
 
   if (src && video.getAttribute("src") !== src) {
+    // A tall cut is its own edit, so the wide clip's captions don't fit it
+    if (src === video.dataset.tallSrc) {
+      video.querySelector("track")?.remove();
+    }
+
     video.src = src;
   }
 }

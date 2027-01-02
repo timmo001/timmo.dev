@@ -22,7 +22,13 @@
         "height": 1080,
         "captions": "https://files.timmo.dev/public/demos/system-bridge/system-bridge-home-assistant-dda90bb57b29.vtt",
         "title": "System Bridge with Home Assistant",
-        "transcript": "From a phone-sized Home Assistant, the volume is turned up from 30% to 70%, the music is paused, then a \"Dinner's ready\" message is sent. Each one happens on a virtual computer"
+        "transcript": "From a phone-sized Home Assistant, the volume is turned up from 30% to 70%, the music is paused, then a \"Dinner's ready\" message is sent. Each one happens on a virtual computer",
+        "tall": {
+          "src": "https://files.timmo.dev/public/demos/system-bridge/system-bridge-home-assistant-loop-tall-196fe1538827.mp4",
+          "poster": "https://files.timmo.dev/public/demos/system-bridge/system-bridge-home-assistant-loop-tall-196fe1538827.webp",
+          "width": 1080,
+          "height": 1350
+        }
       },
       {
         "id": "web-app",
@@ -170,7 +176,13 @@
         "height": 1080,
         "captions": "https://files.timmo.dev/public/demos/groundwork/groundwork-418287862991.vtt",
         "title": "Changing the theme in three places",
-        "transcript": "Groundwork's theme changed from Tokyo Night, dark, to Catppuccin Latte, light, by hand on a website, then in a terminal menu, then in an Android app"
+        "transcript": "Groundwork's theme changed from Tokyo Night, dark, to Catppuccin Latte, light, by hand on a website, then in a terminal menu, then in an Android app",
+        "tall": {
+          "src": "https://files.timmo.dev/public/demos/groundwork/groundwork-loop-tall-bea035a2291c.mp4",
+          "poster": "https://files.timmo.dev/public/demos/groundwork/groundwork-loop-tall-bea035a2291c.webp",
+          "width": 1080,
+          "height": 1350
+        }
       }
     ],
     "music": {
@@ -202,7 +214,13 @@
         "height": 1080,
         "captions": "https://files.timmo.dev/public/demos/triage/triage-6b7076d8da4e.vtt",
         "title": "From a new crash to a suggested fix",
-        "transcript": "With made-up data, a list of issues from every machine is refreshed and a new crash appears. Opening it shows what happened, its likely cause, the application, and a suggested fix"
+        "transcript": "With made-up data, a list of issues from every machine is refreshed and a new crash appears. Opening it shows what happened, its likely cause, the application, and a suggested fix",
+        "tall": {
+          "src": "https://files.timmo.dev/public/demos/triage/triage-loop-tall-e65481e176e6.mp4",
+          "poster": "https://files.timmo.dev/public/demos/triage/triage-loop-tall-e65481e176e6.webp",
+          "width": 672,
+          "height": 840
+        }
       }
     ],
     "music": {
