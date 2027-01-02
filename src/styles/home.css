@@ -30,6 +30,7 @@ gw-app-bar > gw-button[slot="actions"] {
 }
 
 .home gw-button {
+  flex-shrink: 0;
   min-block-size: 2.75rem;
   min-inline-size: 2.75rem;
 }
@@ -118,8 +119,8 @@ gw-app-bar > gw-button[slot="actions"] {
   margin-block-start: 1.75rem;
 }
 
-.home-take gw-button {
-  border-radius: var(--gw-radius-pill);
+.home-take gw-button::part(button) {
+  inline-size: 100%;
   box-shadow: 0 0 1.5rem var(--home-neon-line);
 }
 
