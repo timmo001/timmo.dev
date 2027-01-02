@@ -341,6 +341,7 @@ gw-app-bar > gw-button[slot="actions"] {
 }
 
 .home-words .home-ref {
+  min-inline-size: 44px;
   margin-inline: -0.5rem -0.75rem;
 }
 
@@ -895,7 +896,6 @@ gw-app-bar > gw-button[slot="actions"] {
 
   .home-cuts button {
     min-block-size: 2.75rem;
-    min-inline-size: 2.75rem;
     font-size: 0;
   }
 
@@ -920,6 +920,10 @@ gw-app-bar > gw-button[slot="actions"] {
 
   .home-logos {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home-logos li > button {
+    padding-inline: 0.25rem;
   }
 
   .home-slim b,

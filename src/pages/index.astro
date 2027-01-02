@@ -22,10 +22,10 @@ Astro.response.headers.set("Cache-Control", list.cacheControl);
 <Layout>
   <div class="home">
     <div data-bar hidden>
-      <gw-button data-sound variant="neutral" appearance="filled" toggle hidden>
+      <gw-button data-sound data-overflow variant="neutral" appearance="filled" toggle hidden>
         Sound off
       </gw-button>
-      <PauseClips appearance="filled" />
+      <PauseClips appearance="filled" {...{ "data-overflow": true }} />
     </div>
     <Hero list={list} />
     <Featured projects={list.featured} />
