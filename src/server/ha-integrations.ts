@@ -137,8 +137,13 @@ async function fetchCoreManifest(
     `${HA_CORE_MANIFEST_BASE}/${domain}/manifest.json`,
   );
 
-  if (!response.ok) {
+  if (response.status === 404) {
     return null;
+  }
+
+  // Fails the whole sync, or this integration would silently go missing
+  if (!response.ok) {
+    throw new Error(`${domain} manifest failed with ${response.status}`);
   }
 
   const manifest = await response.json<HaCoreManifest>();
@@ -211,7 +216,9 @@ async function fetchCustomIntegrations(
     );
 }
 
-export async function fetchHaIntegrationsFromGitHub(): Promise<HaIntegrationsFetchResult | null> {
+export async function fetchHaIntegrationsFromGitHub({
+  fresh = false,
+} = {}): Promise<HaIntegrationsFetchResult | null> {
   const env = getEnv();
   const token = env.GITHUB_TOKEN;
 
@@ -220,13 +227,20 @@ export async function fetchHaIntegrationsFromGitHub(): Promise<HaIntegrationsFet
   }
 
   const cacheKey = env.GITHUB_USERNAME;
-  const cached = haIntegrationsCache.get(cacheKey);
+  const cached = fresh ? undefined : haIntegrationsCache.get(cacheKey);
 
   if (cached && isCacheValid(cached.expiresAt)) {
     return cached.value;
   }
 
-  const octokit = new Octokit({ auth: token, baseUrl: env.GITHUB_API_URL });
+  const octokit = new Octokit({
+    auth: token,
+    baseUrl: env.GITHUB_API_URL,
+    // A visitor may be waiting, so an error fails at once
+    retry: { enabled: false },
+    throttle: { enabled: false },
+  });
+
   const integrations: Array<GitHubHaIntegration> = [];
   let coreSynced = false;
   let customSynced = false;

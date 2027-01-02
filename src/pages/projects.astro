@@ -17,7 +17,7 @@ import { getProjectList } from "~/server/project-list";
 import "~/styles/project.css";
 
 // Long enough for a cold sync, so a GitHub that never answers can't hang it
-const list = await getProjectList({ timeoutMs: 8000 });
+const list = await getProjectList({ timeoutMs: 15000 });
 
 const orderItems = (items: Array<ProjectEntry>) =>
   orderByActivity(

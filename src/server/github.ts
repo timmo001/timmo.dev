@@ -124,10 +124,12 @@ const currentActivityCache = new Map<
   { value: CurrentActivity; expiresAt: number }
 >();
 
+// `fresh` asks GitHub and throws when it can't, rather than give a kept answer
 export async function getCurrentActivity(
   user: string,
+  { fresh = false } = {},
 ): Promise<CurrentActivity> {
-  const cached = currentActivityCache.get(user);
+  const cached = fresh ? undefined : currentActivityCache.get(user);
 
   if (cached && isCacheValid(cached.expiresAt)) {
     return cached.value;

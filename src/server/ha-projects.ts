@@ -57,7 +57,7 @@ async function fetchDemoFiles(
   octokit: Octokit,
   owner: string,
   repos: Array<HaProjectRepo>,
-): Promise<Map<string, string>> {
+): Promise<Map<string, string> | null> {
   const released = repos.flatMap((repo) =>
     repo.latestRelease
       ? [{ name: repo.name, tagName: repo.latestRelease.tagName }]
@@ -108,10 +108,9 @@ async function fetchDemoFiles(
       }),
     );
   } catch (error) {
-    // Keep the synced projects when only their demos can't be read.
     console.warn("GitHub HA demo sync unavailable; skipping demos.", error);
 
-    return new Map();
+    return null;
   }
 }
 
@@ -221,7 +220,16 @@ function mapRepoToHaProject(
   };
 }
 
-export async function fetchHaProjectsFromGitHub(): Promise<Array<GitHubHaProject> | null> {
+// GitHub's part of the projects, in a shape that can be kept as JSON
+export type HaProjectData = {
+  repos: Array<HaProjectRepo>;
+  demoFiles: Array<[string, string]>;
+};
+
+// `fresh` asks GitHub and fails if any part of it does
+export async function fetchHaProjectData({
+  fresh = false,
+} = {}): Promise<HaProjectData | null> {
   const env = getEnv();
   const token = env.GITHUB_TOKEN;
 
@@ -233,26 +241,31 @@ export async function fetchHaProjectsFromGitHub(): Promise<Array<GitHubHaProject
     token,
     env.GITHUB_USERNAME,
     env.GITHUB_API_URL,
+    fresh,
   );
 
-  if (!github) {
-    return null;
-  }
+  return github && { repos: github.repos, demoFiles: [...github.demoFiles] };
+}
 
+export async function toHaProjects(
+  data: HaProjectData,
+): Promise<Array<GitHubHaProject>> {
   // Local demos change as they're edited, so they're read on every request,
   // while GitHub's data stays cached
-  const localUrl = env.HA_DEMO_LOCAL_URL;
+  const localUrl = getEnv().HA_DEMO_LOCAL_URL;
 
   const localDemoFiles = localUrl
-    ? await fetchLocalDemoFiles(localUrl, github.repos)
+    ? await fetchLocalDemoFiles(localUrl, data.repos)
     : new Map<string, string>();
 
-  return github.repos.map((repo) => {
+  const demoFiles = new Map(data.demoFiles);
+
+  return data.repos.map((repo) => {
     const localDemoText = localDemoFiles.get(repo.name);
 
     return mapRepoToHaProject(
       repo,
-      github.demoFiles.get(repo.name),
+      demoFiles.get(repo.name),
       localUrl && localDemoText
         ? { url: localUrl, demoText: localDemoText }
         : undefined,
@@ -260,18 +273,31 @@ export async function fetchHaProjectsFromGitHub(): Promise<Array<GitHubHaProject
   });
 }
 
+export async function fetchHaProjectsFromGitHub(): Promise<Array<GitHubHaProject> | null> {
+  const data = await fetchHaProjectData();
+
+  return data && toHaProjects(data);
+}
+
 async function fetchGitHubData(
   token: string,
   username: string,
   apiUrl: string,
+  fresh: boolean,
 ): Promise<CacheEntry | null> {
-  const cached = haProjectsCache.get(username);
+  const cached = fresh ? undefined : haProjectsCache.get(username);
 
   if (cached && isCacheValid(cached.expiresAt)) {
     return cached;
   }
 
-  const octokit = new Octokit({ auth: token, baseUrl: apiUrl });
+  const octokit = new Octokit({
+    auth: token,
+    baseUrl: apiUrl,
+    // A visitor may be waiting, so an error fails at once
+    retry: { enabled: false },
+    throttle: { enabled: false },
+  });
 
   try {
     const result = await octokit.graphql<HaProjectsQueryResult>(
@@ -283,9 +309,16 @@ async function fetchGitHubData(
       (repo) => getHaProjectKind(repo.name) !== null,
     );
 
+    const demoFiles = await fetchDemoFiles(octokit, username, repos);
+
+    if (fresh && !demoFiles) {
+      return null;
+    }
+
+    // Keep the synced projects when only their demos can't be read
     const entry: CacheEntry = {
       repos,
-      demoFiles: await fetchDemoFiles(octokit, username, repos),
+      demoFiles: demoFiles ?? new Map<string, string>(),
       expiresAt: addCacheExpiry(Date.now(), PROJECTS_CACHE_TTL_MS),
     };
 

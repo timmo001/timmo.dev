@@ -4,13 +4,11 @@
 import { Octokit } from "octokit";
 
 import { getEnv } from "~/env";
-import { addCacheExpiry, isCacheValid } from "~/lib/dates";
 import {
   type GitHubFacts,
   type Release,
   type RepoFacts,
 } from "~/lib/project-list";
-import { PROJECTS_CACHE_TTL_MS } from "~/lib/stats-cache";
 
 type RepoNode = {
   name?: string;
@@ -25,8 +23,6 @@ type RepoNode = {
 type FactsQueryResult = Record<string, RepoNode>;
 
 const FIELDS = "name pushedAt latestRelease { tagName publishedAt url }";
-
-const factsCache = new Map<string, { value: GitHubFacts; expiresAt: number }>();
 
 function toRelease(node: RepoNode | undefined): Release | undefined {
   const release = node?.latestRelease;
@@ -53,20 +49,19 @@ export async function fetchProjectFacts(
     return null;
   }
 
-  const key = `${username} ${names.join(" ")}`;
-  const cached = factsCache.get(key);
-
-  if (cached && isCacheValid(cached.expiresAt)) {
-    return cached.value;
-  }
-
   const query = `query ($owner: String!, ${names.map((_, index) => `$name${index}: String!`).join(", ")}) {
     homeAssistant: repository(owner: "home-assistant", name: "core") { ${FIELDS} }
     ${names.map((_, index) => `repo${index}: repository(owner: $owner, name: $name${index}) { ${FIELDS} }`).join("\n")}
   }`;
 
   try {
-    const octokit = new Octokit({ auth: token, baseUrl: apiUrl });
+    const octokit = new Octokit({
+      auth: token,
+      baseUrl: apiUrl,
+      // A visitor may be waiting, so an error fails at once
+      retry: { enabled: false },
+      throttle: { enabled: false },
+    });
 
     const result = await octokit.graphql<FactsQueryResult>(
       query,
@@ -86,14 +81,7 @@ export async function fetchProjectFacts(
       }),
     );
 
-    const value = { repos, haRelease: toRelease(result.homeAssistant) };
-
-    factsCache.set(key, {
-      value,
-      expiresAt: addCacheExpiry(Date.now(), PROJECTS_CACHE_TTL_MS),
-    });
-
-    return value;
+    return { repos, haRelease: toRelease(result.homeAssistant) };
   } catch (error) {
     console.warn("GitHub releases unavailable.", error);
 

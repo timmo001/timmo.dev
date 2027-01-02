@@ -1,5 +1,3 @@
-import { waitUntil } from "cloudflare:workers";
-
 import { contributions, projects } from "~/data/navigation";
 import { getEnv } from "~/env";
 import { demos } from "~/lib/demos";
@@ -12,40 +10,9 @@ import {
 } from "~/lib/stats-cache";
 import { getCurrentActivity } from "~/server/github";
 import { fetchHaIntegrationsFromGitHub } from "~/server/ha-integrations";
-import { fetchHaProjectsFromGitHub } from "~/server/ha-projects";
+import { fetchHaProjectData, toHaProjects } from "~/server/ha-projects";
+import { lastGood } from "~/server/last-good";
 import { fetchProjectFacts } from "~/server/project-facts";
-
-async function orNull<T>(request: Promise<T | null>): Promise<T | null> {
-  try {
-    return await request;
-  } catch (error) {
-    console.warn("GitHub unavailable.", error);
-
-    return null;
-  }
-}
-
-// What GitHub gave, or null once it's too late or it failed. A late answer
-// still finishes, to fill the cache for the next request.
-function within<T>(
-  request: Promise<T | null>,
-  timeoutMs: number | undefined,
-): Promise<T | null> {
-  const answer = orNull(request);
-
-  if (timeoutMs === undefined) {
-    return answer;
-  }
-
-  waitUntil(answer);
-
-  return Promise.race([
-    answer,
-    new Promise<null>((resolve) => {
-      setTimeout(() => resolve(null), timeoutMs);
-    }),
-  ]);
-}
 
 const isHomeAssistantContribution = (item: {
   href: string;
@@ -66,21 +33,63 @@ const shownRepos = [...projects, ...contributions].flatMap((item) => {
     : [];
 });
 
-// With `timeoutMs`, waits at most that long for GitHub and fills the gaps from
-// the committed list. `synced` is false when anything is missing.
+// Uses GitHub's last good answers. Only where there's none yet does it wait, at
+// most `timeoutMs`, then fills the gaps from the committed list. `synced` is
+// false when anything is missing.
 export async function getProjectList({
   timeoutMs,
-}: { timeoutMs?: number } = {}): Promise<
-  ProjectList & { synced: boolean; cacheControl: string }
-> {
-  const [haProjects, integrations, activity, facts] = await Promise.all([
-    within(fetchHaProjectsFromGitHub(), timeoutMs),
-    within(fetchHaIntegrationsFromGitHub(), timeoutMs),
-    within(getCurrentActivity(getEnv().GITHUB_USERNAME), timeoutMs),
-    within(fetchProjectFacts(shownRepos), timeoutMs),
+}: {
+  timeoutMs: number;
+}): Promise<ProjectList & { synced: boolean; cacheControl: string }> {
+  const username = getEnv().GITHUB_USERNAME;
+
+  const answers = await Promise.all([
+    lastGood(
+      `ha-projects ${username}`,
+      () => fetchHaProjectData({ fresh: true }),
+      timeoutMs,
+    ),
+    lastGood(
+      `integrations ${username}`,
+      async () => {
+        const result = await fetchHaIntegrationsFromGitHub({ fresh: true });
+
+        // Half an answer would drop integrations from a stored whole one
+        return result?.coreSynced && result.customSynced
+          ? result.integrations
+          : null;
+      },
+      timeoutMs,
+    ),
+    // Maps are stored as their entries, as JSON can't hold them
+    lastGood(
+      `scores ${username}`,
+      async () => [
+        ...(await getCurrentActivity(username, { fresh: true })).scores,
+      ],
+      timeoutMs,
+    ),
+    lastGood(
+      `facts ${username} ${shownRepos.join(" ")}`,
+      async () => {
+        const facts = await fetchProjectFacts(shownRepos);
+
+        return facts && { ...facts, repos: [...facts.repos] };
+      },
+      timeoutMs,
+    ),
   ]);
 
-  const synced = Boolean(haProjects && integrations && activity && facts);
+  const [haData, integrations, scores, facts] = [
+    answers[0].value,
+    answers[1].value,
+    answers[2].value,
+    answers[3].value,
+  ];
+
+  const haProjects = haData && (await toHaProjects(haData));
+  const synced = answers.every((answer) => answer.value !== null);
+  const old = answers.some((answer) => answer.old);
 
   const list = buildProjectList({
     projects: projects.filter((item) => !isHaProjectNavItem(item)),
@@ -91,19 +100,21 @@ export async function getProjectList({
     contributions: contributions.filter(isHomeAssistantContribution),
     integrations: buildIntegrationBlock(
       contributions.filter((item) => !isHomeAssistantContribution(item)),
-      integrations?.integrations ?? [],
+      integrations ?? [],
     ),
-    scores: activity?.scores ?? new Map<string, number>(),
-    facts,
+    scores: new Map(scores ?? []),
+    facts: facts && { ...facts, repos: new Map(facts.repos) },
     media: demos,
   });
+
+  // A page with gaps, or with old answers, is cached only briefly
+  const maxAge = synced && !old ? PROJECTS_CACHE_TTL_SECONDS : 60;
 
   return {
     ...list,
     synced,
-    // A page with gaps is cached only briefly, so GitHub is asked again soon
     cacheControl: synced
-      ? `public, s-maxage=${PROJECTS_CACHE_TTL_SECONDS}, stale-while-revalidate=${PROJECTS_STALE_SECONDS}`
-      : "public, s-maxage=60",
+      ? `public, s-maxage=${maxAge}, stale-while-revalidate=${PROJECTS_STALE_SECONDS}`
+      : `public, s-maxage=${maxAge}`,
   };
 }
