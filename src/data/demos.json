@@ -1,80 +1,39 @@
 {
   "system-bridge": {
     "loop": {
-      "src": "/preview-media/system-bridge.mp4",
-      "poster": "/preview-media/system-bridge.jpg",
-      "width": 960,
-      "height": 540,
+      "src": "https://files.timmo.dev/public/demos/system-bridge/system-bridge-home-assistant-loop-wide-5aece3e8ba7f.mp4",
+      "poster": "https://files.timmo.dev/public/demos/system-bridge/system-bridge-home-assistant-loop-wide-5aece3e8ba7f.webp",
+      "width": 1920,
+      "height": 1080,
       "title": "System Bridge in use",
       "tall": {
-        "src": "/preview-media/system-bridge-tall.mp4",
-        "poster": "/preview-media/system-bridge-tall.jpg",
-        "width": 440,
-        "height": 560
-      },
-      "standIn": true
+        "src": "https://files.timmo.dev/public/demos/system-bridge/system-bridge-home-assistant-loop-tall-196fe1538827.mp4",
+        "poster": "https://files.timmo.dev/public/demos/system-bridge/system-bridge-home-assistant-loop-tall-196fe1538827.webp",
+        "width": 1080,
+        "height": 1350
+      }
     },
     "clips": [
       {
         "id": "home-assistant",
-        "src": "/preview-media/system-bridge-full.mp4",
-        "poster": "/preview-media/system-bridge-full.jpg",
+        "src": "https://files.timmo.dev/public/demos/system-bridge/system-bridge-home-assistant-dda90bb57b29.mp4",
+        "poster": "https://files.timmo.dev/public/demos/system-bridge/system-bridge-home-assistant-dda90bb57b29.webp",
         "width": 1920,
         "height": 1080,
+        "captions": "https://files.timmo.dev/public/demos/system-bridge/system-bridge-home-assistant-dda90bb57b29.vtt",
         "title": "System Bridge with Home Assistant",
-        "transcript": "Dragging the volume in Home Assistant moves it on the computer, then a button sends the computer a notification",
-        "standIn": true
+        "transcript": "From a phone-sized Home Assistant, the volume is turned up from 30% to 70%, the music is paused, then a \"Dinner's ready\" message is sent. Each one happens on a virtual computer"
       },
       {
-        "id": "search",
-        "src": "/preview-media/sb-search.mp4",
-        "poster": "/preview-media/sb-search.jpg",
-        "width": 944,
-        "height": 532,
-        "title": "Jump to anything",
-        "text": "Press Ctrl and K, type a few letters, and go straight to a page, a display or a disk.",
-        "transcript": "Searching for the displays page and opening it",
-        "tall": {
-          "src": "/preview-media/sb-search-tall.mp4",
-          "poster": "/preview-media/sb-search-tall.jpg",
-          "width": 580,
-          "height": 430
-        },
-        "standIn": true
-      },
-      {
-        "id": "sound",
-        "src": "/preview-media/sb-sound.mp4",
-        "poster": "/preview-media/sb-sound.jpg",
-        "width": 906,
-        "height": 172,
-        "title": "Sound, from wherever you are",
-        "text": "Set the volume, pick the output, pause what's playing.",
-        "transcript": "Changing the volume and pausing playback",
-        "tall": {
-          "src": "/preview-media/sb-sound-tall.mp4",
-          "poster": "/preview-media/sb-sound-tall.jpg",
-          "width": 446,
-          "height": 172
-        },
-        "standIn": true
-      },
-      {
-        "id": "displays",
-        "src": "/preview-media/sb-displays.mp4",
-        "poster": "/preview-media/sb-displays.jpg",
-        "width": 906,
-        "height": 340,
-        "title": "Screens too",
-        "text": "Brightness for each display, and turn one off or on again.",
-        "transcript": "Changing display brightness and turning a display off and on",
-        "tall": {
-          "src": "/preview-media/sb-displays-tall.mp4",
-          "poster": "/preview-media/sb-displays-tall.jpg",
-          "width": 446,
-          "height": 300
-        },
-        "standIn": true
+        "id": "web-app",
+        "src": "https://files.timmo.dev/public/demos/system-bridge/system-bridge-c3cf787ed13d.mp4",
+        "poster": "https://files.timmo.dev/public/demos/system-bridge/system-bridge-c3cf787ed13d.webp",
+        "width": 1920,
+        "height": 1080,
+        "captions": "https://files.timmo.dev/public/demos/system-bridge/system-bridge-c3cf787ed13d.vtt",
+        "title": "See and control it from a browser",
+        "text": "Check how your computer is doing, jump to a page, mute or pause, and change the volume from your phone. Recorded from the demo, with made-up data.",
+        "transcript": "The demo's readings and charts, then its page switcher opening Audio, the speakers being muted, the player paused, and the volume changed by touch on a phone-sized view"
       }
     ],
     "music": {
@@ -158,15 +117,15 @@
     "loop": {
       "src": "/preview-media/kestrel.mp4",
       "poster": "/preview-media/kestrel.jpg",
-      "width": 1280,
-      "height": 720,
+      "width": 1920,
+      "height": 1080,
       "title": "Kestrel in use",
       "transcript": "Four cameras live, then a recording of a courier leaving a parcel",
       "tall": {
         "src": "/preview-media/kestrel-tall.mp4",
         "poster": "/preview-media/kestrel-tall.jpg",
-        "width": 440,
-        "height": 560
+        "width": 848,
+        "height": 1080
       },
       "standIn": true
     },
@@ -190,19 +149,30 @@
   },
   "groundwork": {
     "loop": {
-      "src": "/preview-media/groundwork.mp4",
-      "poster": "/preview-media/groundwork.jpg",
-      "width": 960,
-      "height": 540,
+      "src": "https://files.timmo.dev/public/demos/groundwork/groundwork-loop-wide-cdd3c9cef0c2.mp4",
+      "poster": "https://files.timmo.dev/public/demos/groundwork/groundwork-loop-wide-cdd3c9cef0c2.webp",
+      "width": 1920,
+      "height": 1080,
       "title": "Groundwork in use",
       "tall": {
-        "src": "/preview-media/groundwork-tall.mp4",
-        "poster": "/preview-media/groundwork-tall.jpg",
-        "width": 700,
-        "height": 540
-      },
-      "standIn": true
+        "src": "https://files.timmo.dev/public/demos/groundwork/groundwork-loop-tall-bea035a2291c.mp4",
+        "poster": "https://files.timmo.dev/public/demos/groundwork/groundwork-loop-tall-bea035a2291c.webp",
+        "width": 1080,
+        "height": 1350
+      }
     },
+    "clips": [
+      {
+        "id": "themes",
+        "src": "https://files.timmo.dev/public/demos/groundwork/groundwork-418287862991.mp4",
+        "poster": "https://files.timmo.dev/public/demos/groundwork/groundwork-418287862991.webp",
+        "width": 1920,
+        "height": 1080,
+        "captions": "https://files.timmo.dev/public/demos/groundwork/groundwork-418287862991.vtt",
+        "title": "Changing the theme in three places",
+        "transcript": "Groundwork's theme changed from Tokyo Night, dark, to Catppuccin Latte, light, by hand on a website, then in a terminal menu, then in an Android app"
+      }
+    ],
     "music": {
       "src": "/preview-media/groundwork.opus",
       "fallback": "/preview-media/groundwork.m4a",
@@ -211,19 +181,30 @@
   },
   "triage": {
     "loop": {
-      "src": "/preview-media/triage.mp4",
-      "poster": "/preview-media/triage.jpg",
-      "width": 960,
-      "height": 540,
+      "src": "https://files.timmo.dev/public/demos/triage/triage-loop-wide-14eff8710513.mp4",
+      "poster": "https://files.timmo.dev/public/demos/triage/triage-loop-wide-14eff8710513.webp",
+      "width": 1920,
+      "height": 1080,
       "title": "Triage in use",
       "tall": {
-        "src": "/preview-media/triage-tall.mp4",
-        "poster": "/preview-media/triage-tall.jpg",
-        "width": 440,
-        "height": 560
-      },
-      "standIn": true
+        "src": "https://files.timmo.dev/public/demos/triage/triage-loop-tall-e65481e176e6.mp4",
+        "poster": "https://files.timmo.dev/public/demos/triage/triage-loop-tall-e65481e176e6.webp",
+        "width": 672,
+        "height": 840
+      }
     },
+    "clips": [
+      {
+        "id": "new-crash",
+        "src": "https://files.timmo.dev/public/demos/triage/triage-6b7076d8da4e.mp4",
+        "poster": "https://files.timmo.dev/public/demos/triage/triage-6b7076d8da4e.webp",
+        "width": 1920,
+        "height": 1080,
+        "captions": "https://files.timmo.dev/public/demos/triage/triage-6b7076d8da4e.vtt",
+        "title": "From a new crash to a suggested fix",
+        "transcript": "With made-up data, a list of issues from every machine is refreshed and a new crash appears. Opening it shows what happened, its likely cause, the application, and a suggested fix"
+      }
+    ],
     "music": {
       "src": "/preview-media/triage.opus",
       "fallback": "/preview-media/triage.m4a",
@@ -279,7 +260,7 @@
       "poster": "/preview-media/visual-select.jpg",
       "width": 1280,
       "height": 720,
-      "title": "Visual Select in use",
+      "title": "Visual Cards in use",
       "tall": {
         "src": "/preview-media/visual-select-tall.mp4",
         "poster": "/preview-media/visual-select-tall.jpg",

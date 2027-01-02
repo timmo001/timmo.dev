@@ -18,18 +18,12 @@ const media = join(source, "mockups-3/media");
 const out = resolve(import.meta.dirname, "../public/preview-media");
 
 const clips = [
-  "system-bridge",
   "home-assistant",
-  "groundwork",
-  "triage",
   "cardstock",
   "visual-select",
   "contrib-demos",
   "contrib-clock",
   "contrib-alert",
-  "sb-search",
-  "sb-sound",
-  "sb-displays",
 ];
 
 // These have no tall cut
@@ -54,7 +48,7 @@ const encode = [
   "-c:v",
   "libx264",
   "-crf",
-  "26",
+  "22",
   "-preset",
   "slow",
   "-pix_fmt",
@@ -89,16 +83,7 @@ for (const name of names) {
   copy(join(media, `${name}.jpg`), `${name}.jpg`);
 }
 
-copy(join(media, "preview-camera-views.png"), "preview-camera-views.png");
-
-// The full recordings, for the project pages
-copy(
-  join(source, "trial-system-bridge/system-bridge.mp4"),
-  "system-bridge-full.mp4",
-);
-
-poster("system-bridge-full");
-
+// The full recording, for the project page
 const kestrel = join(source, "trial-kestrel/kestrel.mp4");
 
 copy(kestrel, "kestrel-full.mp4");
@@ -129,9 +114,10 @@ const loop = (name: string, frame: string) => {
   poster(name);
 };
 
-loop("kestrel", "scale=1280:720");
+// At the recording's own size, to stay sharp on dense screens
+loop("kestrel", "scale=1920:1080");
 
-loop("kestrel-tall", "crop=848:1080:420:0,scale=440:560");
+loop("kestrel-tall", "crop=848:1080:420:0");
 
 for (const name of music) {
   copy(join(source, "music", `${name}.opus`), `${name}.opus`);

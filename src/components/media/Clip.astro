@@ -73,13 +73,13 @@ const name =
       aria-hidden="true"
       tabindex="-1"
     >
+      {/* Not on by default: clips have their captions drawn in the picture */}
       {clip.captions && (
         <track
           kind="captions"
           src={clip.captions}
           srclang="en"
           label="English"
-          default
         />
       )}
     </video>
