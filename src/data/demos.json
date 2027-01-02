@@ -50,68 +50,79 @@
   },
   "home-assistant": {
     "loop": {
-      "src": "/preview-media/home-assistant.mp4",
-      "poster": "/preview-media/home-assistant.jpg",
-      "width": 1024,
-      "height": 576,
+      "src": "https://files.timmo.dev/public/demos/home-assistant/home-assistant-loop-wide-48ab8d587af4.mp4",
+      "poster": "https://files.timmo.dev/public/demos/home-assistant/home-assistant-loop-wide-48ab8d587af4.webp",
+      "width": 1920,
+      "height": 1080,
       "title": "My work in Home Assistant",
-      "transcript": "A light is turned on from a Home Assistant dashboard, a clock card changes from digital to analog, a card for an unlocked back door pulses red, and a blind is moved from a card with pictured positions",
+      "transcript": "A light is dimmed inside Home Assistant's documentation, a clock card is switched to analog and a card for the back door is pressed to lock it. The States tool is then searched for lights, a column widened and the table scrolled",
       "tall": {
-        "src": "/preview-media/home-assistant-tall.mp4",
-        "poster": "/preview-media/home-assistant-tall.jpg",
-        "width": 560,
-        "height": 700
-      },
-      "standIn": true
+        "src": "https://files.timmo.dev/public/demos/home-assistant/home-assistant-loop-tall-4935d04f3d28.mp4",
+        "poster": "https://files.timmo.dev/public/demos/home-assistant/home-assistant-loop-tall-4935d04f3d28.webp",
+        "width": 1080,
+        "height": 1352,
+        "transcript": "A light is dimmed and turned off inside Home Assistant's documentation, a clock card's face gets numbers and a card for the back door is pressed to lock it. The States tool is then searched for lights and one light's details opened"
+      }
     },
     "clips": [
       {
+        "id": "overview",
+        "src": "https://files.timmo.dev/public/demos/home-assistant/home-assistant-e664b92ddf5b.mp4",
+        "poster": "https://files.timmo.dev/public/demos/home-assistant/home-assistant-e664b92ddf5b.webp",
+        "width": 1920,
+        "height": 1080,
+        "captions": "https://files.timmo.dev/public/demos/home-assistant/home-assistant-e664b92ddf5b.vtt",
+        "title": "My work in Home Assistant",
+        "transcript": "A light is tried inside the documentation, a dashboard's clock is given an analog face and an unlocked back door is pressed to lock it. Then the States tool: a search, a column widened so the names stay put while scrolling, and one light's details opened beside the table"
+      },
+      {
         "id": "docs-demos",
-        "src": "/preview-media/contrib-demos.mp4",
-        "poster": "/preview-media/contrib-demos.jpg",
-        "width": 1024,
-        "height": 576,
+        "src": "https://files.timmo.dev/public/demos/home-assistant/docs-demos-a7fa2362b39f.mp4",
+        "poster": "https://files.timmo.dev/public/demos/home-assistant/docs-demos-a7fa2362b39f.webp",
+        "width": 1920,
+        "height": 1080,
+        "captions": "https://files.timmo.dev/public/demos/home-assistant/docs-demos-a7fa2362b39f.vtt",
         "title": "Live demos in the Home Assistant docs",
-        "transcript": "A live card and a live dashboard being pressed inside Home Assistant's documentation",
+        "transcript": "In a page of Home Assistant's documentation, a light is dimmed and turned off. On another page, a whole dashboard is moved to its Climate tab",
         "tall": {
-          "src": "/preview-media/contrib-demos-tall.mp4",
-          "poster": "/preview-media/contrib-demos-tall.jpg",
-          "width": 720,
-          "height": 540
-        },
-        "standIn": true
+          "src": "https://files.timmo.dev/public/demos/home-assistant/docs-demos-tall-707382ee42bf.mp4",
+          "poster": "https://files.timmo.dev/public/demos/home-assistant/docs-demos-tall-707382ee42bf.webp",
+          "width": 1080,
+          "height": 1352
+        }
       },
       {
         "id": "analog-clock",
-        "src": "/preview-media/contrib-clock.mp4",
-        "poster": "/preview-media/contrib-clock.jpg",
-        "width": 1024,
-        "height": 576,
+        "src": "https://files.timmo.dev/public/demos/home-assistant/analog-clock-d9103d65a875.mp4",
+        "poster": "https://files.timmo.dev/public/demos/home-assistant/analog-clock-d9103d65a875.webp",
+        "width": 1920,
+        "height": 1080,
+        "captions": "https://files.timmo.dev/public/demos/home-assistant/analog-clock-d9103d65a875.vtt",
         "title": "Analog clock for dashboards",
-        "transcript": "The clock card editor switching to an analog face and changing its style",
+        "transcript": "The clock card editor switching from digital to analog, its face going from markers to numbers and Roman numerals, and the date being added",
         "tall": {
-          "src": "/preview-media/contrib-clock-tall.mp4",
-          "poster": "/preview-media/contrib-clock-tall.jpg",
-          "width": 560,
-          "height": 700
-        },
-        "standIn": true
+          "src": "https://files.timmo.dev/public/demos/home-assistant/analog-clock-tall-f1dae1df9011.mp4",
+          "poster": "https://files.timmo.dev/public/demos/home-assistant/analog-clock-tall-f1dae1df9011.webp",
+          "width": 1080,
+          "height": 1352,
+          "transcript": "The clock card editor changing an analog face from markers to numbers and Roman numerals, then adding the date"
+        }
       },
       {
         "id": "alert-card",
-        "src": "/preview-media/contrib-alert.mp4",
-        "poster": "/preview-media/contrib-alert.jpg",
-        "width": 1024,
-        "height": 576,
+        "src": "https://files.timmo.dev/public/demos/home-assistant/alert-card-a68d6d794c6a.mp4",
+        "poster": "https://files.timmo.dev/public/demos/home-assistant/alert-card-a68d6d794c6a.webp",
+        "width": 1920,
+        "height": 1080,
+        "captions": "https://files.timmo.dev/public/demos/home-assistant/alert-card-a68d6d794c6a.vtt",
         "title": "Alert card and active alerts",
-        "transcript": "An alert card being set up on a lock in the Home Assistant demo",
+        "transcript": "An alert card turns red when an unlocked back door is picked and is set to pulse. Pressed on the dashboard, it locks the door and turns green",
         "tall": {
-          "src": "/preview-media/contrib-alert-tall.mp4",
-          "poster": "/preview-media/contrib-alert-tall.jpg",
-          "width": 560,
-          "height": 700
-        },
-        "standIn": true
+          "src": "https://files.timmo.dev/public/demos/home-assistant/alert-card-tall-92af05a2e927.mp4",
+          "poster": "https://files.timmo.dev/public/demos/home-assistant/alert-card-tall-92af05a2e927.webp",
+          "width": 1080,
+          "height": 1352
+        }
       }
     ],
     "music": {
@@ -237,6 +248,41 @@
     }
   },
   "ha-bridge": {
+    "loop": {
+      "src": "https://files.timmo.dev/public/demos/ha-bridge/ha-bridge-loop-wide-98326fcd6fff.mp4",
+      "poster": "https://files.timmo.dev/public/demos/ha-bridge/ha-bridge-loop-wide-98326fcd6fff.webp",
+      "width": 1920,
+      "height": 1080,
+      "title": "Home Assistant Bridge in use",
+      "transcript": "From a terminal, the light in a made-up house's lounge is turned on, then turned turquoise",
+      "note": "Made-up house",
+      "tall": {
+        "src": "https://files.timmo.dev/public/demos/ha-bridge/ha-bridge-loop-tall-1ac1ee2c5329.mp4",
+        "poster": "https://files.timmo.dev/public/demos/ha-bridge/ha-bridge-loop-tall-1ac1ee2c5329.webp",
+        "width": 1080,
+        "height": 1350
+      }
+    },
+    "clips": [
+      {
+        "id": "lounge",
+        "src": "https://files.timmo.dev/public/demos/ha-bridge/ha-bridge-a58e4325bcfd.mp4",
+        "poster": "https://files.timmo.dev/public/demos/ha-bridge/ha-bridge-a58e4325bcfd.webp",
+        "width": 1920,
+        "height": 1080,
+        "captions": "https://files.timmo.dev/public/demos/ha-bridge/ha-bridge-a58e4325bcfd.vtt",
+        "title": "Home Assistant Bridge from a terminal",
+        "transcript": "In a made-up house, a terminal command lists what's in the lounge, where the light is off. The next turns the light on, and the last makes it turquoise",
+        "tall": {
+          "src": "https://files.timmo.dev/public/demos/ha-bridge/ha-bridge-loop-tall-1ac1ee2c5329.mp4",
+          "poster": "https://files.timmo.dev/public/demos/ha-bridge/ha-bridge-loop-tall-1ac1ee2c5329.webp",
+          "width": 1080,
+          "height": 1350,
+          "title": "Home Assistant Bridge in use",
+          "transcript": "From a terminal, the light in a made-up house's lounge is turned on, then turned turquoise"
+        }
+      }
+    ],
     "music": {
       "src": "https://files.timmo.dev/public/demos/ha-bridge/ha-bridge-music-58c1ed1996e4.opus",
       "fallback": "https://files.timmo.dev/public/demos/ha-bridge/ha-bridge-music-d125f7b770d0.m4a"

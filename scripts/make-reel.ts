@@ -1,10 +1,14 @@
 // Cuts the home page's reel and its chapter times from the featured projects'
 // loops: the opening of each, one sliding into the next. Run it after changing
 // what's featured or one of their loops. Needs ffmpeg.
-// bun scripts/make-reel.ts
+// bun scripts/make-reel.ts [folder]
+// With a folder, the files also go there with their hashes in their names, and
+// reel.json takes the addresses `files demos <folder> --project timmo.dev` gives
+// them. Upload them before the site is served.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { createHash } from "node:crypto";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, parse, resolve } from "node:path";
 
 import { projects } from "~/data/navigation";
 import { demos } from "~/lib/demos";
@@ -15,9 +19,10 @@ import { buildProjectList } from "~/lib/project-list";
 const STRETCH = 6;
 
 const STRETCHES = new Map([
-  ["home-assistant", 6.5],
+  ["home-assistant", 8.5],
   ["kestrel", 7],
   ["triage", 7.5],
+  ["ha-bridge", 8],
 ]);
 
 const SLIDE = 0.5;
@@ -45,9 +50,16 @@ const stops = tour.flatMap((entry) =>
 );
 
 const [first] = stops;
+const [folder] = process.argv.slice(2);
+const standIn = stops.some((stop) => stop.loop.standIn);
 
 if (!first) {
   console.error("No featured project has a loop.");
+  process.exit(1);
+}
+
+if (folder && standIn) {
+  console.error("A loop is still a stand-in, so the reel can't be published.");
   process.exit(1);
 }
 
@@ -172,14 +184,33 @@ ffmpeg(
   join(out, "reel.webp"),
 );
 
+const address = (name: string) => {
+  if (!folder) {
+    return `/preview-media/${name}`;
+  }
+
+  const hash = createHash("sha256")
+    .update(readFileSync(join(out, name)))
+    .digest("hex")
+    .slice(0, 12);
+
+  const { name: stem, ext } = parse(name);
+  const published = `${stem}-${hash}${ext}`;
+
+  mkdirSync(folder, { recursive: true });
+  copyFileSync(join(out, name), join(folder, published));
+
+  return `https://files.timmo.dev/public/demos/timmo.dev/${published}`;
+};
+
 const reel = {
-  src: "/preview-media/reel.mp4",
-  av1: "/preview-media/reel-av1.mp4",
-  poster: "/preview-media/reel.webp",
+  src: address("reel.mp4"),
+  av1: address("reel-av1.mp4"),
+  poster: address("reel.webp"),
   width: WIDTH,
   height: HEIGHT,
   title: `A short look at ${stops.map((stop) => stop.title).join(", ")}`,
-  standIn: stops.some((stop) => stop.loop.standIn),
+  standIn,
   duration: Number((length - SLIDE).toFixed(3)),
   chapters,
 };

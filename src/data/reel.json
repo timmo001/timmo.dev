@@ -1,12 +1,12 @@
 {
-  "src": "/preview-media/reel.mp4",
-  "av1": "/preview-media/reel-av1.mp4",
-  "poster": "/preview-media/reel.webp",
+  "src": "https://files.timmo.dev/public/demos/timmo.dev/reel-aa7ae67de091.mp4",
+  "av1": "https://files.timmo.dev/public/demos/timmo.dev/reel-av1-2e10852345b3.mp4",
+  "poster": "https://files.timmo.dev/public/demos/timmo.dev/reel-3ac715dad6ce.webp",
   "width": 1920,
   "height": 1080,
-  "title": "A short look at System Bridge, Home Assistant, Kestrel, Groundwork, Triage",
-  "standIn": true,
-  "duration": 30.5,
+  "title": "A short look at System Bridge, Home Assistant, Kestrel, Groundwork, Triage, Home Assistant Bridge",
+  "standIn": false,
+  "duration": 40,
   "chapters": [
     {
       "id": "system-bridge",
@@ -21,17 +21,22 @@
     {
       "id": "kestrel",
       "title": "Kestrel",
-      "at": 11
+      "at": 13
     },
     {
       "id": "groundwork",
       "title": "Groundwork",
-      "at": 17.5
+      "at": 19.5
     },
     {
       "id": "triage",
       "title": "Triage",
-      "at": 23
+      "at": 25
+    },
+    {
+      "id": "ha-bridge",
+      "title": "Home Assistant Bridge",
+      "at": 32
     }
   ]
 }

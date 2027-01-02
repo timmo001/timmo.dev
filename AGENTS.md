@@ -27,7 +27,7 @@
 - Run lint, typecheck, format check and the build in parallel, as CI does: `mise run check ::: build`.
 - Tests (the merged project list and the ready check): `aube run test`.
 - `aube run check:live` fails, naming each, while a featured project has no real clip, any media isn't on `https://files.timmo.dev/public/demos/`, or a "beta" label's release is out. It isn't part of CI.
-- `aube run stand-ins <folder>` fills the gitignored `public/preview-media/` with temporary clips and music, and `aube run make-reel` then cuts the reel (`src/data/reel.json`) from the featured loops. Run `make-reel` again after changing what's featured or one of their loops.
+- `aube run stand-ins <folder>` fills the gitignored `public/preview-media/` with temporary clips and music, and `aube run make-reel` then cuts the reel (`src/data/reel.json`) from the featured loops. Run `make-reel` again after changing what's featured or one of their loops. Once no loop is a stand-in, give it a new folder (`aube run make-reel <folder>`) and send that with `files demos <folder> --project timmo.dev`.
 - `aube run preview:local` serves the built site on `127.0.0.1:4390` only and fails if that's taken; `PREVIEW_HOST` names one more host it answers to.
 
 ## Background Dev Servers
