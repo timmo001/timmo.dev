@@ -79,6 +79,16 @@ function paint() {
     play.textContent = ended ? "Replay" : paused ? "Play" : "Pause";
   }
 
+  // A focused button that's about to be disabled would drop the focus, and the
+  // tour's keys with it
+  const stuck =
+    (at === 0 && document.activeElement === previous) ||
+    (at === slides.length - 1 && document.activeElement === next);
+
+  if (stuck) {
+    play?.focus();
+  }
+
   previous?.toggleAttribute("disabled", at === 0);
   next?.toggleAttribute("disabled", at === slides.length - 1);
 
@@ -230,7 +240,7 @@ function open() {
   go(0);
   // Its button is there once the dialog is
   requestAnimationFrame(() => {
-    play?.querySelector("button")?.focus();
+    play?.focus();
     track?.classList.remove("instant");
   });
   tick();

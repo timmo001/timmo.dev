@@ -88,7 +88,7 @@ const beforeLast = (name: string) => name.slice(0, name.lastIndexOf(" ") + 1);
         <a href={pullAddress(entry.pr)}>
           <b>{entry.name}</b>
           <span>
-            {entry.line}
+            {entry.line}{" "}
             {beta(entry) && <span class="home-beta">{beta(entry)}</span>}
           </span>
         </a>

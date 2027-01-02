@@ -32,6 +32,13 @@ function place() {
     }
   }
 
+  // An empty preview pane isn't drawn
+  if (pane) {
+    pane.hidden = !panels.some(
+      (panel) => panel.parentElement === pane && !panel.hidden,
+    );
+  }
+
   for (const row of rows) {
     const on = row.dataset.id === (narrow.matches ? under : shown);
 
@@ -64,6 +71,24 @@ function search(value: string) {
         ?.toggleAttribute("open", Boolean(query) && any);
     }
   }
+
+  // A preview only stays while its row does
+  const visible = (id: string | undefined) =>
+    rows.some((row) => row.dataset.id === id && !row.hidden);
+
+  if (!visible(shown)) {
+    shown = rows.find(
+      (row) =>
+        !row.hidden &&
+        panels.some((panel) => panel.dataset.for === row.dataset.id),
+    )?.dataset.id;
+  }
+
+  if (!visible(under)) {
+    under = undefined;
+  }
+
+  place();
 
   if (output) {
     output.textContent = query
